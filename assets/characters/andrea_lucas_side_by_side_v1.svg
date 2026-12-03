@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Andrea and Lucas, side by side</title>
+  <desc id="desc">A fully clothed stylized portrait of tall goth Andrea and her slightly shorter blond, bespectacled boyfriend Lucas.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#24212b"/><stop offset="1" stop-color="#11141c"/></linearGradient>
+    <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f1d6c7"/><stop offset="1" stop-color="#c99788"/></linearGradient>
+    <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#282832"/><stop offset="1" stop-color="#111219"/></linearGradient>
+    <linearGradient id="blond" x2="0" y2="1"><stop stop-color="#f2d694"/><stop offset="1" stop-color="#bc9252"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#05060a" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="340" cy="350" r="260" fill="#5a3348" opacity=".13"/><circle cx="850" cy="350" r="250" fill="#536179" opacity=".13"/>
+  <path d="M0 750 Q290 710 600 752T1200 730V900H0Z" fill="#0d1016"/>
+  <g filter="url(#shadow)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Andrea: tall, strong, curvy silhouette -->
+    <path d="M222 267 Q198 207 231 123 Q252 69 323 74 Q401 73 422 151 Q438 211 402 277 L420 334 245 337Z" fill="#15141b"/>
+    <path d="M274 162 Q278 101 326 99 Q374 101 382 158 L374 228 Q362 258 326 264 Q286 256 276 222Z" fill="url(#skin)" stroke="#30232c" stroke-width="5"/>
+    <path d="M271 167 Q272 94 324 85 Q382 83 398 151 L372 138 356 115 Q334 142 282 147Z" fill="#17141c"/>
+    <path d="M282 172 Q300 155 318 171 M341 171 Q361 155 377 171" fill="none" stroke="#17131a" stroke-width="10"/>
+    <path d="M289 181 Q302 189 315 181 M346 181 Q358 189 370 181" fill="none" stroke="#15131a" stroke-width="6"/>
+    <path d="M319 210 Q330 218 340 209" fill="none" stroke="#8d5d5e" stroke-width="4"/>
+    <path d="M309 232 Q328 222 348 232 Q329 250 309 232Z" fill="#231620"/>
+    <path d="M300 232 Q329 241 356 232" fill="none" stroke="#a34a58" stroke-width="3"/>
+    <path d="M279 207 Q263 222 271 248 M375 207 Q393 222 382 248" fill="none" stroke="#111116" stroke-width="17"/>
+    <circle cx="270" cy="223" r="8" fill="none" stroke="#d8c6c9" stroke-width="4"/><circle cx="383" cy="223" r="8" fill="none" stroke="#d8c6c9" stroke-width="4"/>
+    <path d="M278 260 Q326 283 378 259 L408 302 451 478 405 507 421 720 376 749 325 564 276 749 226 731 248 506 200 478 245 302Z" fill="url(#cloth)" stroke="#08090d" stroke-width="7"/>
+    <path d="M277 264 Q326 295 378 263 L359 336 294 336Z" fill="#111116" stroke="#62515e" stroke-width="3"/>
+    <path d="M251 306 Q214 325 200 477 L251 497 286 367 M394 306 Q431 324 451 478 L402 495 370 366" fill="none" stroke="#1a1921" stroke-width="16"/>
+    <!-- tattoo work, visible on arms and collar -->
+    <g fill="none" stroke="#58606b" stroke-width="3" opacity=".9">
+      <path d="M247 326 q20 15 0 34t0 35t0 35t0 35 M262 344 l-18 12 20 9-18 14 19 9-18 15 18 10"/>
+      <path d="M414 330 q-18 15 1 34t-1 35t1 35t0 35 M400 344 l19 12-20 9 18 14-19 9 18 15-19 10"/>
+      <path d="M294 275 l16 18 16-15 17 16 17-18 M303 293l-8 22 20-9 8 20 11-21 19 10-8-22"/>
+    </g>
+    <path d="M202 475 Q326 505 451 476 L435 524 Q326 554 217 520Z" fill="#0d0e14" stroke="#62606a" stroke-width="4"/>
+    <path d="M223 517 L419 517 411 572 Q325 592 232 573Z" fill="#16151d"/>
+    <path d="M249 566 L405 566 397 721 370 741 333 620 291 740 251 722Z" fill="#12131a" stroke="#38333f" stroke-width="4"/>
+    <path d="M239 727 L287 739 279 788 198 788 197 768 235 759Z M367 740 L414 724 433 758 475 767 475 790 386 790Z" fill="#090a0e" stroke="#56505c" stroke-width="5"/>
+    <path d="M194 786 L280 786 280 810 186 810Z M386 787 L477 787 482 810 384 810Z" fill="#07080c" stroke="#85808a" stroke-width="4"/>
+    <path d="M219 780 l24-13 17 13 M409 780 l22-14 18 14" fill="none" stroke="#a4a0aa" stroke-width="4"/>
+    <!-- Lucas: slightly shorter, blond, fit, bookish -->
+    <path d="M705 253 Q689 196 717 133 Q744 80 807 87 Q865 91 885 145 Q903 195 874 258Z" fill="#d2aa63"/>
+    <path d="M748 173 Q754 119 803 117 Q849 119 857 173 L849 230 Q837 258 804 261 Q768 255 754 226Z" fill="url(#skin)" stroke="#34313b" stroke-width="5"/>
+    <path d="M743 170 Q739 112 793 96 Q849 92 873 143 L858 150 842 119 Q812 139 751 138Z" fill="url(#blond)" stroke="#8e7045" stroke-width="4"/>
+    <path d="M760 183 Q777 178 793 184 M817 184 Q835 177 850 183" fill="none" stroke="#61574a" stroke-width="5"/>
+    <path d="M759 187 Q776 197 793 187 M817 187 Q835 197 851 187" fill="none" stroke="#303540" stroke-width="3"/>
+    <rect x="755" y="177" width="43" height="30" rx="9" fill="none" stroke="#444b59" stroke-width="4"/><rect x="814" y="177" width="43" height="30" rx="9" fill="none" stroke="#444b59" stroke-width="4"/><path d="M798 188h16" stroke="#444b59" stroke-width="4"/>
+    <path d="M802 210 l-5 18 12 2 M790 239 Q805 245 820 238" fill="none" stroke="#805f59" stroke-width="3"/>
+    <path d="M757 257 Q806 276 853 257 L888 300 906 466 858 493 870 705 827 731 805 561 779 731 733 709 745 492 701 466 720 300Z" fill="#253447" stroke="#111923" stroke-width="7"/>
+    <path d="M757 259 L805 302 853 259 869 301 805 359 741 301Z" fill="#d6d2cb" stroke="#8d929c" stroke-width="4"/>
+    <path d="M796 307 l9 14 10-14-10 69Z" fill="#9aa3b1"/>
+    <path d="M723 309 Q690 329 682 466 L733 485 760 373 M880 309 Q902 330 914 466 L864 486 845 372" fill="none" stroke="#cfa897" stroke-width="30"/>
+    <path d="M691 458 Q724 466 738 478 M902 458 Q877 467 861 479" fill="none" stroke="#af8278" stroke-width="5"/>
+    <path d="M708 462 Q805 481 900 462 L887 508 Q805 526 721 508Z" fill="#1b2533" stroke="#131a24" stroke-width="4"/>
+    <path d="M746 504 Q805 519 873 503 L868 547 Q805 565 750 547Z" fill="#34455c"/>
+    <path d="M751 545 L866 545 863 701 836 722 805 615 779 721 749 706Z" fill="#28384e" stroke="#111923" stroke-width="4"/>
+    <path d="M749 708 L793 720 790 782 730 782Z M824 719 L868 705 889 782 828 782Z" fill="#333b49" stroke="#141923" stroke-width="4"/>
+    <path d="M724 779 L791 779 795 807 714 807Z M827 779 L892 779 900 807 827 807Z" fill="#171a22" stroke="#62626b" stroke-width="4"/>
+    <path d="M717 807H796 M827 807H902" stroke="#c5a969" stroke-width="4"/>
+  </g>
+  <text x="600" y="858" text-anchor="middle" fill="#c9bdca" font-family="Georgia,serif" font-size="27" letter-spacing="7">ANDREA  ·  LUCAS</text>
+</svg>

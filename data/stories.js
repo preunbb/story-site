@@ -409,7 +409,7 @@ window.DATA_STORIES = [
   },
   {
     id: 15,
-    wordCount: 3745,
+    wordCount: 3746,
     brutalityRating: 3,
     title: "The Ballbusting Arena 2: Sofia's Choice",
     summary:
@@ -1557,7 +1557,7 @@ window.DATA_STORIES = [
   },
   {
     id: 48,
-    wordCount: 37613,
+    wordCount: 37845,
     title: "Quality Control",
     brutalityRating: 5,
     cover: "assets/covers/quality_control_cover_v1.jpg",
@@ -1783,7 +1783,7 @@ window.DATA_STORIES = [
   },
   {
     id: 54,
-    wordCount: 2455,
+    wordCount: 2453,
     title: "Lowblowtober 10: Balls",
     brutalityRating: 3,
     summary:
@@ -1872,7 +1872,7 @@ window.DATA_STORIES = [
    */
   {
     id: 58,
-    wordCount: 15019,
+    wordCount: 15017,
     title: "Lowblowtober Collection",
     summary: "See #lowblowtober2026 on Twitter!",
     summaryUrl: "https://x.com/Barf_on_Squid/status/2095124787605442582",
@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 30210,
+    wordCount: 30207,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -1926,14 +1926,14 @@ window.DATA_STORIES = [
     ],
     chapterShares: [
       {
-        chapter: 3,
+        chapter: 2,
         cover: "assets/covers/self_defense_ch02_squeezes_v45.jpg",
         title: "Self Defense — Chapter 2: Squeezes",
         description:
           "The girls practice their squeezes. Chad volunteers for a demo. Ben receives some advice.",
       },
       {
-        chapter: 8,
+        chapter: 3,
         cover: "assets/covers/self_defense_ch03_outside_gym_pastiche_v4.jpg",
         title: "Self Defense — Chapter 3: Seven Testicles, Seven Days",
         description: "Rigorous education has lasting effects.",
@@ -1942,7 +1942,7 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 18739,
+    wordCount: 23672,
     title: "Mother Knows Best",
     brutalityRating: 4,
     access: "password",

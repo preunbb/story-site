@@ -7824,7 +7824,10 @@
     setStoryReaderChapterHighlight(active);
     syncStoryReaderChapterHash(active);
     if (readerStory) {
-      updateStoryReaderShareLinks(readerStory, active + 1);
+      updateStoryReaderShareLinks(
+        readerStory,
+        mainChapterForReaderIndex(active),
+      );
     }
   }
 
@@ -7880,7 +7883,8 @@
       return;
     }
     lastSyncedReaderChapter = chapterIndex0;
-    replaceStoryReaderHash(readerStory.id, oneBased);
+    var mainOneBased = mainChapterForReaderIndex(chapterIndex0);
+    replaceStoryReaderHash(readerStory.id, mainOneBased);
   }
 
   function readerChapterButtonTitle(btn) {
@@ -7940,7 +7944,41 @@
     }
   }
 
-  function scrollStoryReaderToChapter(chapterOneBased, behavior) {
+  function readerHeadForMainChapter(mainChapterOneBased) {
+    var want = Math.floor(mainChapterOneBased);
+    if (!want || want < 1 || !readerChapterHeads.length) return null;
+    var i;
+    for (i = 0; i < readerChapterHeads.length; i++) {
+      var head = readerChapterHeads[i];
+      if (
+        head &&
+        parseInt(head.getAttribute("data-main-chapter"), 10) === want
+      ) {
+        return { head: head, index: i };
+      }
+    }
+    return null;
+  }
+
+  /** Main `#` chapter for a sidebar index (subchapters inherit the prior main). */
+  function mainChapterForReaderIndex(chapterIndex0) {
+    if (
+      typeof chapterIndex0 !== "number" ||
+      !isFinite(chapterIndex0) ||
+      chapterIndex0 < 0 ||
+      !readerChapterHeads.length
+    ) {
+      return 1;
+    }
+    var i;
+    for (i = chapterIndex0; i >= 0; i--) {
+      var m = parseInt(readerChapterHeads[i].getAttribute("data-main-chapter"), 10);
+      if (m > 0) return m;
+    }
+    return chapterIndex0 + 1;
+  }
+
+  function scrollStoryReaderToChapter(chapterOneBased, behavior, scrollOpts) {
     if (!storyReaderScroll) return false;
     if (
       typeof chapterOneBased !== "number" ||
@@ -7955,10 +7993,21 @@
       return true;
     }
     if (!readerChapterHeads.length) return false;
-    var idx = Math.floor(chapterOneBased) - 1;
-    if (idx < 0) idx = 0;
-    if (idx >= readerChapterHeads.length) idx = readerChapterHeads.length - 1;
-    var head = readerChapterHeads[idx];
+    var idx;
+    var head = null;
+    if (scrollOpts && scrollOpts.preferMainChapter) {
+      var mainMatch = readerHeadForMainChapter(chapterOneBased);
+      if (mainMatch) {
+        head = mainMatch.head;
+        idx = mainMatch.index;
+      }
+    }
+    if (!head) {
+      idx = Math.floor(chapterOneBased) - 1;
+      if (idx < 0) idx = 0;
+      if (idx >= readerChapterHeads.length) idx = readerChapterHeads.length - 1;
+      head = readerChapterHeads[idx];
+    }
     if (!head) return false;
     suppressChapterHashSync = true;
     head.scrollIntoView({
@@ -7968,7 +8017,7 @@
     setStoryReaderChapterHighlight(idx);
     lastSyncedReaderChapter = idx;
     if (readerStory && readerStory.id != null) {
-      replaceStoryReaderHash(readerStory.id, idx + 1);
+      replaceStoryReaderHash(readerStory.id, mainChapterForReaderIndex(idx));
     }
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
@@ -8086,7 +8135,7 @@
       }
     }
     if (pending != null) {
-      scrollStoryReaderToChapter(pending, "auto");
+      scrollStoryReaderToChapter(pending, "auto", { preferMainChapter: true });
     } else {
       updateStoryReaderChapterHighlight();
     }
@@ -8895,7 +8944,9 @@
             canScroll = true;
           }
           if (canScroll) {
-            scrollStoryReaderToChapter(state.chapter, "smooth");
+            scrollStoryReaderToChapter(state.chapter, "smooth", {
+              preferMainChapter: true,
+            });
             return;
           }
         }
