@@ -1942,12 +1942,12 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 23672,
+    wordCount: 23403,
     title: "Mother Knows Best",
     brutalityRating: 4,
     access: "password",
     storyCiphertext: "assets/stories/mother-knows-best.enc.json",
-    storyCiphertextVersion: 3,
+    storyCiphertextVersion: 4,
     passwordGateHash:
       "8ea2feee6b5281530fc9cee81046f1883a1af9e6e7e0f198a2ef23620b9aded8",
     passwordGateDomain: "story-site:mother-knows-best:gate:",
