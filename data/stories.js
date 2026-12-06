@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 30207,
+    wordCount: 30199,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -1942,18 +1942,18 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 23403,
+    wordCount: 26788,
     title: "Mother Knows Best",
     brutalityRating: 4,
     access: "password",
     storyCiphertext: "assets/stories/mother-knows-best.enc.json",
-    storyCiphertextVersion: 4,
+    storyCiphertextVersion: 5,
     passwordGateHash:
       "8ea2feee6b5281530fc9cee81046f1883a1af9e6e7e0f198a2ef23620b9aded8",
     passwordGateDomain: "story-site:mother-knows-best:gate:",
     passwordKeyDomain: "story-site:mother-knows-best:key:",
     passwordUnlockInstructions:
-      "Story is in beta. If you have the beta password, enter it here:",
+      "Enter the password included with your copy of this story.",
     summary:
       "Nineteen-year-old Alf still lives at home, unemployed, and far too interested in his mother's work as an OnlyFans model. After a particularly humiliating incident, she finally has enough. Between his very painful operation with Nurse Amy, and the delicious cruelty of Professor Coqtiz at Turgid U, she hopes he'll manage to get himself under control...or risk getting a couple more much more devastating operations.",
     cover: "assets/covers/mother_knows_best_cover_v5.jpg",
@@ -2004,7 +2004,8 @@ window.DATA_STORIES = [
       "crystal",
       "nelson_masterson",
     ],
-    state: 1,
+    state: 2,
+    releaseDate: "2026-12-06",
     chapterShares: [
       {
         chapter: 1,

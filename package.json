@@ -13,6 +13,7 @@
     "sync:bereavement-preview": "node scripts/sync-bereavement-preview-md.mjs",
     "encrypt:bereavement": "node scripts/encrypt-bereavement-counseling.mjs",
     "encrypt:mother-knows-best": "node scripts/encrypt-mother-knows-best.mjs",
+    "verify:mkb-ciphertext": "node scripts/verify-mother-knows-best-ciphertext.mjs",
     "encrypt:password-chapters": "node scripts/encrypt-password-chapters.mjs",
     "rebuild:bereavement-from-doc": "npm run sync:bereavement && npm run sync:bereavement-preview && npm run encrypt:bereavement && npm run pdf -- 49",
     "sync:concurrent": "node scripts/sync-stories.mjs --concurrency=all && node scripts/generate-story-share-pages.mjs",

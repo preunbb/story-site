@@ -25,7 +25,6 @@ import {
 } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
 import { createContext, Script } from "node:vm";
 import {
   makeTurndown,
@@ -40,6 +39,11 @@ import {
   compiledSeriesMembers,
 } from "./lib/compile-series.mjs";
 import { loadEnvLocal } from "./lib/load-env-local.mjs";
+import {
+  MKB_STORY_ID,
+  refreshMotherKnowsBestCiphertext,
+  bumpMotherKnowsBestCiphertextVersion,
+} from "./lib/mother-knows-best-ciphertext.mjs";
 import { stashPasswordChapters } from "./lib/password-chapters.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -535,18 +539,30 @@ async function main() {
     for (const f of pruned) console.log(`  prune ${f}`);
   }
 
-  const syncedMotherKnowsBest = ok.some(function (r) {
-    return r && r.id === 60;
-  });
-  if (syncedMotherKnowsBest && !errs.length) {
-    const enc = spawnSync(
-      process.execPath,
-      [join(repoRoot, "scripts", "encrypt-mother-knows-best.mjs")],
-      { cwd: repoRoot, stdio: "inherit", env: process.env },
-    );
-    if (enc.status !== 0) {
-      console.error("encrypt-mother-knows-best failed (exit " + enc.status + ")");
-      process.exit(enc.status || 1);
+  const mkbSyncFailed = errs.some((e) => e.id === MKB_STORY_ID);
+  if (!mkbSyncFailed) {
+    const mkb = refreshMotherKnowsBestCiphertext(repoRoot, process.env);
+    if (mkb.status === "missing-md") {
+      // Unreleased / never synced locally — skip.
+    } else if (mkb.status === "missing-password") {
+      console.error(
+        "Mother Knows Best: set MOTHER_KNOWS_BEST_READER_PASSWORD in .env.local",
+      );
+      process.exit(1);
+    } else if (mkb.status === "updated") {
+      console.log(
+        `  enc   #${MKB_STORY_ID} mother-knows-best.enc.json (sourceSha256 ${mkb.sourceSha256})`,
+      );
+      const bump = bumpMotherKnowsBestCiphertextVersion(STORIES_JS);
+      if (bump.status === "updated") {
+        console.log(
+          `  enc   #${MKB_STORY_ID} storyCiphertextVersion ${bump.from} -> ${bump.to}`,
+        );
+      } else {
+        console.warn(`  enc   #${MKB_STORY_ID} version bump: ${bump.status}`);
+      }
+    } else if (mkb.status === "unchanged") {
+      console.log(`  enc   #${MKB_STORY_ID} ciphertext up to date`);
     }
   }
 

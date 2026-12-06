@@ -29,6 +29,9 @@ if [[ "${SKIP_STORY_SYNC:-}" != "1" ]]; then
   node scripts/index-optional-content.mjs
 fi
 
+echo "[pre-commit] verify Mother Knows Best ciphertext"
+node scripts/verify-mother-knows-best-ciphertext.mjs
+
 # Include generated outputs in this commit when they changed.
 git add -- assets/stories data/stories.js data/optional-content-index.js share
 
