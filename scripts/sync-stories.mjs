@@ -39,11 +39,6 @@ import {
   compiledSeriesMembers,
 } from "./lib/compile-series.mjs";
 import { loadEnvLocal } from "./lib/load-env-local.mjs";
-import {
-  MKB_STORY_ID,
-  refreshMotherKnowsBestCiphertext,
-  bumpMotherKnowsBestCiphertextVersion,
-} from "./lib/mother-knows-best-ciphertext.mjs";
 import { stashPasswordChapters } from "./lib/password-chapters.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -537,33 +532,6 @@ async function main() {
     const validIds = new Set(all.map((s) => s.id));
     pruned = pruneOrphans(validIds, all);
     for (const f of pruned) console.log(`  prune ${f}`);
-  }
-
-  const mkbSyncFailed = errs.some((e) => e.id === MKB_STORY_ID);
-  if (!mkbSyncFailed) {
-    const mkb = refreshMotherKnowsBestCiphertext(repoRoot, process.env);
-    if (mkb.status === "missing-md") {
-      // Unreleased / never synced locally — skip.
-    } else if (mkb.status === "missing-password") {
-      console.error(
-        "Mother Knows Best: set MOTHER_KNOWS_BEST_READER_PASSWORD in .env.local",
-      );
-      process.exit(1);
-    } else if (mkb.status === "updated") {
-      console.log(
-        `  enc   #${MKB_STORY_ID} mother-knows-best.enc.json (sourceSha256 ${mkb.sourceSha256})`,
-      );
-      const bump = bumpMotherKnowsBestCiphertextVersion(STORIES_JS);
-      if (bump.status === "updated") {
-        console.log(
-          `  enc   #${MKB_STORY_ID} storyCiphertextVersion ${bump.from} -> ${bump.to}`,
-        );
-      } else {
-        console.warn(`  enc   #${MKB_STORY_ID} version bump: ${bump.status}`);
-      }
-    } else if (mkb.status === "unchanged") {
-      console.log(`  enc   #${MKB_STORY_ID} ciphertext up to date`);
-    }
   }
 
   const dt = ((Date.now() - t0) / 1000).toFixed(1);
