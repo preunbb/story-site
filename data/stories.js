@@ -1942,7 +1942,7 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 27028,
+    wordCount: 27054,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:
