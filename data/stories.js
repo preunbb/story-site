@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 30199,
+    wordCount: 30202,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -1942,12 +1942,12 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 26788,
+    wordCount: 26935,
     title: "Mother Knows Best",
     brutalityRating: 4,
     access: "password",
     storyCiphertext: "assets/stories/mother-knows-best.enc.json",
-    storyCiphertextVersion: 5,
+    storyCiphertextVersion: 7,
     passwordGateHash:
       "8ea2feee6b5281530fc9cee81046f1883a1af9e6e7e0f198a2ef23620b9aded8",
     passwordGateDomain: "story-site:mother-knows-best:gate:",

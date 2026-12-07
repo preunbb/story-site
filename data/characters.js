@@ -1223,7 +1223,7 @@ window.DATA_CHARACTERS = [
     id: "nelson_masterson",
     name: "Nelson Masterson",
     gender: "M",
-    bio: "Arrogant Turgid U jock in Professor Coqtiz's class. Perfect control over his libido — the one boy who can stare, stroke, and still keep everything in his jeans when everyone else folds.",
+    bio: "Class clown and fat-cocked jock in Professor Coqtiz's class. Huge fan of Valerie's 'work'.",
     penisLengthInches: 10,
     testicleCount: 2,
     testicleSize: "large",
