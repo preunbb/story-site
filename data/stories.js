@@ -1557,7 +1557,7 @@ window.DATA_STORIES = [
   },
   {
     id: 48,
-    wordCount: 37845,
+    wordCount: 37835,
     title: "Quality Control",
     brutalityRating: 5,
     cover: "assets/covers/quality_control_cover_v1.jpg",
@@ -1942,7 +1942,7 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 27054,
+    wordCount: 27097,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:

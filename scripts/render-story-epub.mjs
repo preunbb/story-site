@@ -20,6 +20,7 @@
  *   node scripts/render-story-epub.mjs [storyId] [--out=path.epub]
  *                                       [--title="..."] [--no-cover]
  *                                       [--no-images]
+ *                                       [--cover=path/to/cover.jpg]
  *
  *   --title=    Override the story's display title (used everywhere the title
  *               appears: dc:title metadata, title page, contents, NCX, and the
@@ -59,12 +60,14 @@ import {
   chapterPlainTitle,
   buildStylesheet,
   collectReferencedSceneImages,
+  coverFromAbsolutePath,
   deterministicUuid,
   titledCoverForStory,
   nowIsoSecond,
   xhtmlPage,
 } from "./lib/epub-shared.mjs";
 import { buildZip } from "./lib/zip.mjs";
+import { expandOptionalContentMarkdown } from "./lib/optional-content.mjs";
 
 function parseArgs(argv) {
   const out = {
@@ -73,12 +76,15 @@ function parseArgs(argv) {
     title: null,
     noCover: false,
     noImages: false,
+    cover: null,
   };
   for (const arg of argv) {
     if (arg.startsWith("--out=")) {
       out.output = arg.slice("--out=".length);
     } else if (arg.startsWith("--title=")) {
       out.title = arg.slice("--title=".length);
+    } else if (arg.startsWith("--cover=")) {
+      out.cover = arg.slice("--cover=".length);
     } else if (arg === "--no-cover") {
       out.noCover = true;
     } else if (arg === "--no-images" || arg === "--text-only") {
@@ -359,6 +365,8 @@ function main() {
     process.exit(1);
   }
 
+  markdown = expandOptionalContentMarkdown(markdown);
+
   const readerPassword = readerPasswordForStory(story);
 
   const chapters = splitMarkdownByChapter(markdown);
@@ -369,7 +377,16 @@ function main() {
   let cover = null;
   if (!args.noCover) {
     try {
-      cover = titledCoverForStory(story);
+      if (args.cover) {
+        const abs = resolve(repoRoot, args.cover);
+        cover = coverFromAbsolutePath(abs);
+        if (!cover) {
+          console.error(`Cover image not found or unsupported: ${abs}`);
+          process.exit(1);
+        }
+      } else {
+        cover = titledCoverForStory(story);
+      }
     } catch (e) {
       console.error(`Could not build the cover: ${e.message}`);
       process.exit(1);

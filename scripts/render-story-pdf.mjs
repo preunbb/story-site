@@ -9,6 +9,7 @@
  *   node scripts/render-story-pdf.mjs --all
  *   node scripts/render-story-pdf.mjs [storyId] [--out=path.pdf]
  *                                       [--title="..."] [--no-images]
+ *                                       [--cover=path/to/cover.jpg]
  *
  * --all writes a text-only PDF of each story's public prose (the same
  * markdown the site reader shows, including preview extracts and
@@ -45,7 +46,11 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { loadEnvLocal } from "./lib/load-env-local.mjs";
-import { findStoryCover, titledCoverForStory } from "./lib/epub-shared.mjs";
+import {
+  coverFromAbsolutePath,
+  findStoryCover,
+  titledCoverForStory,
+} from "./lib/epub-shared.mjs";
 import {
   loadStories,
   findStory,
@@ -85,7 +90,14 @@ const CHROME_CANDIDATES = [
 ];
 
 function parseArgs(argv) {
-  const out = { id: 1, output: null, title: null, noImages: false, all: false };
+  const out = {
+    id: 1,
+    output: null,
+    title: null,
+    noImages: false,
+    all: false,
+    cover: null,
+  };
   for (const arg of argv) {
     if (arg === "--all") {
       out.all = true;
@@ -93,6 +105,8 @@ function parseArgs(argv) {
       out.output = arg.slice("--out=".length);
     } else if (arg.startsWith("--title=")) {
       out.title = arg.slice("--title=".length);
+    } else if (arg.startsWith("--cover=")) {
+      out.cover = arg.slice("--cover=".length);
     } else if (arg === "--no-images" || arg === "--text-only") {
       out.noImages = true;
     } else if (/^\d+$/.test(arg)) {
@@ -371,7 +385,15 @@ ${endHtml}
 
 /* ---------- main ---------- */
 
-function coverSrcForPdf(story) {
+function coverSrcForPdf(story, coverArg) {
+  if (coverArg) {
+    const abs = resolve(repoRoot, coverArg);
+    const desc = coverFromAbsolutePath(abs);
+    if (!desc) {
+      throw new Error(`Cover image not found or unsupported: ${abs}`);
+    }
+    return desc.src;
+  }
   try {
     const titled = titledCoverForStory(story);
     if (titled) return titled.src;
@@ -417,7 +439,7 @@ function renderPdf({ story, markdown, outPath, noImages, readerPassword, coverSr
     bodyHtml,
     chapters,
     readerPassword,
-    coverSrc: coverSrc || coverSrcForPdf(story),
+    coverSrc: coverSrc || coverSrcForPdf(story, null),
   });
 
   const resolvedOut = resolve(outPath);
@@ -531,6 +553,13 @@ function main() {
 
   const slug = slugify(story.title);
   const readerPassword = readerPasswordForStory(story);
+  let exportCoverSrc;
+  try {
+    exportCoverSrc = coverSrcForPdf(story, args.cover);
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
 
   // --out renders a PDF only, so the EPUB step never runs. renderPdf still
   // writes the titled cover JPEG under dist/covers/.
@@ -542,6 +571,7 @@ function main() {
         outPath: args.output,
         noImages: args.noImages,
         readerPassword,
+        coverSrc: exportCoverSrc,
       });
     } catch (e) {
       console.error(e.message);
@@ -557,6 +587,7 @@ function main() {
       outPath: join(DEFAULT_OUT_DIR, `${slug}.pdf`),
       noImages: true,
       readerPassword,
+      coverSrc: exportCoverSrc,
     });
   } catch (e) {
     console.error(e.message);
@@ -565,15 +596,19 @@ function main() {
 
   const epubScript = join(repoRoot, "scripts", "render-story-epub.mjs");
   const epubPath = join(DEFAULT_OUT_DIR, `${slug}.epub`);
+  const epubArgs = [
+    epubScript,
+    String(story.id),
+    `--title=${story.title}`,
+    "--no-images",
+    `--out=${epubPath}`,
+  ];
+  if (args.cover) {
+    epubArgs.push(`--cover=${args.cover}`);
+  }
   const epub = spawnSync(
     process.execPath,
-    [
-      epubScript,
-      String(story.id),
-      `--title=${story.title}`,
-      "--no-images",
-      `--out=${epubPath}`,
-    ],
+    epubArgs,
     { cwd: repoRoot, stdio: "inherit" },
   );
   if (epub.status !== 0) {
