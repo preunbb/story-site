@@ -1456,34 +1456,129 @@ html.ai-images-off .story-card-action:focus-visible {
   font-size: 0.95rem;
 }
 
-.fanart-intro {
-  margin: 0 0 1.5rem;
+.fanart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 52rem) {
+  .fanart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.35rem;
+    align-items: start;
+  }
+}
+
+.fanart-empty {
+  margin: 0;
   color: var(--ink-muted);
   font-size: 0.95rem;
+  grid-column: 1 / -1;
 }
 
-.fanart-list {
-  display: grid;
-  gap: 1.25rem;
+.fanart-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    165deg,
+    rgba(192, 16, 24, 0.14) 0%,
+    var(--grey-soft) 42%,
+    var(--grey-card) 100%
+  );
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
 }
 
-.fanart-figure {
+.fanart-card--source {
+  cursor: pointer;
+}
+
+.fanart-card--source:focus {
+  outline: none;
+}
+
+.fanart-card--source:focus-visible {
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.38),
+    0 0 0 2px var(--red-dim);
+}
+
+.fanart-card:hover {
+  border-color: var(--red-dim);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.fanart-card-media {
   margin: 0;
 }
 
-.fanart-figure img {
+.fanart-card-img {
   display: block;
   width: 100%;
-  max-width: 720px;
   height: auto;
-  border-radius: var(--radius);
   background: var(--grey-card);
 }
 
-.fanart-figure figcaption {
-  margin-top: 0.5rem;
+.fanart-card-body {
+  padding: 0.85rem 1rem 1rem;
+}
+
+.fanart-card-blurb {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+}
+
+.fanart-card-source {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.fanart-card-byline {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.fanart-card-byline em {
+  font-style: italic;
+}
+
+.fanart-card-artist-link {
+  color: var(--red-bright);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fanart-card-artist-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--red-dim);
+}
+
+.fanart-card-internal-link {
+  color: var(--red-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.fanart-card-internal-link:hover {
+  color: var(--ink);
 }
 
 .connections-intro {

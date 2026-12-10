@@ -115,7 +115,6 @@ function readerPasswordForStory(story) {
 
 function buildTitlePage(story, readerPassword) {
   const title = escapeHtml(story.title);
-  const summary = story.summary ? escapeHtml(story.summary) : "";
   const author = escapeHtml(AUTHOR);
   const password = readerPassword
     ? `    <p class="title-password">Online reader password: ${escapeHtml(readerPassword)}</p>\n`
@@ -126,7 +125,6 @@ function buildTitlePage(story, readerPassword) {
     body:
       `  <section epub:type="titlepage" class="titlepage">\n` +
       `    <h1 class="title-main">${title}</h1>\n` +
-      (summary ? `    <p class="title-summary">${summary}</p>\n` : "") +
       `    <p class="title-byline">${author}</p>\n` +
       password +
       `  </section>`,

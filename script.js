@@ -7,6 +7,8 @@
   var captions = [];
   var captionSections = [];
   var fanart = [];
+  /** While applyHash sets <details> open state, skip accordion toggle → URL sync. */
+  var captionHashSyncPaused = 0;
   var connections = [];
   var connectionsInfopanel = {};
 
@@ -2435,6 +2437,14 @@
       });
   }
 
+  function slugifyCaptionSection(title) {
+    return String(title || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function normalizeCaptionEntry(entry) {
     if (entry == null || String(entry).trim() === "") return null;
     var slug = "";
@@ -2520,6 +2530,10 @@
     fig.setAttribute("tabindex", "0");
     fig.setAttribute("title", "Click to enlarge");
     fig.setAttribute("data-caption-index", String(item.globalIndex));
+    if (item.slug) {
+      fig.id = "caption-" + item.slug;
+      fig.setAttribute("data-caption-slug", item.slug);
+    }
     var capHtml = item.caption
       ? '<figcaption class="scene-caption">' +
         escapeHtml(item.caption) +
@@ -2582,6 +2596,10 @@
 
       var det = document.createElement("details");
       det.className = "captions-accordion";
+      var sectionSlug = slugifyCaptionSection(sec.title);
+      if (sectionSlug) {
+        det.setAttribute("data-caption-section", sectionSlug);
+      }
 
       var sum = document.createElement("summary");
       sum.className = "captions-accordion-summary";
@@ -2605,6 +2623,38 @@
         body.appendChild(buildCaptionFigure(item));
       });
       det.appendChild(body);
+
+      det.addEventListener("toggle", function () {
+        if (captionHashSyncPaused) return;
+        if (!det.isConnected) return;
+        var current = parseHash();
+        if (current.tab !== "captions") return;
+        var curSlug = current.captionSlug
+          ? normalizeCaptionSlug(current.captionSlug)
+          : "";
+        if (!det.open) {
+          if (!curSlug) return;
+          if (sectionSlug && curSlug === sectionSlug) {
+            replaceCaptionsHash(null);
+            return;
+          }
+          var capInSection =
+            det.querySelector('[data-caption-slug="' + curSlug + '"]') ||
+            (document.getElementById("caption-" + curSlug) &&
+              det.contains(document.getElementById("caption-" + curSlug)));
+          if (capInSection) replaceCaptionsHash(null);
+          return;
+        }
+        if (curSlug) {
+          var figIn = det.querySelector('[data-caption-slug="' + curSlug + '"]');
+          if (figIn) {
+            replaceCaptionsHash(curSlug);
+            return;
+          }
+        }
+        if (sectionSlug) replaceCaptionsHash(sectionSlug);
+      });
+
       root.appendChild(det);
     });
   }
@@ -2740,34 +2790,129 @@
       .join("");
   }
 
+  function fanartEntries() {
+    return fanart.filter(function (item) {
+      return item && item.path;
+    });
+  }
+
+  function openFanartSource(url) {
+    if (!url) return;
+    try {
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (_e) {}
+  }
+
+  function wireFanartCardLink(card, url) {
+    if (!card || !url) return;
+    card.classList.add("fanart-card--source");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "link");
+    card.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) return;
+      openFanartSource(url);
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target && e.target.closest && e.target.closest("a")) return;
+      e.preventDefault();
+      openFanartSource(url);
+    });
+  }
+
+  function fanartStorySourceHref(story) {
+    if (!story) return "#stories";
+    if (!storyIsReadable(story)) return "#story/" + story.id;
+    return "#story/" + story.id + "/read";
+  }
+
   function renderFanartPanel() {
     var root = byId("fanart-list");
     if (!root) return;
     root.innerHTML = "";
-    root.className = "fanart-list";
-    if (!fanart.length) {
+    root.className = "fanart-grid";
+    var entries = fanartEntries();
+    if (!entries.length) {
       root.innerHTML =
-        '<p class="fanart-intro">Nothing here yet — fan art coming soon.</p>';
+        '<p class="fanart-empty">Nothing hung yet — send art and I&rsquo;ll pin it here with your link.</p>';
       return;
     }
-    fanart.forEach(function (item) {
-      if (!item || !item.path) return;
+    entries.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "fanart-card";
+
       var fig = document.createElement("figure");
-      fig.className = "fanart-figure";
+      fig.className = "fanart-card-media";
       var img = document.createElement("img");
+      img.className = "fanart-card-img";
       img.src = item.path;
       img.alt = item.alt || item.caption || "Fan art";
       img.loading = "lazy";
+      img.draggable = false;
       fig.appendChild(img);
-      if (item.caption || item.credit) {
-        var cap = document.createElement("figcaption");
-        var parts = [];
-        if (item.caption) parts.push(escapeHtml(item.caption));
-        if (item.credit) parts.push("<em>" + escapeHtml(item.credit) + "</em>");
-        cap.innerHTML = parts.join(" — ");
-        fig.appendChild(cap);
+      card.appendChild(fig);
+
+      if (item.caption || item.captionHtml || item.credit) {
+        var body = document.createElement("div");
+        body.className = "fanart-card-body";
+        if (item.caption || item.captionHtml) {
+          var blurb = document.createElement("p");
+          blurb.className = "fanart-card-blurb";
+          if (item.captionHtml) {
+            blurb.innerHTML = item.captionHtml;
+          } else {
+            blurb.textContent = item.caption;
+          }
+          body.appendChild(blurb);
+        }
+        if (item.storyRef && item.storyRef.id != null) {
+          var srcStory = getStoryById(item.storyRef.id);
+          if (srcStory) {
+            var srcCh =
+              item.storyRef.chapter != null
+                ? Number(item.storyRef.chapter)
+                : NaN;
+            var srcLabel =
+              "From " +
+              (srcStory.title || "Story") +
+              (!isNaN(srcCh) && srcCh >= 1 ? ", Chapter " + srcCh : "");
+            var srcLine = document.createElement("p");
+            srcLine.className = "fanart-card-source";
+            srcLine.innerHTML =
+              '<a class="fanart-card-internal-link" href="' +
+              escapeHtml(fanartStorySourceHref(srcStory)) +
+              '">' +
+              escapeHtml(srcLabel) +
+              "</a>";
+            body.appendChild(srcLine);
+          }
+        }
+        if (item.credit) {
+          var byline = document.createElement("p");
+          byline.className = "fanart-card-byline";
+          var profileUrl =
+            item.artistUrl ||
+            (item.url && String(item.url).replace(/\/status\/.*$/i, "")) ||
+            "";
+          if (profileUrl) {
+            byline.innerHTML =
+              "<em>by " +
+              '<a class="fanart-card-artist-link" href="' +
+              escapeHtml(profileUrl) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(String(item.credit)) +
+              "</a></em>";
+          } else {
+            byline.innerHTML =
+              "<em>by " + escapeHtml(String(item.credit)) + "</em>";
+          }
+          body.appendChild(byline);
+        }
+        card.appendChild(body);
       }
-      root.appendChild(fig);
+
+      wireFanartCardLink(card, item.url);
+      root.appendChild(card);
     });
   }
 
@@ -5560,21 +5705,46 @@
       });
   }
 
+  function captionIndexForSlug(slug) {
+    var norm = normalizeCaptionSlug(slug);
+    if (!norm) return -1;
+    for (var i = 0; i < captions.length; i++) {
+      if (!captions[i] || !captions[i].slug) continue;
+      if (normalizeCaptionSlug(captions[i].slug) === norm) return i;
+    }
+    return -1;
+  }
+
   function openCaptionLightboxForIndex(startIndex) {
     if (!sceneLightboxImg || !sceneLightbox) return;
     var slides = captionSlides();
     if (!slides.length) return;
-    sceneLightboxProfileMode = false;
-    sceneLightboxProfileName = null;
-    sceneLightboxReturnFocus = document.activeElement;
-    sceneLightboxSlides = slides;
     var i =
       typeof startIndex === "number" && !isNaN(startIndex)
         ? Math.max(0, Math.min(slides.length - 1, startIndex))
         : 0;
+    if (
+      sceneLightbox.classList.contains("open") &&
+      !sceneLightboxProfileMode &&
+      sceneLightboxSlides.length === slides.length &&
+      sceneLightboxIndex === i
+    ) {
+      return;
+    }
+    sceneLightboxProfileMode = false;
+    sceneLightboxProfileName = null;
+    sceneLightboxReturnFocus = document.activeElement;
+    sceneLightboxSlides = slides;
     sceneLightboxIndex = i;
     applySceneLightboxSlide();
     setSceneLightboxOpen(true);
+  }
+
+  function openCaptionLightboxForSlug(slug) {
+    var idx = captionIndexForSlug(slug);
+    if (idx < 0) return false;
+    openCaptionLightboxForIndex(idx);
+    return true;
   }
 
   function captionFigureTarget(fig) {
@@ -5601,6 +5771,8 @@
         e.preventDefault();
         return;
       }
+      var slugRaw = fig.getAttribute("data-caption-slug");
+      if (slugRaw) replaceCaptionsHash(slugRaw);
       var t = captionFigureTarget(fig);
       if (!t) return;
       openCaptionLightboxForIndex(t.idx);
@@ -5895,6 +6067,213 @@
         sceneStepLightbox(1);
       });
     }
+  }
+
+  function normalizeCaptionSlug(slug) {
+    return String(slug || "")
+      .trim()
+      .toLowerCase()
+      .replace(/^assets\/captions\//, "")
+      .replace(/\/final\.(png|gif|webp)$/i, "")
+      .replace(/\/$/, "");
+  }
+
+  function withCaptionHashSyncPaused(fn) {
+    captionHashSyncPaused++;
+    try {
+      fn();
+    } finally {
+      captionHashSyncPaused = Math.max(0, captionHashSyncPaused - 1);
+    }
+  }
+
+  function replaceCaptionsHash(slug) {
+    var norm = slug ? normalizeCaptionSlug(slug) : "";
+    var want = norm ? "#captions/" + norm : "#captions";
+    var cur = "#" + (location.hash || "").replace(/^#/, "");
+    if (cur.toLowerCase() === want.toLowerCase()) return;
+    try {
+      history.replaceState(null, "", want);
+    } catch (_e) {
+      location.hash = want.slice(1);
+    }
+  }
+
+  function scrollCaptionFigureIntoView(el) {
+    if (!el) return;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        try {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (_e) {
+          el.scrollIntoView();
+        }
+      });
+    });
+  }
+
+  function captionSlugMatchesHash(slug, hashState) {
+    if (!hashState || hashState.tab !== "captions" || !hashState.captionSlug) {
+      return false;
+    }
+    return (
+      normalizeCaptionSlug(hashState.captionSlug) === normalizeCaptionSlug(slug)
+    );
+  }
+
+  function captionDeepLinkWantsLightbox(hashState) {
+    return !!(
+      hashState &&
+      hashState.tab === "captions" &&
+      hashState.captionSlug &&
+      normalizeCaptionSlug(hashState.captionSlug)
+    );
+  }
+
+  function dismissCaptionLightboxUnlessHash(hashState) {
+    if (!sceneLightbox) return;
+    if (captionDeepLinkWantsLightbox(hashState)) return;
+    if (sceneLightbox.classList.contains("open")) {
+      closeSceneLightbox();
+    }
+    var active = document.activeElement;
+    if (
+      active &&
+      active.closest &&
+      (active.closest(".fanart-card--source") ||
+        active.closest("#scene-lightbox"))
+    ) {
+      try {
+        active.blur();
+      } catch (_e) {}
+    }
+  }
+
+  function applyCaptionsFromHash(state, attempt) {
+    attempt = typeof attempt === "number" ? attempt : 0;
+    var hashNow = parseHash();
+    if (state.captionSlug) {
+      if (hashNow.tab !== "captions") return;
+      if (!captionSlugMatchesHash(state.captionSlug, hashNow)) return;
+    }
+    ensureLazyTabPanel("captions");
+    var root = byId("captions-list");
+    if (!root) return;
+    var allDetails = root.querySelectorAll("details.captions-accordion");
+    var slug = state.captionSlug ? normalizeCaptionSlug(state.captionSlug) : "";
+
+    if (!slug) {
+      withCaptionHashSyncPaused(function () {
+        allDetails.forEach(function (d) {
+          d.open = false;
+        });
+      });
+      return;
+    }
+
+    var capEl = document.getElementById("caption-" + slug);
+    if (capEl) {
+      withCaptionHashSyncPaused(function () {
+        allDetails.forEach(function (d) {
+          d.open = d.contains(capEl);
+        });
+      });
+      if (!isElementMostlyInViewport(capEl)) {
+        scrollCaptionFigureIntoView(capEl);
+      }
+      if (state.openLightbox) {
+        requestAnimationFrame(function () {
+          if (!captionSlugMatchesHash(slug, parseHash())) return;
+          openCaptionLightboxForSlug(slug);
+        });
+      }
+      return;
+    }
+
+    var sectionDet = null;
+    allDetails.forEach(function (d) {
+      if (d.getAttribute("data-caption-section") === slug) sectionDet = d;
+    });
+    if (sectionDet) {
+      withCaptionHashSyncPaused(function () {
+        allDetails.forEach(function (d) {
+          d.open = d === sectionDet;
+        });
+      });
+      requestAnimationFrame(function () {
+        try {
+          sectionDet.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (_e) {
+          sectionDet.scrollIntoView();
+        }
+      });
+      return;
+    }
+
+    if (attempt < 12) {
+      setTimeout(function () {
+        var h = parseHash();
+        if (h.tab !== "captions") return;
+        if (state.captionSlug && !captionSlugMatchesHash(state.captionSlug, h)) {
+          return;
+        }
+        applyCaptionsFromHash(state, attempt + 1);
+      }, 50);
+    }
+  }
+
+  function captionsHashViewState(openLightbox) {
+    var h = parseHash();
+    return {
+      tab: "captions",
+      captionSlug: h.captionSlug,
+      openLightbox: !!openLightbox && !!h.captionSlug,
+    };
+  }
+
+  function queueCaptionsPanelHashSync(openLightbox) {
+    requestAnimationFrame(function () {
+      if (parseHash().tab !== "captions") return;
+      applyCaptionsFromHash(captionsHashViewState(openLightbox));
+    });
+  }
+
+  function navigateToCaptionSlug(slug) {
+    var norm = normalizeCaptionSlug(slug);
+    if (!norm) return;
+    showTab("captions");
+    var want = "captions/" + norm;
+    var cur = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (cur !== want) {
+      location.hash = want;
+    }
+    applyCaptionsFromHash({
+      tab: "captions",
+      captionSlug: norm,
+      openLightbox: true,
+    });
+    queueCaptionsPanelHashSync(true);
+  }
+
+  function bindFanartInternalCaptionLinksGlobal() {
+    if (document._fanartCaptionLinkBound) return;
+    document._fanartCaptionLinkBound = true;
+    document.addEventListener(
+      "click",
+      function (e) {
+        var a =
+          e.target &&
+          e.target.closest &&
+          e.target.closest("a.fanart-card-internal-link");
+        if (!a) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var href = a.getAttribute("href") || "";
+        var slug = href.replace(/^#captions\//i, "").split(/[?#]/)[0];
+        navigateToCaptionSlug(slug);
+      },
+      true,
+    );
   }
 
   function openScenesAccordionFor(storyId) {
@@ -6426,7 +6805,8 @@
 
   // Hash: tabs (#stories, …), #character/<id>, #story/<id>, #story/<id>/read,
   //       #story/<id>/read/<n> (1-based chapter from the reader sidebar),
-  //       #scenes/<id> (auto-expand that story's accordion)
+  //       #scenes/<id> (auto-expand that story's accordion),
+  //       #captions/<slug> (open section and scroll to that caption)
   var TAB_IDS = [
     "stories",
     "characters",
@@ -6493,6 +6873,7 @@
     } else if (name === "captions") {
       lazyTabPanelsDone.captions = true;
       renderCaptionsPanel();
+      queueCaptionsPanelHashSync(true);
     } else if (name === "fanart") {
       lazyTabPanelsDone.fanart = true;
       renderFanartPanel();
@@ -6643,6 +7024,12 @@
       var scNum = parseInt(scStoryRaw, 10);
       var scSid = String(scNum) === scStoryRaw ? scNum : scStoryRaw;
       return { tab: "scenes", scenesStoryId: scSid };
+    }
+    if (first === "captions" && parts[1]) {
+      return {
+        tab: "captions",
+        captionSlug: parts.slice(1).join("/"),
+      };
     }
     if (first === "connections" || (!first && queryChar)) {
       return {
@@ -8924,6 +9311,7 @@
 
   function applyHash() {
     var state = parseHash();
+    dismissCaptionLightboxUnlessHash(state);
     showTab(state.tab);
 
     if (state.readMode && state.storyId !== undefined) {
@@ -8977,6 +9365,14 @@
       setFlyoutPanelOpen(false);
       if (state.scenesStoryId !== undefined) {
         openScenesAccordionFor(state.scenesStoryId);
+      }
+      if (state.tab === "captions") {
+        applyCaptionsFromHash({
+          tab: "captions",
+          captionSlug: state.captionSlug,
+          openLightbox: !!state.captionSlug,
+        });
+        queueCaptionsPanelHashSync(!!state.captionSlug);
       }
       if (state.connectionsCharacterId) {
         var fromQuery = !!connectionsCharacterFromQuery();
@@ -9222,6 +9618,7 @@
     } catch (e) {}
 
     initTabs();
+    bindFanartInternalCaptionLinksGlobal();
     initCharactersGrid();
     initStoryFilters();
     bindAiImagesToggle();
