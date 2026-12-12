@@ -57,7 +57,7 @@
     {
       id: "newest",
       title: "Newest releases",
-      storyIds: [59, 60, 48, 58, 49, 47, 46, 42, 43, 45],
+      storyIds: [61, 59, 60, 48, 58, 49, 47, 46, 42, 43, 45],
     },
     {
       id: "lowblow-tober",
@@ -87,7 +87,7 @@
     {
       id: "overeasy",
       title: "OverEasy Technologies",
-      storyIds: [48, 32, 30, 31],
+      storyIds: [61, 48, 32, 30, 31],
     },
     {
       id: "gym",
