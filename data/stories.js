@@ -2032,11 +2032,10 @@ window.DATA_STORIES = [
   },
   {
     id: 61,
-    wordCount: 574,
+    wordCount: 575,
     title: "Andrea's New Jewelry",
     brutalityRating: 3,
-    summary:
-      "Post-coital bliss turns into a surprise delivery: OverEasy has turned the remains of Lucas's popped testicle into a bronze pendant, and Andrea cannot wait to wear her boyfriend's nut around her neck.",
+    summary: "Andrea gets new jewelry.",
     cover: "assets/covers/andrea_new_jewelry_cover_v2.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vRdf-lBjg5c8WG1iloPWuXRNsDoyaGjKhtOTPF4XrfKt_bECF4SaxZuZS2--bDzGBdmllY63fdIZqk_/pub",
