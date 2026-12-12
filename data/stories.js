@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 31363,
+    wordCount: 31434,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -2032,7 +2032,7 @@ window.DATA_STORIES = [
   },
   {
     id: 61,
-    wordCount: 575,
+    wordCount: 596,
     title: "Andrea's New Jewelry",
     brutalityRating: 3,
     summary: "Andrea gets new jewelry.",
