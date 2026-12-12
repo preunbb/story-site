@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 30202,
+    wordCount: 31363,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -2029,5 +2029,20 @@ window.DATA_STORIES = [
         title: "Mother Knows Best — Chapter 6: Life at Home",
       },
     ],
+  },
+  {
+    id: 61,
+    wordCount: 574,
+    title: "Andrea's New Jewelry",
+    brutalityRating: 3,
+    summary:
+      "Post-coital bliss turns into a surprise delivery: OverEasy has turned the remains of Lucas's popped testicle into a bronze pendant, and Andrea cannot wait to wear her boyfriend's nut around her neck.",
+    cover: "assets/covers/andrea_new_jewelry_cover_v2.jpg",
+    driveUrl:
+      "https://docs.google.com/document/d/e/2PACX-1vRdf-lBjg5c8WG1iloPWuXRNsDoyaGjKhtOTPF4XrfKt_bECF4SaxZuZS2--bDzGBdmllY63fdIZqk_/pub",
+    characterIds: ["andrea", "lucas", "tamara"],
+    state: 2,
+    releaseDate: "2026-12-12",
+    series: { id: "andrea-lucas", order: 3 },
   },
 ];
