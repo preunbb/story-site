@@ -70,3 +70,16 @@ export function expandOptionalContentMarkdown(markdown) {
     .filter((s) => s && s.trim().length > 0)
     .join("\n\n");
 }
+
+/** Markdown with optional-gated passages omitted entirely (AO3 / plain-text exports). */
+export function stripOptionalContentMarkdown(markdown) {
+  const regions = splitOptionalContentRegions(markdown);
+  if (regions.length === 1 && regions[0].type === "normal") {
+    return markdown;
+  }
+  return regions
+    .filter((r) => r.type === "normal")
+    .map((r) => r.markdown)
+    .filter((s) => s && s.trim().length > 0)
+    .join("\n\n");
+}

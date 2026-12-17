@@ -371,7 +371,7 @@ window.DATA_STORIES = [
     brutalityRating: 5,
     title: "Melody's First Time",
     summary:
-      "Richard tries to trick Melody with a fake biology assignment. She's always fantasized about certain things—and suddenly has access.",
+      "Melody works with her study buddies to learn some valuable lessons about male anatomy, and how it fails to maintain physical integrity beneath intense pressure.",
     cover: "assets/covers/melodys_first_time.jpg",
     amazonUrl:
       "https://www.amazon.com/Ballbusted-Girl-Next-Door-Melodys-ebook/dp/B07WW4WY5Q",
@@ -1885,7 +1885,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 31434,
+    wordCount: 32043,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -1942,7 +1942,7 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
-    wordCount: 27076,
+    wordCount: 27078,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:
@@ -1982,7 +1982,8 @@ window.DATA_STORIES = [
       },
       {
         path: "assets/scenes/mother_knows_best/mkb_yumi_triple_castration_v5_trophy.jpg",
-        caption: "Close trophy shot: Yumi pinches the specimen near her cleavage.",
+        caption:
+          "Close trophy shot: Yumi pinches the specimen near her cleavage.",
       },
     ],
     characterIds: [
@@ -2032,7 +2033,7 @@ window.DATA_STORIES = [
   },
   {
     id: 61,
-    wordCount: 596,
+    wordCount: 587,
     title: "Andrea's New Jewelry",
     brutalityRating: 3,
     summary: "Andrea gets new jewelry.",
