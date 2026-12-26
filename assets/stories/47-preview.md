@@ -100,11 +100,11 @@ Andrea was sure it was bruised; more specifically, from the subtle details of th
 
 She judged he had a 1 millimeter deep black bruise on the large, flat right side of his left testicle, far enough away from his epididymis to do no serious damage to his sperm count. It went deep, nearly to the core of his nut; her pointed tip must have started the injury, and her brutal knee had deepened it into something much worse. Still, it was really not so bad of a bruise, all things considered. This would make her goal easier; she didn’t want to pop the man, after all. He hadn’t done anything wrong yet. But this was a *Cherry Pop!* concert, and there were rules, and she’d come here for this exact opportunity.
 
-“This is good advice. And thanks for not, uh…kicking my nuts, I guess. I guess you’re just going to kick his balls tonight, right? And he’ll be safe from the other girls” Sunni looked jealously at Lucas.
+“This is good advice. And thanks for not, uh…kicking my nuts, I guess. I guess you’re just going to kick his balls tonight, right? And he’ll be safe from the other girls.” Sunni looked jealously at Lucas.
 
 Andrea sighed. “That’s partially right. Lucas is certainly safe for the night, but…I’m not that exclusive.”
 
-She pulled her foot back and slammed it up into the man’s crotch, doing her best to expand on the damage the usher had caused. Andrea was an expert on testicular damage, and could tell exactly where his last ballbusting had left the tiny, purple bruise; aiming for the same square millimeter of damaged nutflesh, she kicked as hard as she possibly could, driving the pointed heel of her boot into the softened, cracking shell. She ran forward when he fell over, dragging Lucas behind her as she punted the poor man again, this time in his other healthy nut, forming a new bruise of her own. Once again, the injury was nothing that’d take him out of the gene pool; she just wanted to give him a cute little permanent souvenir from his first *Pop*! show.
+She pulled her foot back and slammed it up into Sunni’s crotch, doing her best to expand on the damage the usher had caused. Andrea was an expert on testicular damage, and could tell exactly where his last ballbusting had left the tiny, purple bruise; aiming for the same square millimeter of damaged nutflesh, she kicked as hard as she possibly could, driving the pointed heel of her boot into the softened, cracking shell. She ran forward when he fell over, dragging Lucas behind her as she punted the poor man again, this time in his other healthy nut, forming a new bruise of her own. Once again, the injury was nothing that’d take him out of the gene pool; she just wanted to give him a cute little permanent souvenir from his first *Pop*! show.
 
 He collapsed to the floor, gibbering incoherently as he clutched his now equally bruised testes. His legs bicycle kicked below him, spasming randomly with his pain.
 
@@ -144,9 +144,9 @@ Tamara didn't understand the non sequitur. “Oh. So…you don't have student lo
 
 Tamara's eyes widened, realizing she was talking to the nepo-est of nepo babies.
 
-“You're Yvette *O’Darrigan?* Like, Over Easy CEO Zennia O’Darrigan’s daughter, Yvette O'Darrigan?”
+“You're Yvette *O’Darrigan?* Like, OverEasy CEO Zennia O’Darrigan’s daughter, Yvette O'Darrigan?”
 
-“Yup! But I don't want it to be about my mom, or her company or her trillion dollars or anything like that. I just want to learn. I know, for a fact, in my heart, that testicular surgery has always been my calling - I don't have it all figured out yet, but mom said you're the best to learn from.”
+“Yup! But I don't want it to be about my mom, or her company or her trillion dollars or anything like that. I just want to learn. I know, for a fact, in my heart, that testicular surgery has always been my calling. I don't have it all figured out yet, but mom said you're the best to learn from.”
 
 Tamara sighed. “You heard right. But first lesson here: the best surgery is the one you never have to perform. Most guys are incompetent at assessing their own injuries. They'll scream bloody murder that they've had a ball popped, or been neutered, or some other crazy exaggeration and when you actually inspect them, it'll just be some heavy bruising, or an easily repaired torsion or something.”
 
@@ -264,7 +264,7 @@ Tamara handed another ice pack and a couple pills to her most recent patient. Th
 
 It was an hour into the show, and they hadn’t had anything worse than some severe bruising to deal with. Tamara was grateful for that; she doubted Yvette could handle anything more medically complex than handing out ice and Tylenol. But she knew her luck wouldn’t last long.
 
-Right on cue, three guys hobbled in, each with their testicles in a different state of disarray. The femboy, complete with a full face of makeup and lewdly inappropriate miniskirt, was still tethered to his owner, who slipped her cuff off to leave her boytoy unprotected. His scrotum was a tangled mess beneath his girly clothes. Next to him, a very confused-looking man was clutching a bloated scrotum poking out of his fly. Between his hands, Tamara could see the two identical black bruises on each testicle, along with a webbing across their surface of other less severe bruises. And on the far right was a scrotum with the unmistakable asymmetry of a popped testicle.
+Right on cue, three guys hobbled in, each with their testicles in a different state of disarray. The femboy, complete with a full face of makeup and lewdly inappropriate miniskirt, was still tethered to his owner, who slipped her cuff off to leave her boytoy unprotected. His scrotum was a tangled mess beneath his girly clothes. Next to him, a very confused-looking Indian man was clutching a bloated scrotum poking out of his fly. Between his hands, Tamara could see the two identical black bruises on each testicle, along with a webbing across their surface of other less severe bruises. And on the far right was a scrotum with the unmistakable asymmetry of a popped testicle.
 
 Tamara was truly her sister’s twin; with a lifetime of practice, she needed little more than a glance to precisely assess common testicular injuries like these three. It’s why she’d gone into this career in the first place; her natural testicular savantry made her outcompete her peers with ease. In some ways, being Andrea’s sister taught her more about broken, twisted, ruptured and deadened testes than her years of medical school.
 
@@ -294,11 +294,11 @@ Yvette led the other two patients to her own curtained station.
 
 # <span class="doc-size-20pt">Chapter 9: Beat Drop</span>
 
-Yvette frowned at her first two patients for the night. She was really disappointed she didn’t get to cut open that other guy. Dr. Kastratmansen was so *mean*; she made a mental note to have Mom find a new, nicer mentor for her after today.
+Yvette frowned at her first two patients for the night. She was really disappointed she didn’t get to cut open that other guy. Dr. Kastratmansen was so *mean*. She made a mental note to have Mom find a new, nicer mentor for her after today.
 
 The whole monologue her boss had launched at her had mostly gone over her head, but she got the gist of it:
 
-*“Ignore whatever the patient says, and trust your own instincts no matter what”.*
+*“Ignore whatever the patient says, and trust your own instincts no matter what*.*”*
 
 As if she was a freshman with her first patient or something. Of course she knew to trust her own intuition over the patient’s screams! That was the exact strategy that had gotten her through every internship throughout the previous six years of undergrad.
 
@@ -309,7 +309,7 @@ Or…the girl, it seemed. Long, soft blonde hair framed her heart-shaped face, a
 Transgirl patients were her absolute favorite; they were so much more grateful after their surgeries than her cis guys, who always seemed so *mad* at her after she was done working on their genitals.
 
 
-“Hello! Welcome to the medical tent. You go by she/her pronouns, I’m assuming? You’ve come to the right place - if you’re looking for a sex change, I can lie and report that your balls are injured enough to require a….uh, snipping procedure!” Yvette was pretty sure that was the medical term.
+“Hello! Welcome to the medical tent. You go by she/her pronouns, I’m assuming? You’ve come to the right place — if you’re looking for a sex change, I can lie and report that your balls are injured enough to require a….uh, snipping procedure!” Yvette was pretty sure that was the medical term.
 
 “You won’t have to go through all the difficulty of getting a recommendation. I know the medical community doesn’t treat you girls the way it should; I really am happy to help you!”
 

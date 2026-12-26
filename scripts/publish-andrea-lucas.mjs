@@ -101,6 +101,7 @@ function main() {
   if (!args.skipSync) {
     run("sync", "node", ["scripts/sync-andrea-lucas-complete-to-dist.mjs"]);
     run("preview", "node", ["scripts/sync-andrea-part2-preview-md.mjs"]);
+    run("combined-preview", "node", ["scripts/sync-andrea-combined-preview-md.mjs"]);
   }
 
   const markdown = readAndreaCompleteMarkdown();

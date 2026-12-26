@@ -5,7 +5,7 @@
  * Wraps these scripts:
  *   1. scripts/make_cover.py   — generates the JPEG cover with the chosen
  *                                title overlaid (in the project's standard
- *                                Optima-on-dark-margin style).
+ *                                title and byline set into the artwork).
  *   2. scripts/render-story-epub.mjs — generates two EPUB variants:
  *        - <slug>.epub             : text-only, scene illustrations stripped.
  *                                    This is the canonical KDP / commercial

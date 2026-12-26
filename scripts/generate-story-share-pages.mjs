@@ -66,7 +66,9 @@ function absoluteCoverUrl(cover) {
 }
 
 function catalogHashForStory(story, chapterOneBased) {
-  const id = encodeURIComponent(String(story.id));
+  const catalogId =
+    story.catalogRedirectId != null ? story.catalogRedirectId : story.id;
+  const id = encodeURIComponent(String(catalogId));
   const comingSoon = story.state === 1 || story.state === "1";
   let url = `${SITE_ORIGIN}/#story/${id}`;
   if (!comingSoon) url += "/read";
@@ -78,6 +80,14 @@ function catalogHashForStory(story, chapterOneBased) {
     url += `/${Math.floor(chapterOneBased)}`;
   }
   return url;
+}
+
+function shareStoryForPage(story, stories) {
+  if (story.catalogRedirectId == null) return story;
+  return (
+    stories.find((s) => String(s.id) === String(story.catalogRedirectId)) ||
+    story
+  );
 }
 
 function buildPageHtml(story) {
@@ -228,13 +238,14 @@ function main() {
       continue;
     }
     ids.add(s.id);
-    const html = buildPageHtml(s);
+    const shareStory = shareStoryForPage(s, stories);
+    const html = buildPageHtml(shareStory);
     writeFileSync(join(shareOutDir, `${s.id}.html`), html, "utf8");
 
     if (Array.isArray(s.chapterShares)) {
       for (const chapterShare of s.chapterShares) {
         if (chapterShare == null || chapterShare.chapter == null) continue;
-        const chapterHtml = buildChapterPageHtml(s, chapterShare);
+        const chapterHtml = buildChapterPageHtml(shareStory, chapterShare);
         writeFileSync(
           join(shareOutDir, `${s.id}-${chapterShare.chapter}.html`),
           chapterHtml,

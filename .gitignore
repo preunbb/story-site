@@ -10,6 +10,9 @@ assets/stories/andrea_lucas.md
 # Unreleased story prose — present locally after `npm run sync`, never pushed.
 workers/story-views/.dev.vars
 
+# Local copy-edit queue (open/done/ignored grammar items).
+local/copy-edit/
+
 # Local-only archives / working files — not part of the live site.
 # Kept on disk; never pushed. GitHub Pages is capped at 1 GB.
 assets/obsolete/

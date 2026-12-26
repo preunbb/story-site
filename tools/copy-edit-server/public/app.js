@@ -1,21 +1,26 @@
-const $ = (sel, root = document) => root.querySelector(sel);
+const API = location.port === "8742" ? "" : "http://127.0.0.1:8742";
+const STORY_KEY = "copyEditStoryFilter";
+const ALL_STORIES = "all";
 
-async function loadHealth() {
-  try {
-    const r = await fetch("/api/health");
-    const j = await r.json();
-    const el = $("#health");
-    const bits = [];
-    if (!j.openai) bits.push("OpenAI key missing");
-    if (!j.googleCredentialsOk) bits.push("Google credentials missing");
-    if (!j.googleTokenSaved) bits.push("Google not connected");
-    el.textContent = bits.length ? bits.join(" · ") : "Ready";
-    el.classList.toggle("bad", bits.length > 0);
-  } catch {
-    $("#health").textContent = "Server unreachable";
-    $("#health").classList.add("bad");
-  }
-}
+let latestState = null;
+const pendingItems = new Map();
+const applyingJobs = [];
+const expandedOpenStories = new Set();
+const expandedEmptyOpenStories = new Set();
+const expandedDoneStories = new Set();
+let editQueue = Promise.resolve();
+let ignoreQueue = Promise.resolve();
+let queuedWrites = 0;
+let ignoreWrites = 0;
+const ignoredIds = new Set();
+let flashStatus = null;
+let nextJobId = 1;
+const IMPLEMENT_DEBOUNCE_MS = 1000;
+let implementBatch = [];
+let implementTimer = null;
+let implementJobId = null;
+
+const $ = (sel, root = document) => root.querySelector(sel);
 
 function esc(s) {
   return String(s)
@@ -24,263 +29,660 @@ function esc(s) {
     .replace(/>/g, "&gt;");
 }
 
-function renderStories(stories) {
-  const ul = $("#story-list");
-  ul.innerHTML = "";
-  for (const s of stories) {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "story-btn";
-    btn.dataset.rowIndex = String(s.rowIndex);
-    const title = document.createElement("span");
-    title.textContent = s.title;
-    btn.appendChild(title);
-    const meta = document.createElement("span");
-    meta.className = "story-meta";
-    if (s.driveUrl) {
-      const a = document.createElement("a");
-      a.href = s.driveUrl;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "Published doc";
-      meta.appendChild(a);
-      meta.appendChild(document.createTextNode(` · id ${s.id}`));
-    } else {
-      meta.textContent = `No driveUrl · id ${s.id}`;
-    }
-    btn.appendChild(meta);
-    li.appendChild(btn);
-    ul.appendChild(li);
-  }
+function applyingMessage(job) {
+  const noun = job.count === 1 ? "change" : "changes";
+  return `Applying ${job.count} ${noun} to fix "${job.label}" now...`;
 }
 
-let activeRow = null;
+function renderStatus() {
+  const el = $("#status-stack");
+  const lines = applyingJobs.map((job) => ({
+    text: applyingMessage(job),
+    kind: "applying",
+  }));
+  if (flashStatus?.text) lines.push(flashStatus);
+  if (!lines.length) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = lines
+    .map((line) => `<p class="status${line.kind ? ` ${esc(line.kind)}` : ""}">${esc(line.text)}</p>`)
+    .join("");
+}
 
-async function openStory(rowIndex) {
-  activeRow = rowIndex;
-  document.querySelectorAll(".story-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.rowIndex === String(rowIndex));
+function setStatus(text, kind) {
+  flashStatus = text ? { text, kind: kind || "" } : null;
+  renderStatus();
+}
+
+function hideNotif() {
+  const bar = $("#notif-bar");
+  if (!bar) return;
+  bar.hidden = true;
+  const text = $("#notif-text");
+  if (text) text.textContent = "";
+}
+
+function showNotif(text) {
+  const bar = $("#notif-bar");
+  const label = $("#notif-text");
+  if (!bar || !label) return;
+  label.textContent = String(text || "Implement failed.");
+  bar.hidden = false;
+}
+
+function errorTypeLabel(item) {
+  const why = String(item?.why || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return why || item?.categoryLabel || item?.category || "Other";
+}
+
+function failedItemMeta(row, batch) {
+  const fromBatch = (batch || []).find((item) => String(item.id) === String(row.id));
+  return {
+    storyTitle:
+      row.storyTitle ||
+      fromBatch?.storyTitle ||
+      row.storyId ||
+      fromBatch?.storyId ||
+      "Unknown story",
+    type: errorTypeLabel(row) !== "Other" ? errorTypeLabel(row) : errorTypeLabel(fromBatch),
+    error: row.error || "Implement failed.",
+  };
+}
+
+function groupedImplementFailure(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.storyTitle)) {
+      groups.set(row.storyTitle, { types: [], errors: [] });
+    }
+    const group = groups.get(row.storyTitle);
+    if (row.type && !group.types.includes(row.type)) group.types.push(row.type);
+    if (row.error && !group.errors.includes(row.error)) group.errors.push(row.error);
+  }
+  return [...groups.entries()]
+    .map(([storyTitle, group]) => {
+      const types = group.types.join("; ") || "selected fixes";
+      const typeText = /[.!?]$/.test(types) ? types : `${types}.`;
+      const errors = group.errors.join(" ");
+      return `${storyTitle}: ${typeText} ${errors}`.trim();
+    })
+    .join("\n");
+}
+
+function implementFailureMessage(state, batch) {
+  const failed = state?.failed || [];
+  if (!failed.length) return "Implement failed.";
+  return groupedImplementFailure(failed.map((row) => failedItemMeta(row, batch)));
+}
+
+function implementCatchMessage(error, batch) {
+  const rows = (batch || []).map((item) => ({
+    storyTitle: item.storyTitle || item.storyId || "Unknown story",
+    type: errorTypeLabel(item),
+    error: String(error || "Implement failed."),
+  }));
+  if (!rows.length) return String(error || "Implement failed.");
+  return groupedImplementFailure(rows);
+}
+
+function startApplyingJob(items) {
+  const job = {
+    id: nextJobId,
+    label: categoryOf(items[0]).label,
+    count: items.length,
+  };
+  nextJobId += 1;
+  applyingJobs.push(job);
+  flashStatus = null;
+  renderStatus();
+  return job.id;
+}
+
+function finishApplyingJob(jobId) {
+  const index = applyingJobs.findIndex((job) => job.id === jobId);
+  if (index !== -1) applyingJobs.splice(index, 1);
+  renderStatus();
+}
+
+async function api(path, opts) {
+  const res = await fetch(`${API}${path}`, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.status);
+  return data;
+}
+
+function whyText(item) {
+  return String(item.why || "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function categoryOf(item) {
+  const why = whyText(item);
+  return {
+    id: item.category || "other",
+    label: why || item.categoryLabel || item.category || "Other",
+  };
+}
+
+function sortedOpen(rows) {
+  return [...rows].sort((a, b) => {
+    const left = categoryOf(a).label.localeCompare(categoryOf(b).label);
+    if (left) return left;
+    return String(a.current).localeCompare(String(b.current));
   });
+}
 
-  const detail = $("#detail");
-  detail.hidden = false;
-  $("#chapters").innerHTML = '<p class="loading">Loading outline…</p>';
-  $("#detail-title").textContent = "";
-  $("#detail-links").innerHTML = "";
+function openSectionsOf(state) {
+  return state?.openSections || [];
+}
 
-  const r = await fetch(`/api/story/${rowIndex}/outline`);
-  const j = await r.json();
-  if (!r.ok) {
-    $("#chapters").innerHTML = `<p class="status-line err">${esc(j.error || r.status)}</p>`;
-    return;
+function selectedStoryId() {
+  return $("#story-select")?.value || localStorage.getItem(STORY_KEY) || ALL_STORIES;
+}
+
+function visibleOpenSections(state) {
+  const sections = openSectionsOf(state);
+  const storyId = selectedStoryId();
+  if (!storyId || storyId === ALL_STORIES) return sections;
+  return sections.filter((section) => String(section.storyId) === String(storyId));
+}
+
+function fillStories(state) {
+  const sel = $("#story-select");
+  if (!sel) return;
+  const current = selectedStoryId();
+  sel.innerHTML = "";
+  const all = document.createElement("option");
+  all.value = ALL_STORIES;
+  all.textContent = "All stories";
+  sel.appendChild(all);
+  const excludedIds = new Set(
+    (state.openSections || []).filter((section) => section.wontFix || section.excluded).map((section) => String(section.storyId)),
+  );
+  for (const story of state.stories || []) {
+    const opt = document.createElement("option");
+    opt.value = String(story.id);
+    const excluded = excludedIds.has(String(story.id));
+    opt.textContent = excluded ? `${story.title} (#${story.id}) — excluded` : `${story.title} (#${story.id})`;
+    opt.disabled = excluded;
+    sel.appendChild(opt);
   }
+  const known = [...sel.options].some((opt) => opt.value === String(current) && !opt.disabled);
+  sel.value = known ? String(current) : ALL_STORIES;
+}
 
-  $("#detail-title").textContent = j.title;
-  const links = $("#detail-links");
-  links.innerHTML = "";
-  if (j.driveUrl) {
-    const pub = document.createElement("a");
-    pub.href = j.driveUrl;
-    pub.target = "_blank";
-    pub.rel = "noopener noreferrer";
-    pub.textContent = "Published (raw)";
-    links.appendChild(pub);
+function findOpenItem(state, errorId) {
+  for (const section of openSectionsOf(state)) {
+    const item = (section.open || []).find((row) => row.id === errorId);
+    if (item) return { item, storyId: section.storyId, title: section.title, open: section.open };
   }
-  if (j.driveDocId) {
-    if (links.childNodes.length) links.appendChild(document.createTextNode(" · "));
-    const ed = document.createElement("a");
-    ed.href = `https://docs.google.com/document/d/${j.driveDocId}/edit`;
-    ed.target = "_blank";
-    ed.rel = "noopener noreferrer";
-    ed.textContent = "Editable doc";
-    links.appendChild(ed);
-  } else {
-    if (links.childNodes.length) links.appendChild(document.createTextNode(" · "));
-    links.appendChild(
-      document.createTextNode("No drive_doc_id — check dist/drive_doc_ids.json"),
-    );
-  }
+  return null;
+}
 
-  const wrap = $("#chapters");
+function ignoreOpenItem(found) {
+  ignoredIds.add(found.item.id);
+  const openSections = openSectionsOf(latestState).map((section) => ({
+    ...section,
+    open: (section.open || []).filter((item) => item.id !== found.item.id),
+  }));
+  const doneSections = (latestState.doneSections || []).map((section) => ({
+    ...section,
+    done: [...(section.done || [])],
+  }));
+  let doneSection = doneSections.find((section) => String(section.storyId) === String(found.storyId));
+  if (!doneSection) {
+    doneSection = { storyId: found.storyId, title: found.title, done: [] };
+    doneSections.unshift(doneSection);
+  }
+  doneSection.done = [{ ...found.item, status: "ignored" }, ...(doneSection.done || [])];
+  render({
+    ...latestState,
+    openSections,
+    doneSections,
+    openCount: openSections.reduce((n, section) => n + (section.open?.length || 0), 0),
+  });
+  setStatus("Ignored. This error will not come back after Sync.", "ok");
+  enqueueIgnore(async () => {
+    try {
+      await api(`/api/errors/${encodeURIComponent(found.item.id)}/ignore`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ storyId: found.storyId }),
+      });
+    } catch (e) {
+      ignoredIds.delete(found.item.id);
+      if (latestState) render(latestState);
+      setStatus(String(e.message), "err");
+    }
+  });
+}
+
+function errorRow(item, storyId, excluded = false) {
+  const actions = excluded
+    ? ""
+    : `<button type="button" class="btn implement" data-act="implement" data-id="${esc(item.id)}" data-story-id="${esc(storyId)}">Implement</button>
+        <button type="button" class="btn ignore" data-act="ignore" data-id="${esc(item.id)}" data-story-id="${esc(storyId)}">Ignore</button>`;
+  return `
+      <td class="current">${esc(item.current)}</td>
+      <td class="proposed">${esc(item.proposed)}</td>
+      <td class="why">${esc(item.why || "")}</td>
+      <td class="actions">${actions}</td>`;
+}
+
+function renderOpenTable(section) {
+  const rows = sortedOpen(section.open || []);
+  const excluded = section.wontFix || section.excluded;
+  const table = document.createElement("table");
+  table.className = "open-table grouped";
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Current</th>
+        <th>Proposed</th>
+        <th>Why</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>`;
+  const body = table.querySelector("tbody");
+  let lastCategory = null;
+  for (const item of rows) {
+    const cat = categoryOf(item);
+    if (cat.id !== lastCategory) {
+      const count = rows.filter((row) => categoryOf(row).id === cat.id).length;
+      const head = document.createElement("tr");
+      head.className = "category-row";
+      const fixAll = !excluded && count > 1
+        ? `<button type="button" class="btn fix-all" data-act="implement-category" data-category="${esc(cat.id)}" data-story-id="${esc(section.storyId)}">Fix all ${count}</button>`
+        : "";
+      head.innerHTML = `
+        <td colspan="4">
+          <div class="category-head">
+            <strong>${esc(cat.label)}</strong>
+            ${fixAll}
+          </div>
+        </td>`;
+      body.appendChild(head);
+      lastCategory = cat.id;
+    }
+    const tr = document.createElement("tr");
+    tr.innerHTML = errorRow(item, section.storyId, excluded);
+    body.appendChild(tr);
+  }
+  return table;
+}
+
+function formatCleanDate(isoDate) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ""));
+  if (!match) return "";
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function cleanAsOfLabel(section) {
+  if ((section.open || []).length) return "";
+  const formatted = formatCleanDate(section.cleanAsOf);
+  return formatted ? `Completely edited as of ${formatted}` : "";
+}
+
+function storySummary(section, count, syncLabel) {
+  const clean = cleanAsOfLabel(section);
+  return `
+      <summary>
+        <span class="story-title">${esc(section.title)}</span>
+        ${section.wontFix || section.excluded ? `<span class="wont-fix-label">Excluded</span>` : ""}
+        ${clean ? `<span class="clean-as-of">${esc(clean)}</span>` : ""}
+        <span class="count">${count}</span>
+        ${section.wontFix || section.excluded ? "" : `<button type="button" class="btn sync" data-act="sync" data-story-id="${esc(section.storyId)}">${esc(syncLabel)}</button>`}
+      </summary>`;
+}
+
+function renderOpen(state) {
+  const wrap = $("#open-sections");
+  const empty = $("#open-empty");
+  const sections = visibleOpenSections(state);
+  const total = sections
+    .filter((section) => !section.wontFix)
+    .reduce((n, section) => n + (section.open?.length || 0), 0);
+  $("#open-count").textContent = String(total);
   wrap.innerHTML = "";
-  if (!j.chapters?.length) {
-    wrap.innerHTML = '<p class="empty">No chapters found.</p>';
-    return;
-  }
-
-  for (const ch of j.chapters) {
-    const det = document.createElement("details");
-    det.className = "chapter";
-    det.dataset.chapterIndex = String(ch.index);
-
-    const sum = document.createElement("summary");
-    sum.textContent = `${ch.title} (${ch.wordCount} words)`;
-    det.appendChild(sum);
-
-    const body = document.createElement("div");
-    body.className = "chapter-body";
-
-    const wait = document.createElement("p");
-    wait.className = "loading";
-    wait.textContent = "Open this section to analyze.";
-    body.appendChild(wait);
-
-    det.appendChild(body);
-
-    det.addEventListener("toggle", async () => {
-      if (!det.open || det.dataset.loaded === "1") return;
-      wait.textContent = "Analyzing…";
-      try {
-        const ar = await fetch(
-          `/api/story/${rowIndex}/chapter/${ch.index}/analyze`,
-          { method: "POST" },
-        );
-        const aj = await ar.json();
-        if (!ar.ok) throw new Error(aj.error || ar.status);
-        det.dataset.loaded = "1";
-        body.innerHTML = "";
-        if (!aj.issues?.length) {
-          body.innerHTML = '<p class="empty">No issues reported.</p>';
-          return;
-        }
-        for (const issue of aj.issues) {
-          body.appendChild(renderIssue(rowIndex, ch.index, issue));
-        }
-        const submit = document.createElement("button");
-        submit.type = "button";
-        submit.className = "btn primary";
-        submit.textContent = "Submit accepted fixes to Google Doc";
-        submit.dataset.rowIndex = String(rowIndex);
-        submit.dataset.chapterIndex = String(ch.index);
-        submit.addEventListener("click", () => submitChapter(rowIndex, ch.index, submit));
-        body.appendChild(submit);
-        const status = document.createElement("p");
-        status.className = "status-line";
-        status.hidden = true;
-        status.dataset.role = "submit-status";
-        body.appendChild(status);
-      } catch (e) {
-        wait.textContent = "";
-        wait.className = "status-line err";
-        wait.textContent = String(e.message);
+  empty.hidden = sections.length > 0;
+  for (const section of sections) {
+    const box = document.createElement("details");
+    const excluded = section.wontFix || section.excluded;
+    box.className = excluded ? "open-story wont-fix" : "open-story";
+    const storyKey = String(section.storyId ?? section.title);
+    const hasOpen = (section.open || []).length > 0;
+    box.open = hasOpen
+      ? expandedOpenStories.has(storyKey)
+      : expandedEmptyOpenStories.has(storyKey);
+    box.addEventListener("toggle", () => {
+      if (hasOpen) {
+        if (box.open) expandedOpenStories.add(storyKey);
+        else expandedOpenStories.delete(storyKey);
+      } else if (box.open) {
+        expandedEmptyOpenStories.add(storyKey);
+      } else {
+        expandedEmptyOpenStories.delete(storyKey);
       }
     });
-
-    wrap.appendChild(det);
+    box.innerHTML = storySummary(section, section.open?.length || 0, "Sync");
+    if (hasOpen) {
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      tableWrap.appendChild(renderOpenTable(section));
+      box.appendChild(tableWrap);
+    } else {
+      const note = document.createElement("p");
+      const clean = cleanAsOfLabel(section);
+      note.className = clean ? "empty clean-as-of" : "empty";
+      note.textContent = clean || "No open errors.";
+      box.appendChild(note);
+    }
+    wrap.appendChild(box);
   }
 }
 
-function renderIssue(rowIndex, chapterIndex, issue) {
-  const wrap = document.createElement("div");
-  wrap.className = "issue" + (issue.warning ? " warn" : "");
-
-  if (issue.reason) {
-    const r = document.createElement("div");
-    r.className = "issue-reason";
-    r.textContent = issue.reason;
-    wrap.appendChild(r);
-  }
-  if (issue.warning) {
-    const w = document.createElement("div");
-    w.className = "issue-reason";
-    w.textContent = issue.warning;
-    wrap.appendChild(w);
-  }
-
-  const diff = document.createElement("div");
-  diff.className = "diff";
-
-  const before = document.createElement("div");
-  before.className = "before";
-  before.innerHTML = `<label>Before</label><pre>${esc(issue.before)}</pre>`;
-
-  const after = document.createElement("div");
-  after.className = "after";
-  after.innerHTML = `<label>After</label><pre>${esc(issue.after)}</pre>`;
-
-  diff.appendChild(before);
-  diff.appendChild(after);
-  wrap.appendChild(diff);
-
-  const name = `decision-${rowIndex}-${chapterIndex}-${issue.id}`;
-  const radios = document.createElement("div");
-  radios.className = "radio-row";
-
-  const rejLbl = document.createElement("label");
-  const rej = document.createElement("input");
-  rej.type = "radio";
-  rej.name = name;
-  rej.value = "reject";
-  rej.checked = true;
-  rejLbl.appendChild(rej);
-  rejLbl.appendChild(document.createTextNode(" Reject"));
-
-  const accLbl = document.createElement("label");
-  const acc = document.createElement("input");
-  acc.type = "radio";
-  acc.name = name;
-  acc.value = "accept";
-  accLbl.appendChild(acc);
-  accLbl.appendChild(document.createTextNode(" Accept"));
-
-  radios.appendChild(rejLbl);
-  radios.appendChild(accLbl);
-  wrap.appendChild(radios);
-
-  return wrap;
-}
-
-async function submitChapter(rowIndex, chapterIndex, btn) {
-  const chapterBody = btn.closest(".chapter-body");
-  const issues = [];
-  for (const box of chapterBody.querySelectorAll(".issue")) {
-    const radios = box.querySelectorAll('input[type="radio"]');
-    const picked = [...radios].find((r) => r.checked);
-    if (!picked || picked.value !== "accept") continue;
-    const pres = box.querySelectorAll(".diff pre");
-    const before = pres[0]?.textContent ?? "";
-    const after = pres[1]?.textContent ?? "";
-    issues.push({ before, after });
-  }
-
-  const status = chapterBody.querySelector('[data-role="submit-status"]');
-  status.hidden = false;
-  status.classList.remove("err");
-  btn.disabled = true;
-
-  try {
-    const r = await fetch(`/api/story/${rowIndex}/apply`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ edits: issues }),
+function renderDone(state) {
+  const wrap = $("#done-sections");
+  const empty = $("#done-empty");
+  const sections = state.doneSections || [];
+  const total = sections.reduce((n, s) => n + (s.done?.length || 0), 0);
+  $("#done-count").textContent = String(total);
+  wrap.innerHTML = "";
+  empty.hidden = total > 0;
+  for (const section of sections) {
+    const box = document.createElement("details");
+    box.className = "done-story";
+    const storyKey = String(section.storyId ?? section.title);
+    box.open = expandedDoneStories.has(storyKey);
+    box.addEventListener("toggle", () => {
+      if (box.open) expandedDoneStories.add(storyKey);
+      else expandedDoneStories.delete(storyKey);
     });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || r.status);
-    status.textContent = `Applied ${j.replacements} replacement(s). Refresh the Google Doc to verify.`;
-  } catch (e) {
-    status.classList.add("err");
-    status.textContent = String(e.message);
-  } finally {
-    btn.disabled = false;
+    const count = section.done?.length || 0;
+    const rows = (section.done || [])
+      .map((item) => {
+        return `
+        <tr>
+          <td class="current">${esc(item.current)}</td>
+          <td class="proposed">${esc(item.proposed)}</td>
+          <td class="why">${esc(item.why || "")}</td>
+          <td><span class="badge ${esc(item.status)}">${esc(item.status)}</span></td>
+        </tr>`;
+      })
+      .join("");
+    box.innerHTML = `
+      ${storySummary(section, count, "Sync")}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Current</th>
+              <th>Proposed</th>
+              <th>Why</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    wrap.appendChild(box);
+  }
+}
+
+function overlayState(state) {
+  if (!state) return state;
+  if (ignoredIds.size) {
+    const openIds = new Set();
+    for (const section of openSectionsOf(state)) {
+      for (const item of section.open || []) openIds.add(item.id);
+    }
+    for (const id of [...ignoredIds]) {
+      if (!openIds.has(id)) ignoredIds.delete(id);
+    }
+    if (ignoredIds.size) {
+      state = {
+        ...state,
+        openSections: openSectionsOf(state).map((section) => ({
+          ...section,
+          open: (section.open || []).filter((item) => !ignoredIds.has(item.id)),
+        })),
+      };
+    }
+  }
+  if (!pendingItems.size) return state;
+  const ids = new Set(pendingItems.keys());
+  const openSections = openSectionsOf(state).map((section) => ({
+    ...section,
+    open: (section.open || []).filter((item) => !ids.has(item.id)),
+  }));
+  const sections = (state.doneSections || []).map((section) => ({
+    ...section,
+    done: (section.done || []).filter((item) => !ids.has(item.id)),
+  }));
+  for (const item of pendingItems.values()) {
+    const storyId = String(item.storyId ?? "");
+    let section = sections.find((row) => String(row.storyId) === storyId);
+    if (!section) {
+      const openSection = openSectionsOf(state).find((row) => String(row.storyId) === storyId);
+      section = {
+        storyId: item.storyId,
+        title: item.storyTitle || openSection?.title || `Story ${item.storyId}`,
+        done: [],
+      };
+      sections.unshift(section);
+    }
+    section.done = [{ ...item, status: "applying" }, ...section.done];
+  }
+  return {
+    ...state,
+    openSections,
+    doneSections: sections,
+  };
+}
+
+function render(state) {
+  latestState = state;
+  const view = overlayState(state);
+  fillStories(view);
+  renderOpen(view);
+  renderDone(view);
+}
+
+function enqueueEdit(task) {
+  queuedWrites += 1;
+  const run = editQueue.then(task, task).finally(() => {
+    queuedWrites -= 1;
+  });
+  editQueue = run.catch(() => {});
+  return run;
+}
+
+function enqueueIgnore(task) {
+  ignoreWrites += 1;
+  const run = ignoreQueue.then(task, task).finally(() => {
+    ignoreWrites -= 1;
+  });
+  ignoreQueue = run.catch(() => {});
+  return run;
+}
+
+function queueImplementItems(items, storyId, storyTitle) {
+  const fresh = items.filter((item) => !pendingItems.has(item.id));
+  if (!fresh.length) return;
+  markPending(fresh, storyId, storyTitle);
+  for (const item of fresh) {
+    implementBatch.push({ ...item, storyId, storyTitle });
+  }
+  if (!implementJobId) implementJobId = startApplyingJob(implementBatch);
+  else {
+    const job = applyingJobs.find((row) => row.id === implementJobId);
+    if (job) {
+      job.count = implementBatch.length;
+      job.label = implementBatch.length === 1 ? categoryOf(implementBatch[0]).label : "selected fixes";
+      renderStatus();
+    }
+  }
+  clearTimeout(implementTimer);
+  implementTimer = setTimeout(flushImplementBatch, IMPLEMENT_DEBOUNCE_MS);
+}
+
+function flushImplementBatch() {
+  const batch = implementBatch;
+  const jobId = implementJobId;
+  implementBatch = [];
+  implementTimer = null;
+  implementJobId = null;
+  if (!batch.length) return;
+  enqueueEdit(async () => {
+    try {
+      const state = await api("/api/implement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: batch.map((item) => ({ storyId: item.storyId, errorId: item.id })),
+        }),
+      });
+      clearPending(batch.map((item) => item.id));
+      finishApplyingJob(jobId);
+      render(state);
+      if (state.failed?.length) {
+        const message = implementFailureMessage(state, batch);
+        showNotif(message);
+        setStatus(
+          `Implemented ${state.applied}. ${state.failed.length} failed: ${message}`,
+          "err",
+        );
+      } else if (!applyingJobs.length) {
+        hideNotif();
+        setStatus(
+          batch.length === 1
+            ? "Implemented in the Google Doc."
+            : `Implemented ${state.applied} error(s) in the Google Doc.`,
+          "ok",
+        );
+      }
+    } catch (e) {
+      clearPending(batch.map((item) => item.id));
+      finishApplyingJob(jobId);
+      if (latestState) render(latestState);
+      const message = implementCatchMessage(e.message, batch);
+      showNotif(message);
+      setStatus(message, "err");
+    }
+  });
+}
+
+function markPending(items, storyId, storyTitle) {
+  for (const item of items) {
+    pendingItems.set(item.id, { ...item, storyId, storyTitle });
+  }
+  if (latestState) render(latestState);
+}
+
+function clearPending(ids) {
+  for (const id of ids) pendingItems.delete(id);
+}
+
+async function refresh() {
+  render(await api("/api/state"));
+}
+
+function syncStory(storyId, btn) {
+  if (!storyId) return;
+  if (btn) btn.disabled = true;
+  setStatus("Syncing this story…");
+  enqueueEdit(async () => {
+    try {
+      const state = await api("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ storyId }),
+      });
+      render(state);
+      const bits = [`Added ${state.added} error(s).`];
+      if (state.skippedIgnored) bits.push(`${state.skippedIgnored} ignored item(s) stayed hidden.`);
+      if (state.usedModel) bits.push(`Model pass: ${state.model}.`);
+      else bits.push("No model API key, so Sync used local copy-edit rules.");
+      if (state.modelError) bits.push(state.modelError);
+      setStatus(bits.join(" "), "ok");
+    } catch (e) {
+      setStatus(String(e.message), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+}
+
+function onPageClick(ev) {
+  const btn = ev.target.closest("button[data-act]");
+  if (!btn || !latestState) return;
+  const blocked = openSectionsOf(latestState).find(
+    (row) => String(row.storyId) === String(btn.dataset.storyId) && (row.wontFix || row.excluded),
+  );
+  if (blocked) return;
+  if (btn.dataset.act === "sync") {
+    ev.preventDefault();
+    ev.stopPropagation();
+    syncStory(btn.dataset.storyId, btn);
+    return;
+  }
+  const storyId = btn.dataset.storyId;
+  const section = openSectionsOf(latestState).find((row) => String(row.storyId) === String(storyId));
+  if (btn.dataset.act === "implement-category") {
+    const items = (section?.open || []).filter(
+      (item) => categoryOf(item).id === btn.dataset.category && !pendingItems.has(item.id),
+    );
+    if (!items.length) return;
+    queueImplementItems(items, section.storyId, section.title);
+    return;
+  }
+  if (btn.dataset.act === "implement") {
+    const found = findOpenItem(latestState, btn.dataset.id);
+    if (!found || pendingItems.has(found.item.id)) return;
+    queueImplementItems([found.item], found.storyId, found.title);
+    return;
+  }
+  if (btn.dataset.act === "ignore") {
+    const found = findOpenItem(latestState, btn.dataset.id);
+    if (!found || pendingItems.has(found.item.id)) return;
+    ignoreOpenItem(found);
   }
 }
 
 async function init() {
-  await loadHealth();
-  const r = await fetch("/api/stories");
-  const j = await r.json();
-  if (!r.ok) {
-    $("#story-list").innerHTML = `<li class="status-line err">${esc(j.error)}</li>`;
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.hostname !== "") {
+    document.body.innerHTML = "<p style='padding:2rem'>This copy-edit UI is local only.</p>";
     return;
   }
-  renderStories(j.stories);
+  try {
+    await refresh();
+  } catch (e) {
+    setStatus(
+      `Copy-edit server is not running. Start it with npm run copy-edit-server. ${e.message}`,
+      "err",
+    );
+    return;
+  }
 
-  $("#story-list").addEventListener("click", (ev) => {
-    const btn = ev.target.closest(".story-btn");
-    if (!btn) return;
-    openStory(Number(btn.dataset.rowIndex));
+  $("#story-select")?.addEventListener("change", () => {
+    localStorage.setItem(STORY_KEY, $("#story-select").value);
+    if (latestState) render(latestState);
   });
+
+  document.body.addEventListener("click", onPageClick);
+  $("#notif-dismiss")?.addEventListener("click", hideNotif);
 }
 
 init();

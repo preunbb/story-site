@@ -7,8 +7,11 @@ When reviewing or fixing story prose typos/grammar, **do not flag or “fix”**
 - Curly/smart quotes that face the wrong way (misrotated `“ ” ‘ ’`)
 - Straight/flat quotes (`"` / `'`) that “should” be curly
 - Misplaced or invisible italic / bold runs that readers cannot see in normal reading (Drive/sync formatting ghosts, orphan emphasis spans, bold/italic that doesn’t change apparent wording)
+- Spaces after ellipses — `word…Next` and `word… Next` are both correct. Do not add or remove a space after `…` or `...`.
 
 Focus on real typos, wrong words, grammar, and the catalog style preferences in `.cursor/rules/copy-edit-spellchecker.mdc`.
+
+On later passes, do not bring up an error the user already fixed, do not suggest reverting a fix, and do not bring up an error the user already ignored. Check `local/copy-edit/state.json` before reporting.
 
 ## Image Generation
 

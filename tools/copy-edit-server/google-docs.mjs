@@ -57,13 +57,17 @@ export function saveCredentials(token) {
 }
 
 export function getAuthorizedClient(port) {
-  const client = makeOAuth2Client(port);
-  const tok = loadSavedCredentials();
-  if (tok) {
-    client.setCredentials(tok);
-    return client;
+  try {
+    const client = makeOAuth2Client(port);
+    const tok = loadSavedCredentials();
+    if (tok) {
+      client.setCredentials(tok);
+      return client;
+    }
+    return null;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 export function authUrl(client) {

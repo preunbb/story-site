@@ -44,6 +44,10 @@ jobs:
             --exclude 'node_modules/' \
             --exclude 'dist/' \
             --exclude 'tools/' \
+            --exclude 'copy-edit.html' \
+            --exclude 'copy-edit.js' \
+            --exclude 'copy-edit.css' \
+            --exclude 'local/' \
             --exclude 'assets/obsolete/' \
             --exclude 'assets/bad/' \
             --exclude 'assets/captions/tocaption/' \

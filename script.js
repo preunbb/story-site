@@ -48,63 +48,6 @@
       label: "Lowblowtober",
     },
   ];
-  /**
-   * Catalog page sections. Newest is a highlight row and may repeat cards
-   * that also appear in later sections. Any listed id is owned, so leftovers
-   * go into Short and non-canon stories.
-   */
-  var CATALOG_SECTIONS = [
-    {
-      id: "newest",
-      title: "Newest releases",
-      storyIds: [61, 59, 60, 48, 58, 49, 47, 46, 42, 43, 45],
-    },
-    {
-      id: "lowblow-tober",
-      title: "Lowblowtober",
-      storyIds: [50, 51, 52, 53, 54, 55, 56, 57],
-    },
-    {
-      id: "epic",
-      title: "Epic length stories",
-      storyIds: [48, 47, 43, 19, 27, 1, 2, 49, 25],
-    },
-    {
-      id: "arena",
-      title: "Ballbusting Arena",
-      storyIds: [42, 10, 16, 14, 15, 5],
-    },
-    {
-      id: "melody",
-      title: "Melody's Adventures in Testicular Violence",
-      storyIds: [46, 20, 26, 11],
-    },
-    {
-      id: "red-dragon",
-      title: "Red Dragon Stories",
-      storyIds: [44, 45, 40, 21],
-    },
-    {
-      id: "overeasy",
-      title: "OverEasy Technologies",
-      storyIds: [61, 48, 32, 30, 31],
-    },
-    {
-      id: "gym",
-      title: "Gym stories",
-      storyIds: [59, 28, 24, 8],
-    },
-    {
-      id: "no-nut-narrator",
-      title: "No Nut Narrator",
-      storyIds: [34, 35],
-    },
-    {
-      id: "scripts",
-      title: "Scripts",
-      storyIds: [23, 33, 37],
-    },
-  ];
   var readerAbort = null;
   var readerStory = null;
 
@@ -616,6 +559,13 @@
     return stories.filter(function (s) {
       return s.id === id || Number(s.id) === Number(id);
     })[0];
+  }
+
+  /** Old Part 1 / Part 2 catalog ids now open the combined Andrea and Lucas entry. */
+  function resolveCatalogStoryId(id) {
+    var story = getStoryById(id);
+    if (story && story.catalogRedirectId != null) return story.catalogRedirectId;
+    return id;
   }
 
   /** 1 = coming soon, 2 = released (default), 3 = in progress (partial / ongoing). */
@@ -1277,8 +1227,6 @@
 
   function formatStoryPreviewPurchaseHtml(story) {
     if (!storyHasPreviewRead(story)) return "";
-    var kofiUrl = storyPreviewKofiUrl(story);
-    var amazonUrl = storyPreviewAmazonUrl(story);
     var fullStory = andreaLucasFullStory();
     var bereavementFull = bereavementFullStory();
     var fullLink = "";
@@ -1297,6 +1245,70 @@
         null,
       );
     }
+    var multiPart =
+      story.purchaseParts && story.purchaseParts.length >= 2;
+    if (multiPart) {
+      var partLinks = [];
+      var hasKofi = false;
+      var hasAmazon = false;
+      for (var pi = 0; pi < story.purchaseParts.length; pi++) {
+        var part = story.purchaseParts[pi];
+        var partKofi =
+          typeof part.kofiUrl === "string" ? part.kofiUrl.trim() : "";
+        var partAmazon =
+          typeof part.amazonUrl === "string" ? part.amazonUrl.trim() : "";
+        if (partKofi) {
+          hasKofi = true;
+          partLinks.push(
+            storyPreviewPurchaseLink(
+              partKofi,
+              part.kofiLabel || "Buy part " + (part.part || pi + 1) + " on Ko-Fi",
+              "kofi",
+              null,
+            ),
+          );
+        }
+        if (partAmazon) {
+          hasAmazon = true;
+          partLinks.push(
+            storyPreviewPurchaseLink(
+              partAmazon,
+              part.amazonLabel ||
+                "Buy part " + (part.part || pi + 1) + " on Amazon",
+              "amazon",
+              null,
+            ),
+          );
+        }
+      }
+      if (fullLink) partLinks.push(fullLink);
+      if (!partLinks.length) return "";
+      var multiStores = [hasKofi ? "Ko-fi" : "", hasAmazon ? "Amazon" : ""]
+        .filter(Boolean)
+        .join(" and ");
+      var multiText = multiStores
+        ? "If you enjoyed this, and want to read hundreds more pages about shattered testicles, ruined reproductive abilities, and all sorts of man-destroying, woman-dominating exploits, the rest is now available on " +
+          multiStores +
+          "!"
+        : "Enjoyed the preview? Unlock the full story with your purchase password.";
+      var multiNote =
+        hasKofi && hasAmazon
+          ? '<p class="story-reader-preview-cta-note"><em>(Ko-Fi is cheaper for you and pays me more)</em></p>'
+          : "";
+      return (
+        '<aside class="story-reader-preview-cta">' +
+        '<p class="story-reader-preview-cta-text">' +
+        multiText +
+        "</p>" +
+        '<div class="story-reader-preview-cta-actions">' +
+        partLinks.filter(Boolean).join("") +
+        "</div>" +
+        multiNote +
+        "</aside>"
+      );
+    }
+    var kofiUrl = storyPreviewKofiUrl(story);
+    var amazonUrl = storyPreviewAmazonUrl(story);
     if (!kofiUrl && !amazonUrl && !fullLink) return "";
     var partOrder =
       story.series && typeof story.series.order === "number"
@@ -1679,28 +1691,59 @@
         );
       }
     }
-    var amazonUrl = storyCatalogAmazonUrl(story);
-    if (amazonUrl) {
-      buttons.push(
-        storyTextListActionButton({
-          href: amazonUrl,
-          label: "Buy on Amazon",
-          variant: "amazon",
-          external: true,
-          tooltip: storyHasKofiOption(story) ? KOFI_PREFERENCE_TOOLTIP : null,
-        }),
-      );
-    }
-    var kofiUrl = storyCatalogKofiUrl(story);
-    if (kofiUrl) {
-      buttons.push(
-        storyTextListActionButton({
-          href: kofiUrl,
-          label: "Buy on Ko-fi",
-          variant: "kofi",
-          external: true,
-        }),
-      );
+    if (story.purchaseParts && story.purchaseParts.length >= 2) {
+      for (var pbi = 0; pbi < story.purchaseParts.length; pbi++) {
+        var buyPart = story.purchaseParts[pbi];
+        var partNum =
+          typeof buyPart.part === "number" && !isNaN(buyPart.part)
+            ? buyPart.part
+            : pbi + 1;
+        if (buyPart.amazonUrl) {
+          buttons.push(
+            storyTextListActionButton({
+              href: buyPart.amazonUrl,
+              label: "Buy part " + partNum + " on Amazon",
+              variant: "amazon",
+              external: true,
+              tooltip: buyPart.kofiUrl ? KOFI_PREFERENCE_TOOLTIP : null,
+            }),
+          );
+        }
+        if (buyPart.kofiUrl) {
+          buttons.push(
+            storyTextListActionButton({
+              href: buyPart.kofiUrl,
+              label: "Buy part " + partNum + " on Ko-fi",
+              variant: "kofi",
+              external: true,
+            }),
+          );
+        }
+      }
+    } else {
+      var amazonUrl = storyCatalogAmazonUrl(story);
+      if (amazonUrl) {
+        buttons.push(
+          storyTextListActionButton({
+            href: amazonUrl,
+            label: "Buy on Amazon",
+            variant: "amazon",
+            external: true,
+            tooltip: storyHasKofiOption(story) ? KOFI_PREFERENCE_TOOLTIP : null,
+          }),
+        );
+      }
+      var kofiUrl = storyCatalogKofiUrl(story);
+      if (kofiUrl) {
+        buttons.push(
+          storyTextListActionButton({
+            href: kofiUrl,
+            label: "Buy on Ko-fi",
+            variant: "kofi",
+            external: true,
+          }),
+        );
+      }
     }
     if (!buttons.length) return "";
     return '<div class="story-card-actions">' + buttons.join("") + "</div>";
@@ -1944,6 +1987,11 @@
     var sa = storyStateSortKey(a);
     var sb = storyStateSortKey(b);
     if (sa !== sb) return sa - sb;
+    return compareStoriesByLastUpdated(a, b);
+  }
+
+  /** Newest last-updated date first. Uses the latest published chapter date. */
+  function compareStoriesByLastUpdated(a, b) {
     var ta = releaseDateSortKey(a);
     var tb = releaseDateSortKey(b);
     var aDated = isFinite(ta);
@@ -1998,7 +2046,7 @@
       var ib = storySeriesOrder(b);
       if (ia !== ib) return ia - ib;
     }
-    return compareStories(a, b);
+    return compareStoriesByLastUpdated(a, b);
   }
 
   function passesLengthFilter(story, selectedLengthTag) {
@@ -2146,41 +2194,6 @@
     });
   }
 
-  function catalogStoryEntry(entry) {
-    if (entry && typeof entry === "object") return entry;
-    return { id: entry };
-  }
-
-  function catalogOwnedStoryIds() {
-    var owned = {};
-    for (var i = 0; i < CATALOG_SECTIONS.length; i++) {
-      var sec = CATALOG_SECTIONS[i];
-      for (var j = 0; j < sec.storyIds.length; j++) {
-        owned[catalogStoryEntry(sec.storyIds[j]).id] = true;
-      }
-    }
-    return owned;
-  }
-
-  /** Card-only view of a story. Does not change the catalog entry itself. */
-  function presentCatalogStory(story, entry) {
-    if (!entry || entry.chapter == null) return story;
-    var chapter = Number(entry.chapter);
-    var share = storyChapterShareConfig(story, chapter);
-    var presented = {};
-    var key;
-    for (key in story) {
-      if (Object.prototype.hasOwnProperty.call(story, key)) {
-        presented[key] = story[key];
-      }
-    }
-    presented.title = entry.title || (share && share.title) || story.title;
-    presented.cover = (share && share.cover) || story.cover;
-    presented.coverFlip = null;
-    presented.catalogChapter = chapter;
-    return presented;
-  }
-
   function createStoryCard(s) {
     var card = document.createElement("article");
     card.className = "story-card";
@@ -2235,25 +2248,6 @@
     return card;
   }
 
-  function appendCatalogSection(catalog, title, sectionId, storyList) {
-    if (!storyList.length) return;
-    var section = document.createElement("section");
-    section.className = "stories-section";
-    section.setAttribute("aria-labelledby", "stories-section-" + sectionId);
-    var heading = document.createElement("h2");
-    heading.className = "stories-section-title";
-    heading.id = "stories-section-" + sectionId;
-    heading.textContent = title;
-    var grid = document.createElement("div");
-    grid.className = "stories-grid";
-    storyList.forEach(function (s) {
-      grid.appendChild(createStoryCard(s));
-    });
-    section.appendChild(heading);
-    section.appendChild(grid);
-    catalog.appendChild(section);
-  }
-
   function renderStoriesGrid() {
     var catalog = byId("stories-catalog");
     if (!catalog) return;
@@ -2281,45 +2275,22 @@
       if (!passesBrutalityFilter(s, bMode, bLevel)) return false;
       return true;
     });
-    var visibleById = {};
-    list.forEach(function (s) {
-      visibleById[Number(s.id)] = s;
+    list.sort(function (a, b) {
+      return compareStoriesForFilter(a, b, activeSeries);
     });
-    var ownedIds = catalogOwnedStoryIds();
-    var leftovers = list
-      .filter(function (s) {
-        return !ownedIds[Number(s.id)];
-      })
-      .sort(compareStories);
 
     catalog.innerHTML = "";
-    var rendered = 0;
-    for (var i = 0; i < CATALOG_SECTIONS.length; i++) {
-      var sec = CATALOG_SECTIONS[i];
-      var sectionStories = [];
-      for (var j = 0; j < sec.storyIds.length; j++) {
-        var entry = catalogStoryEntry(sec.storyIds[j]);
-        var match = visibleById[Number(entry.id)];
-        if (match) sectionStories.push(presentCatalogStory(match, entry));
-      }
-      if (sectionStories.length) {
-        appendCatalogSection(catalog, sec.title, sec.id, sectionStories);
-        rendered += sectionStories.length;
-      }
-    }
-    if (leftovers.length) {
-      appendCatalogSection(
-        catalog,
-        "Short and non-canon stories",
-        "more",
-        leftovers,
-      );
-      rendered += leftovers.length;
-    }
-    if (!rendered) {
+    if (!list.length) {
       catalog.innerHTML =
         '<p class="stories-catalog-empty">No stories match these filters.</p>';
+      return;
     }
+    var grid = document.createElement("div");
+    grid.className = "stories-grid";
+    list.forEach(function (s) {
+      grid.appendChild(createStoryCard(s));
+    });
+    catalog.appendChild(grid);
   }
 
   function storyHasScenes(s) {
@@ -3020,6 +2991,7 @@
     var story = getStoryById(storyId);
     if (!story) return null;
     if (story.id === 49 || story.id === "49") return "bereavement";
+    if (story.id === 62 || story.id === "62") return "andrea-lucas";
     if (story.series && story.series.id === "andrea-lucas") {
       var order = story.series.order;
       if (typeof order === "number" && order >= 1) {
@@ -3031,6 +3003,7 @@
 
   function connectionSpoilerTitle(key) {
     if (key === "bereavement") return "Bereavement Counseling";
+    if (key === "andrea-lucas") return "Andrea & Lucas";
     var m = /^andrea-lucas:(\d+)$/.exec(String(key || ""));
     if (m) return "Andrea & Lucas Part " + m[1];
     return "these";
@@ -7006,6 +6979,7 @@
       var storyIdRaw = parts[1];
       var num = parseInt(storyIdRaw, 10);
       var sid = String(num) === storyIdRaw ? num : storyIdRaw;
+      sid = resolveCatalogStoryId(sid);
       var readMode = parts[2] === "read";
       var chapter = null;
       if (readMode && parts[3]) {
@@ -7023,6 +6997,7 @@
       var scStoryRaw = parts[1];
       var scNum = parseInt(scStoryRaw, 10);
       var scSid = String(scNum) === scStoryRaw ? scNum : scStoryRaw;
+      scSid = resolveCatalogStoryId(scSid);
       return { tab: "scenes", scenesStoryId: scSid };
     }
     if (first === "captions" && parts[1]) {
@@ -9309,7 +9284,28 @@
     setFlyoutPanelOpen(false);
   }
 
+  function rewriteCatalogRedirectHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    var parts = raw.split("/").filter(function (p) {
+      return p.length > 0;
+    });
+    if (!parts.length) return false;
+    var first = String(parts[0] || "").toLowerCase();
+    if (first !== "story" && first !== "scenes") return false;
+    if (!parts[1]) return false;
+    var redirected = resolveCatalogStoryId(
+      String(parseInt(parts[1], 10)) === parts[1]
+        ? parseInt(parts[1], 10)
+        : parts[1],
+    );
+    if (String(redirected) === String(parts[1])) return false;
+    parts[1] = String(redirected);
+    location.hash = parts.join("/");
+    return true;
+  }
+
   function applyHash() {
+    if (rewriteCatalogRedirectHash()) return;
     var state = parseHash();
     dismissCaptionLightboxUnlessHash(state);
     showTab(state.tab);
@@ -9502,9 +9498,9 @@
         return r.text();
       })
       .then(function (md) {
-        var meta = getStoryById(43);
+        var meta = getStoryById(62) || getStoryById(43);
         if (!meta) {
-          fail("Missing catalog story id 43 (Andrea and Lucas: Part 1).");
+          fail("Missing catalog story id 62 (Andrea and Lucas).");
           return;
         }
         article.innerHTML = storyMarkdownToSafeHtml(md, meta);
@@ -9618,6 +9614,18 @@
     } catch (e) {}
 
     initTabs();
+    if (isLocalDevHost()) {
+      var otherMenu = byId("tabs-other-menu");
+      if (otherMenu && !byId("local-copy-edit-link")) {
+        var copyEditLink = document.createElement("a");
+        copyEditLink.id = "local-copy-edit-link";
+        copyEditLink.href = "copy-edit.html";
+        copyEditLink.className = "tab";
+        copyEditLink.setAttribute("role", "menuitem");
+        copyEditLink.textContent = "Copy edit";
+        otherMenu.appendChild(copyEditLink);
+      }
+    }
     bindFanartInternalCaptionLinksGlobal();
     initCharactersGrid();
     initStoryFilters();

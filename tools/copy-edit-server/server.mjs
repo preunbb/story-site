@@ -1,10 +1,10 @@
 /**
  * Local-only copy-editing UI for Drive-backed stories.
- * Binds to 127.0.0.1 only. Requires OPENAI_API_KEY and Google OAuth (credentials.json).
+ * Binds to 127.0.0.1 only.
  */
 
 import express from "express";
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createContext, Script } from "node:vm";
@@ -13,31 +13,45 @@ import {
   makeTurndown,
   fetchMarkdownFromPublishUrl,
 } from "../../scripts/lib/published-doc-markdown.mjs";
-import { countWords } from "../../scripts/lib/count-words.mjs";
+import { loadEnvLocal } from "../../scripts/lib/load-env-local.mjs";
 
+import { analyzeStory, availableModel } from "./analyze.mjs";
 import {
-  authUrl,
-  getAuthorizedClient,
-  loadCredentials,
-  makeOAuth2Client,
-  saveCredentials,
-  batchReplaceAllText,
-} from "./google-docs.mjs";
+  fetchDocPlainText,
+  getDocsAuth,
+  googleAuthStatus,
+  replaceUniqueText,
+  replaceUniqueTexts,
+} from "./google-auth.mjs";
+import { expandErrors } from "./snippets.mjs";
+import {
+  ensureCategories,
+  findOpen,
+  loadState,
+  markStoryClean,
+  mergeErrors,
+  setWontFix,
+  moveToDone,
+  REPO_ROOT,
+  saveState,
+  storyBucket,
+} from "./store.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = resolve(__dirname, "../..");
 const STORIES_JS = join(REPO_ROOT, "data", "stories.js");
 const DRIVE_IDS_JSON = join(REPO_ROOT, "dist", "drive_doc_ids.json");
 
+loadEnvLocal(REPO_ROOT);
+
 const PORT = Number(process.env.COPY_EDIT_PORT || 8742);
 const HOST = "127.0.0.1";
-const OPENAI_KEY = process.env.OPENAI_API_KEY || "";
-const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
-const OPENAI_URL =
-  process.env.OPENAI_BASE_URL?.replace(/\/$/, "") || "https://api.openai.com/v1";
-const DRIVE_IDS_PRESENT = existsSync(DRIVE_IDS_JSON);
+
+let storiesCache = null;
+let storiesMtime = 0;
 
 function loadStories() {
+  const mtime = statSync(STORIES_JS).mtimeMs;
+  if (storiesCache && mtime === storiesMtime) return storiesCache;
   const code = readFileSync(STORIES_JS, "utf8");
   const sandbox = { window: {} };
   createContext(sandbox);
@@ -46,295 +60,648 @@ function loadStories() {
   if (!Array.isArray(stories)) {
     throw new Error("data/stories.js did not populate window.DATA_STORIES");
   }
-  return stories;
+  // Part 1 / Part 2 are catalog aliases of the combined Andrea and Lucas doc.
+  // Copy-edit only the full version (story 62).
+  storiesCache = stories.filter((story) => {
+    const id = String(story.id);
+    return id !== "43" && id !== "47";
+  });
+  storiesMtime = mtime;
+  return storiesCache;
 }
 
-function loadDriveMappingsByTitle() {
-  const map = new Map();
-  if (!existsSync(DRIVE_IDS_JSON)) return map;
+const documentLocks = new Map();
+let mutationChain = Promise.resolve();
+
+async function withLock(locks, key, work) {
+  const previous = locks.get(key) || Promise.resolve();
+  let release;
+  const current = new Promise((resolve) => {
+    release = resolve;
+  });
+  locks.set(
+    key,
+    previous.then(() => current).catch(() => current),
+  );
+  await previous.catch(() => {});
   try {
-    const j = JSON.parse(readFileSync(DRIVE_IDS_JSON, "utf8"));
-    for (const row of j.mappings || []) {
-      if (row.story_title && row.drive_doc_id) {
-        map.set(row.story_title, row.drive_doc_id);
+    return await work();
+  } finally {
+    release();
+  }
+}
+
+async function withDocumentLock(documentId, work) {
+  return withLock(documentLocks, documentId, work);
+}
+
+async function withMutationLock(work) {
+  const previous = mutationChain;
+  let release;
+  mutationChain = new Promise((resolve) => {
+    release = resolve;
+  });
+  await previous.catch(() => {});
+  try {
+    return await work();
+  } finally {
+    release();
+  }
+}
+
+function applyDriveDocId(byId, storyId, docId) {
+  const id = String(docId || "").trim();
+  if (!id) return;
+  const key = String(storyId);
+  const prev = byId.get(key) || { story_id: Number(storyId) || storyId };
+  byId.set(key, {
+    ...prev,
+    drive_doc_id: id,
+    edit_url: `https://docs.google.com/document/d/${id}/edit`,
+  });
+}
+
+function loadDriveMappings() {
+  const byId = new Map();
+  if (existsSync(DRIVE_IDS_JSON)) {
+    try {
+      const j = JSON.parse(readFileSync(DRIVE_IDS_JSON, "utf8"));
+      for (const row of j.mappings || []) {
+        if (row.story_id != null && row.drive_doc_id) {
+          byId.set(String(row.story_id), row);
+        }
       }
+    } catch {
+      /* ignore */
     }
-  } catch {
-    /* ignore */
   }
-  return map;
+
+  // Premium / unreleased edit IDs stay in gitignored .env.local.
+  applyDriveDocId(byId, 43, process.env.ANDREA_LUCAS_EDIT_DOC_ID);
+  applyDriveDocId(byId, 47, process.env.ANDREA_LUCAS_EDIT_DOC_ID);
+  applyDriveDocId(byId, 62, process.env.ANDREA_LUCAS_EDIT_DOC_ID);
+  applyDriveDocId(byId, 49, process.env.BEREAVEMENT_EDIT_DOC_ID);
+  for (const [key, value] of Object.entries(process.env)) {
+    const match = /^STORY_(\d+)_DRIVE_DOC_ID$/.exec(key);
+    if (match) applyDriveDocId(byId, match[1], value);
+  }
+  return byId;
 }
 
-/**
- * @param {string} markdown
- * @returns {{ index: number, title: string, body: string }[]}
- */
-function splitIntoChapters(markdown) {
-  const md = markdown.replace(/\r\n/g, "\n");
-  const chunks = md.split(/(?=^#{1,6}\s+)/m).filter((c) => c.trim().length);
-  return chunks.map((chunk, index) => {
-    const lines = chunk.trimEnd().split("\n");
-    const first = lines[0] ?? "";
-    const hm = first.match(/^(#{1,6})\s+(.+)$/);
-    if (hm) {
-      return {
-        index,
-        title: hm[2].trim(),
-        body: lines.slice(1).join("\n").trim(),
-      };
+function storyMeta(story, driveMap) {
+  const mapping = driveMap.get(String(story.id)) || null;
+  return {
+    id: story.id,
+    title: story.title,
+    driveUrl: story.driveUrl || mapping?.publish_url || null,
+    driveDocId: mapping?.drive_doc_id || null,
+    editUrl: mapping?.edit_url || (mapping?.drive_doc_id
+      ? `https://docs.google.com/document/d/${mapping.drive_doc_id}/edit`
+      : null),
+  };
+}
+
+async function loadStoryText(story, driveMap, auth) {
+  const mapping = driveMap.get(String(story.id));
+  if (auth && mapping?.drive_doc_id) {
+    const doc = await fetchDocPlainText(auth, mapping.drive_doc_id);
+    return { text: doc.text, source: "google-doc", title: doc.title };
+  }
+  const mdPath = join(REPO_ROOT, "assets", "stories", `${story.id}.md`);
+  if (existsSync(mdPath)) {
+    return { text: readFileSync(mdPath, "utf8"), source: "local-md", title: story.title };
+  }
+  const publishUrl = story.driveUrl || mapping?.publish_url;
+  if (publishUrl) {
+    const markdown = await fetchMarkdownFromPublishUrl(publishUrl, makeTurndown());
+    return { text: markdown, source: "published-doc", title: story.title };
+  }
+  throw new Error("No Google Doc or local markdown found for this story.");
+}
+
+function numericStoryId(storyId) {
+  return Number.isFinite(Number(storyId)) ? Number(storyId) : storyId;
+}
+
+function findStory(stories, storyId) {
+  if (storyId == null || storyId === "") return null;
+  return stories.find((s) => String(s.id) === String(storyId)) || null;
+}
+
+function implementFailedRow({ story, storyId, item, errorId, error, current }) {
+  return {
+    id: errorId || item?.id,
+    storyId: story?.id ?? storyId ?? null,
+    storyTitle: story?.title || null,
+    category: item?.category || null,
+    why: item?.why || null,
+    categoryLabel: item?.categoryLabel || null,
+    current: current ?? item?.current,
+    error,
+  };
+}
+
+function findOpenLocation(state, errorId, storyId) {
+  if (storyId != null && storyId !== "") {
+    const bucket = storyBucket(state, storyId);
+    const item = findOpen(bucket, errorId);
+    return item ? { storyId, bucket, item } : null;
+  }
+  for (const [id, bucket] of Object.entries(state.stories || {})) {
+    const item = findOpen(bucket, errorId);
+    if (item) return { storyId: id, bucket, item };
+  }
+  return null;
+}
+
+function publicState(state, stories, driveMap) {
+  if (ensureCategories(state)) saveState(state);
+  const storyRows = stories.map((s) => storyMeta(s, driveMap));
+  const byId = new Map(storyRows.map((s) => [String(s.id), s]));
+  const openSections = [];
+  const doneSections = [];
+  for (const story of storyRows) {
+    const bucket = state.stories[String(story.id)] || { open: [], done: [], ignored: [], cleanAsOf: null };
+    openSections.push({
+      storyId: story.id,
+      title: story.title,
+      open: bucket.open || [],
+      cleanAsOf: (bucket.open || []).length ? null : bucket.cleanAsOf || null,
+      wontFix: bucket.wontFix === true,
+      excluded: bucket.wontFix === true,
+    });
+    if (bucket?.done?.length) {
+      doneSections.push({
+        storyId: story.id,
+        title: story.title,
+        done: bucket.done,
+      });
     }
-    return {
-      index,
-      title: "Full story",
-      body: chunk.trim(),
-    };
+  }
+  openSections.sort((a, b) => {
+    const rank = (s) => (s.wontFix ? 2 : s.cleanAsOf ? 1 : 0);
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
+    return String(a.title).localeCompare(String(b.title));
   });
+  doneSections.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+  return {
+    stories: storyRows,
+    openSections,
+    doneSections,
+    openCount: openSections.reduce((n, section) => n + (section.wontFix ? 0 : section.open.length), 0),
+  };
 }
 
-async function analyzeChapter(chapterTitle, chapterBody) {
-  if (!OPENAI_KEY) {
-    throw new Error("Set OPENAI_API_KEY in the environment before analyzing chapters.");
+let driveMap = loadDriveMappings();
+let driveMapMtime = existsSync(DRIVE_IDS_JSON) ? statSync(DRIVE_IDS_JSON).mtimeMs : 0;
+
+function currentDriveMap() {
+  const mtime = existsSync(DRIVE_IDS_JSON) ? statSync(DRIVE_IDS_JSON).mtimeMs : 0;
+  if (mtime !== driveMapMtime) {
+    driveMap = loadDriveMappings();
+    driveMapMtime = mtime;
   }
-  const system = `You are a meticulous copy editor for fiction. Find objective typos, misspellings, missing words, wrong words, and clear grammatical mistakes (subject-verb agreement, doubled words, wrong apostrophes, etc.).
-
-Rules:
-- ONLY flag text that is objectively wrong or inconsistent standard English. Do NOT rewrite for taste, voice, or stylistic "improvement."
-- Catalog vocabulary is valid — never flag as misspellings: halfstration (halfstrated), nutmeat, nutpain, ballpain, ballache, ballsack, testeria.
-- Style preferences (flag these when editing): prefer step-sister over stepsister or step sister; prefer okay over ok; spell out numbers one through ten in prose (digits OK for ages, dates, times, measurements).
-- The chapter text is Markdown exported from a published Google Doc (italics may appear as *words*). Fixes will be applied with Google Docs "replace all" on the **underlying Doc**, which does NOT contain asterisk markers for italics.
-- For each issue, "before" and "after" must describe only the **visible prose** — omit surrounding * or ** markers unless the actual typo is inside the marker characters themselves.
-- Use straight ASCII apostrophes/quotes in "before"/"after" unless the snippet clearly uses curly punctuation.
-- "before" must be copied verbatim from the readable wording in the chapter (after mentally stripping markdown emphasis markers). It must be long enough to be UNIQUE within this chapter.
-- "after" replaces exactly that span.
-- Skip lines that are only [[scene:id]] tags.
-- If there are no issues, return an empty issues array.
-
-Respond with JSON only: { "issues": [ { "before": "...", "after": "...", "reason": "short label" } ] }`;
-
-  const user = `Chapter title: ${chapterTitle}\n\n---\n\n${chapterBody}`;
-
-  const res = await fetch(`${OPENAI_URL}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${OPENAI_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: OPENAI_MODEL,
-      temperature: 0.2,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-  });
-
-  if (!res.ok) {
-    const t = await res.text();
-    throw new Error(`OpenAI HTTP ${res.status}: ${t.slice(0, 500)}`);
-  }
-
-  const data = await res.json();
-  const raw = data.choices?.[0]?.message?.content;
-  if (!raw || typeof raw !== "string") {
-    throw new Error("Empty model response");
-  }
-  let parsed;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new Error("Model returned non-JSON");
-  }
-  const issues = Array.isArray(parsed.issues) ? parsed.issues : [];
-  const cleaned = issues
-    .filter((x) => x && typeof x.before === "string" && typeof x.after === "string")
-    .map((x, i) => ({
-      id: `i${i}`,
-      before: x.before,
-      after: x.after,
-      reason: typeof x.reason === "string" ? x.reason : "",
-    }));
-
-  for (const issue of cleaned) {
-    if (!chapterBody.includes(issue.before)) {
-      issue.warning =
-        '"before" text was not found verbatim in this chapter — applying to Drive may fail.';
-    }
-  }
-  return cleaned;
+  return driveMap;
 }
-
-const td = makeTurndown();
-const driveByTitle = loadDriveMappingsByTitle();
-
 const app = express();
-app.use(express.json({ limit: "2mb" }));
-app.use(express.static(join(__dirname, "public")));
+app.use(express.json({ limit: "4mb" }));
 
-app.get("/api/health", (_req, res) => {
-  const cred = loadCredentials();
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  }
+  if (req.method === "OPTIONS") {
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
+
+app.use(express.static(join(__dirname, "public")));
+app.use("/site", express.static(REPO_ROOT));
+
+app.get("/api/health", async (_req, res) => {
+  const auth = googleAuthStatus(PORT);
+  const model = availableModel();
+  let docsOk = false;
+  let docsError = null;
+  try {
+    const client = await getDocsAuth(PORT);
+    docsOk = Boolean(client);
+  } catch (e) {
+    docsError = String(e.message || e);
+  }
   res.json({
     ok: true,
-    openai: Boolean(OPENAI_KEY),
-    googleCredentialsOk: !cred.error,
-    googleTokenSaved: existsSync(join(__dirname, ".google-docs-token.json")),
+    docsOk,
+    docsError,
+    auth,
+    model: model ? `${model.name}:${model.model}` : null,
   });
 });
 
-app.get("/api/google/status", (_req, res) => {
-  const cred = loadCredentials();
-  res.json({
-    credentialsOk: !cred.error,
-    credentialsPath: cred.path,
-    credentialsError: cred.error || null,
-    tokenSaved: Boolean(existsSync(join(__dirname, ".google-docs-token.json"))),
-  });
-});
-
-app.get("/api/google/start", (_req, res) => {
-  try {
-    const client = makeOAuth2Client(PORT);
-    res.redirect(authUrl(client));
-  } catch (e) {
-    res.status(500).send(`<pre>${String(e.message)}</pre>`);
-  }
-});
-
-app.get("/oauth2callback", async (req, res) => {
-  const code = req.query.code;
-  if (!code || typeof code !== "string") {
-    res.status(400).send("Missing code");
-    return;
-  }
-  try {
-    const client = makeOAuth2Client(PORT);
-    const { tokens } = await client.getToken(code);
-    saveCredentials(tokens);
-    res.redirect("/");
-  } catch (e) {
-    res.status(500).send(`<pre>OAuth error: ${String(e.message)}</pre>`);
-  }
-});
-
-app.get("/api/stories", (_req, res) => {
+app.get("/api/state", (_req, res) => {
   try {
     const stories = loadStories();
-    const rows = stories.map((s, rowIndex) => ({
-      rowIndex,
-      id: s.id,
-      title: s.title,
-      driveUrl: s.driveUrl || null,
-      driveDocId: s.title ? driveByTitle.get(s.title) ?? null : null,
-    }));
-    res.json({ stories: rows });
+    const state = loadState();
+    res.json(publicState(state, stories, currentDriveMap()));
   } catch (e) {
     res.status(500).json({ error: String(e.message) });
   }
 });
 
-app.get("/api/story/:rowIndex/outline", async (req, res) => {
-  const rowIndex = Number(req.params.rowIndex);
-  const stories = loadStories();
-  const story = stories[rowIndex];
-  if (!story) {
-    res.status(404).json({ error: "Story not found" });
-    return;
-  }
-  if (!story.driveUrl) {
-    res.status(400).json({ error: "Story has no driveUrl" });
-    return;
-  }
+async function liveStoryText(story) {
   try {
-    const markdown = await fetchMarkdownFromPublishUrl(story.driveUrl, td);
-    const chapters = splitIntoChapters(markdown);
-    res.json({
-      id: story.id,
-      title: story.title,
-      driveUrl: story.driveUrl,
-      driveDocId: driveByTitle.get(story.title) ?? null,
-      chapters: chapters.map((c) => ({
-        index: c.index,
-        title: c.title,
-        wordCount: countWords(c.body),
-      })),
-    });
-  } catch (e) {
-    res.status(500).json({ error: String(e.message) });
+    const auth = await getDocsAuth(PORT);
+    const loaded = await loadStoryText(story, currentDriveMap(), auth);
+    return loaded.text || "";
+  } catch {
+    return "";
   }
-});
+}
 
-app.post("/api/story/:rowIndex/chapter/:chapterIndex/analyze", async (req, res) => {
-  const rowIndex = Number(req.params.rowIndex);
-  const chapterIndex = Number(req.params.chapterIndex);
-  const stories = loadStories();
-  const story = stories[rowIndex];
-  if (!story?.driveUrl) {
-    res.status(404).json({ error: "Story not found or no driveUrl" });
-    return;
-  }
+app.post("/api/errors", async (req, res) => {
   try {
-    const markdown = await fetchMarkdownFromPublishUrl(story.driveUrl, td);
-    const chapters = splitIntoChapters(markdown);
-    const ch = chapters.find((c) => c.index === chapterIndex);
-    if (!ch) {
-      res.status(404).json({ error: "Chapter not found" });
+    const stories = loadStories();
+    const state = loadState();
+    const story = findStory(stories, req.body?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
       return;
     }
-    const issues = await analyzeChapter(ch.title, ch.body);
-    res.json({
-      chapterTitle: ch.title,
-      chapterIndex: ch.index,
-      issues,
-    });
+    const errors = req.body?.errors;
+    if (!Array.isArray(errors)) {
+      res.status(400).json({ error: "Body must be { storyId, errors: [{ current, proposed, why }] }" });
+      return;
+    }
+    const docText = await liveStoryText(story);
+    const expanded = docText ? expandErrors(docText, errors) : errors;
+    const result = mergeErrors(state, story.id, expanded, req.body?.source || "agent", docText);
+    saveState(state);
+    res.json({ ok: true, ...result, ...publicState(state, stories, currentDriveMap()) });
   } catch (e) {
     res.status(500).json({ error: String(e.message) });
   }
 });
 
-app.post("/api/story/:rowIndex/apply", async (req, res) => {
-  const rowIndex = Number(req.params.rowIndex);
-  const stories = loadStories();
-  const story = stories[rowIndex];
-  if (!story) {
-    res.status(404).json({ error: "Story not found" });
-    return;
-  }
-  const docId = driveByTitle.get(story.title);
-  if (!docId) {
-    res.status(400).json({
-      error:
-        "No drive_doc_id for this story title. Ensure dist/drive_doc_ids.json exists and includes this story.",
-    });
-    return;
-  }
-  const edits = req.body?.edits;
-  if (!Array.isArray(edits) || !edits.every((e) => e && typeof e.before === "string" && typeof e.after === "string")) {
-    res.status(400).json({ error: 'Body must be { edits: [{ before, after }] }' });
-    return;
-  }
-  const auth = getAuthorizedClient(PORT);
-  if (!auth) {
-    res.status(401).json({
-      error: "Not authorized. Open /api/google/start in your browser to connect Google.",
-    });
-    return;
-  }
+app.post("/api/clean", async (req, res) => {
   try {
-    const result = await batchReplaceAllText(auth, docId, edits);
-    res.json({ ok: true, documentId: docId, ...result });
+    const stories = loadStories();
+    const story = findStory(stories, req.body?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
+      return;
+    }
+    await withMutationLock(async () => {
+      const state = loadState();
+      const bucket = storyBucket(state, story.id);
+      const cleanAsOf = markStoryClean(bucket, req.body?.asOf);
+      saveState(state);
+      res.json({
+        ok: true,
+        storyId: story.id,
+        cleanAsOf,
+        ...publicState(state, stories, currentDriveMap()),
+      });
+    });
   } catch (e) {
-    res.status(500).json({ error: String(e.message) });
+    res.status(e.status || 500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/wont-fix", async (req, res) => {
+  try {
+    const stories = loadStories();
+    const story = findStory(stories, req.body?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
+      return;
+    }
+    await withMutationLock(async () => {
+      const state = loadState();
+      const wontFix = setWontFix(storyBucket(state, story.id), req.body?.wontFix);
+      saveState(state);
+      res.json({
+        ok: true,
+        storyId: story.id,
+        wontFix,
+        ...publicState(state, stories, currentDriveMap()),
+      });
+    });
+  } catch (e) {
+    res.status(e.status || 500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/sync", async (req, res) => {
+  try {
+    const stories = loadStories();
+    const story = findStory(stories, req.body?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
+      return;
+    }
+    const auth = await getDocsAuth(PORT);
+    const loaded = await loadStoryText(story, currentDriveMap(), auth);
+    const analysis = await analyzeStory(loaded.text);
+    const expanded = expandErrors(loaded.text, analysis.errors);
+    await withMutationLock(async () => {
+      const state = loadState();
+      const merged = mergeErrors(state, story.id, expanded, analysis.usedModel ? "model" : "local", loaded.text);
+      saveState(state);
+      res.json({
+        ok: true,
+        source: loaded.source,
+        usedModel: analysis.usedModel,
+        model: analysis.model,
+        modelError: analysis.modelError,
+        localCount: analysis.localCount,
+        modelCount: analysis.modelCount,
+        ...merged,
+        ...publicState(state, stories, currentDriveMap()),
+      });
+    });
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/errors/:errorId/ignore", async (req, res) => {
+  try {
+    await withMutationLock(async () => {
+      const stories = loadStories();
+      const state = loadState();
+      const found = findOpenLocation(state, req.params.errorId, req.body?.storyId);
+      if (!found) {
+        res.status(404).json({ error: "Open error not found" });
+        return;
+      }
+      const { bucket, item } = found;
+      if (!bucket.ignored.includes(item.fingerprint)) bucket.ignored.push(item.fingerprint);
+      moveToDone(bucket, item, "ignored");
+      saveState(state);
+      // Ignore is local only. Do not reload the Google Doc or rebuild the full queue.
+      res.json({ ok: true, storyId: found.storyId, errorId: item.id });
+    });
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/implement", async (req, res) => {
+  try {
+    const stories = loadStories();
+    const driveMap = currentDriveMap();
+    const requested = Array.isArray(req.body?.items) ? req.body.items : [];
+    const grouped = new Map();
+    for (const row of requested) {
+      const storyId = String(row?.storyId ?? "").trim();
+      const errorId = String(row?.errorId ?? row?.id ?? "").trim();
+      if (!storyId || !errorId) continue;
+      if (!grouped.has(storyId)) grouped.set(storyId, []);
+      grouped.get(storyId).push(errorId);
+    }
+    if (!grouped.size) {
+      res.status(400).json({ error: "Body must include items: [{ storyId, errorId }]." });
+      return;
+    }
+
+    const applied = [];
+    const failed = [];
+    for (const [storyId, errorIds] of grouped) {
+      const story = findStory(stories, storyId);
+      if (!story) {
+        for (const errorId of errorIds) {
+          failed.push(implementFailedRow({ storyId, errorId, error: "Unknown story." }));
+        }
+        continue;
+      }
+      const mapping = driveMap.get(String(story.id));
+      if (!mapping?.drive_doc_id) {
+        for (const errorId of errorIds) {
+          failed.push(implementFailedRow({
+            story,
+            storyId,
+            errorId,
+            error: "No drive_doc_id for this story.",
+          }));
+        }
+        continue;
+      }
+      await withDocumentLock(mapping.drive_doc_id, async () => {
+        const preview = loadState();
+        const previewBucket = storyBucket(preview, story.id);
+        const items = [];
+        for (const errorId of errorIds) {
+          const item = findOpen(previewBucket, errorId);
+          if (!item) {
+            failed.push(implementFailedRow({
+              story,
+              storyId,
+              errorId,
+              error: "Open error not found",
+            }));
+            continue;
+          }
+          items.push(item);
+        }
+        if (!items.length) return;
+        const auth = await getDocsAuth(PORT);
+        if (!auth) {
+          throw new Error("Google Docs auth is not available on this machine.");
+        }
+        const result = await replaceUniqueTexts(
+          auth,
+          mapping.drive_doc_id,
+          items.map((item) => ({
+            id: item.id,
+            before: item.current,
+            after: item.proposed,
+          })),
+        );
+        await withMutationLock(async () => {
+          const state = loadState();
+          const bucket = storyBucket(state, story.id);
+          const appliedIds = new Set(result.applied.map((row) => row.id));
+          for (const item of items) {
+            if (!appliedIds.has(item.id)) continue;
+            const openItem = findOpen(bucket, item.id);
+            if (!openItem) continue;
+            const match = result.applied.find((row) => row.id === item.id);
+            moveToDone(bucket, openItem, "implemented", { applied: match?.variant || item.current });
+            applied.push(item.id);
+          }
+          saveState(state);
+        });
+        for (const row of result.failed) {
+          const item = items.find((entry) => String(entry.id) === String(row.id));
+          failed.push(implementFailedRow({
+            story,
+            storyId,
+            item,
+            errorId: row.id,
+            current: row.before,
+            error: row.error,
+          }));
+        }
+      });
+    }
+
+    const state = loadState();
+    res.json({
+      ok: failed.length === 0,
+      applied: applied.length,
+      failed,
+      ...publicState(state, stories, driveMap),
+    });
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/categories/implement", async (req, res) => {
+  try {
+    const stories = loadStories();
+    const driveMap = currentDriveMap();
+    const category = String(req.body?.category || "").trim();
+    const story = findStory(stories, req.body?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
+      return;
+    }
+    if (!category) {
+      res.status(400).json({ error: "Body must include category." });
+      return;
+    }
+    const mapping = driveMap.get(String(story.id));
+    if (!mapping?.drive_doc_id) {
+      res.status(400).json({ error: "No drive_doc_id for this story." });
+      return;
+    }
+    await withDocumentLock(mapping.drive_doc_id, async () => {
+      const preview = loadState();
+      ensureCategories(preview);
+      const previewBucket = storyBucket(preview, story.id);
+      const items = previewBucket.open.filter((item) => item.category === category);
+      if (!items.length) {
+        res.status(404).json({ error: "No open errors in that category." });
+        return;
+      }
+      const auth = await getDocsAuth(PORT);
+      if (!auth) {
+        res.status(401).json({ error: "Google Docs auth is not available on this machine." });
+        return;
+      }
+      const result = await replaceUniqueTexts(
+        auth,
+        mapping.drive_doc_id,
+        items.map((item) => ({
+          id: item.id,
+          before: item.current,
+          after: item.proposed,
+        })),
+      );
+      await withMutationLock(async () => {
+        const state = loadState();
+        ensureCategories(state);
+        const bucket = storyBucket(state, story.id);
+        const appliedIds = new Set(result.applied.map((row) => row.id));
+        for (const item of items) {
+          if (!appliedIds.has(item.id)) continue;
+          const openItem = findOpen(bucket, item.id);
+          if (!openItem) continue;
+          const applied = result.applied.find((row) => row.id === item.id);
+          moveToDone(bucket, openItem, "implemented", { applied: applied?.variant || item.current });
+        }
+        saveState(state);
+        const failed = result.failed.map((row) => {
+          const item = items.find((entry) => String(entry.id) === String(row.id));
+          return implementFailedRow({
+            story,
+            storyId: story.id,
+            item,
+            errorId: row.id,
+            current: row.before,
+            error: row.error,
+          });
+        });
+        res.json({
+          ok: failed.length === 0,
+          category,
+          applied: result.applied.length,
+          failed,
+          documentId: mapping.drive_doc_id,
+          ...publicState(state, stories, driveMap),
+        });
+      });
+    });
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: String(e.message) });
+  }
+});
+
+app.post("/api/errors/:errorId/implement", async (req, res) => {
+  try {
+    const stories = loadStories();
+    const driveMap = currentDriveMap();
+    const storyFromBody = findStory(stories, req.body?.storyId);
+    const preview = loadState();
+    const foundPreview = findOpenLocation(preview, req.params.errorId, req.body?.storyId);
+    const story = storyFromBody || findStory(stories, foundPreview?.storyId);
+    if (!story) {
+      res.status(400).json({ error: "Body must include storyId." });
+      return;
+    }
+    const mapping = driveMap.get(String(story.id));
+    if (!mapping?.drive_doc_id) {
+      res.status(400).json({ error: "No drive_doc_id for this story." });
+      return;
+    }
+    await withDocumentLock(mapping.drive_doc_id, async () => {
+      const preview = loadState();
+      const previewBucket = storyBucket(preview, story.id);
+      const item = findOpen(previewBucket, req.params.errorId);
+      if (!item) {
+        res.status(404).json({ error: "Open error not found" });
+        return;
+      }
+      const auth = await getDocsAuth(PORT);
+      if (!auth) {
+        res.status(401).json({ error: "Google Docs auth is not available on this machine." });
+        return;
+      }
+      const applied = await replaceUniqueText(auth, mapping.drive_doc_id, item.current, item.proposed);
+      await withMutationLock(async () => {
+        const state = loadState();
+        const bucket = storyBucket(state, story.id);
+        const openItem = findOpen(bucket, req.params.errorId);
+        if (openItem) {
+          moveToDone(bucket, openItem, "implemented", { applied: applied.replaced });
+          saveState(state);
+        }
+        res.json({
+          ok: true,
+          documentId: mapping.drive_doc_id,
+          ...publicState(state, stories, driveMap),
+        });
+      });
+    });
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: String(e.message) });
   }
 });
 
 app.listen(PORT, HOST, () => {
+  const model = availableModel();
+  const auth = googleAuthStatus(PORT);
   console.log(`
-Copy-edit server (localhost only)
-  URL:    http://${HOST}:${PORT}
-  OpenAI: ${OPENAI_KEY ? `enabled (${OPENAI_MODEL})` : "DISABLED — set OPENAI_API_KEY"}
-  Drive:  ${loadCredentials().error ? "credentials missing — see console" : "credentials.json OK"}
-  OAuth:  http://${HOST}:${PORT}/api/google/start
-  Doc IDs: ${DRIVE_IDS_PRESENT ? DRIVE_IDS_JSON : "MISSING — dist/drive_doc_ids.json not found; edits need doc IDs"}
+Copy-edit queue (localhost only)
+  UI:     http://${HOST}:${PORT}
+  Site:   http://localhost:8080/copy-edit.html
+  Docs:   ${auth.mcpToken || auth.copyEditToken ? "Google auth ready" : "Google auth missing"}
+  Model:  ${model ? `${model.name}:${model.model}` : "no API key — Sync runs local rules; ask the agent for a full pass"}
 `);
 });

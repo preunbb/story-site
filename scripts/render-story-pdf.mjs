@@ -15,7 +15,7 @@
  * markdown the site reader shows, including preview extracts and
  * chaptersToPublish) to assets/ebooks/<id>.pdf, plus data/ebooks.js.
  * Those files omit paywalled manuscripts and reader passwords. Each PDF
- * uses the titled cover (catalog art, title, "by Preun BB").
+ * uses the titled cover (catalog art, title, "Preun BB").
  *
  * Defaults to story id 1 (Three Strikes). Story id 43 (Andrea and Lucas) reads
  * the full manuscript from dist/andrea-and-lucas-complete/story.md (synced from

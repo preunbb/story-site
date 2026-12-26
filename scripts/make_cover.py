@@ -1,12 +1,12 @@
-"""Generate a story cover JPEG with a title at the top and "by Preun BB" at the bottom.
+"""Generate a story cover JPEG with the title and "Preun BB" set into the artwork.
 
 Looks up the cover and title for the given story id from data/stories.js,
 copies the existing cover artwork without scaling or cropping, extends the
 canvas (filling the new edges by stretching/blurring the existing edge
 pixels) until it satisfies KDP's minimum cover dimensions (≥1000 px tall,
 ≥625 px wide), and downscales if any side would exceed 10,000 px. Then
-overlays the title in a top margin and "by Preun BB" in a matching bottom
-margin so the artwork itself is never overwritten. Output is always a JPEG.
+sets the title and byline into the lower part of the image over a soft
+dark fade, so the cover stays full-bleed. Output is always a JPEG.
 
 Examples:
     .venv-crop/bin/python3 scripts/make_cover.py 5
@@ -37,37 +37,25 @@ from extend_canvas import extend as extend_canvas_to_min  # type: ignore  # noqa
 MIN_W = 625
 MIN_H = 1000
 MAX_DIM = 10000
-DEFAULT_AUTHOR = "by Preun BB"
+DEFAULT_AUTHOR = "Preun BB"
 
-# A single consistent typographic voice across every generated cover.
-# Optima is a humanist sans-serif: upright, highly readable, but with subtle
-# calligraphic stroke modulation (thicker at the bowls, tapered at the joins)
-# that keeps it from feeling sterile or geometric the way Arial does. It's
-# the typeface used on the Vietnam Veterans Memorial and a lot of mid-century
-# literary book covers — serious, elegant, and warm without being fussy.
-TITLE_FONT_FACE = (
-    "/System/Library/Fonts/Optima.ttc",
-    0,  # Optima.ttc indices: 0=Regular, 1=Bold, 2=Italic, 3=Bold Italic, 4=ExtraBlack
-)
+# Didot Italic is the title face: high-contrast, fashion-cover, and readable
+# at thumbnail size. Bodoni and Georgia italic are the fallbacks.
+TITLE_FONT_FACE = ("/System/Library/Fonts/Supplemental/Didot.ttc", 1)
 TITLE_FONT_FALLBACKS = [
-    ("/System/Library/Fonts/Supplemental/Baskerville.ttc", 0),  # Regular
-    ("/System/Library/Fonts/Supplemental/Hoefler Text.ttc", 0),
+    ("/System/Library/Fonts/Supplemental/Bodoni 72.ttc", 1),
+    ("/System/Library/Fonts/Supplemental/Georgia Italic.ttf", 0),
 ]
-AUTHOR_FONT_FACE = (
-    "/System/Library/Fonts/Optima.ttc",
-    0,
-)
+# Small plain sans for the edition line and the byline.
+AUTHOR_FONT_FACE = (str(REPO_ROOT / "assets" / "fonts" / "Manrope-Medium.ttf"), 0)
 AUTHOR_FONT_FALLBACKS = [
-    ("/System/Library/Fonts/Supplemental/Baskerville.ttc", 0),
-    ("/System/Library/Fonts/Supplemental/Hoefler Text.ttc", 0),
+    ("/System/Library/Fonts/Supplemental/Arial.ttf", 0),
+    ("/Library/Fonts/Arial.ttf", 0),
 ]
 
-# Margin / palette tuning for the "soft-erotic-but-dangerous" vibe.
-MARGIN_BG = (10, 6, 8)  # near-black with the faintest warm-blood undertone
-TITLE_FILL = (236, 218, 184)  # warm candlelit ivory
-TITLE_GLOW = (96, 12, 20, 200)  # deep wine glow — looks like dried blood
-AUTHOR_FILL = (198, 174, 144)  # subdued cream, lower-key than the title
-AUTHOR_GLOW = (48, 6, 12, 170)
+TITLE_FILL = (255, 244, 240)
+SUBTITLE_FILL = (255, 77, 86)
+AUTHOR_FILL = (214, 204, 206)
 
 
 # ---------- font / drawing helpers ----------
@@ -107,6 +95,84 @@ def fit_font(
             return font
         size -= 1
     return load_font(face, fallbacks, min_size)
+
+
+def wrap_title(title: str) -> list[str]:
+    """Break a long cover title onto readable lines.
+
+    A colon subtitle becomes its own line. Other long titles wrap on spaces
+    later, once the fitted width is known.
+    """
+    title = " ".join(title.split())
+    if ": " in title:
+        head, tail = title.split(": ", 1)
+        return [head + ":", tail]
+    return [title]
+
+
+def wrap_to_width(
+    draw: ImageDraw.ImageDraw,
+    lines: list[str],
+    font: ImageFont.FreeTypeFont,
+    max_width: int,
+) -> list[str]:
+    wrapped: list[str] = []
+    for line in lines:
+        if measure(draw, line, font)[0] <= max_width:
+            wrapped.append(line)
+            continue
+        words = line.split()
+        current = ""
+        for word in words:
+            trial = word if not current else current + " " + word
+            if measure(draw, trial, font)[0] <= max_width or not current:
+                current = trial
+            else:
+                wrapped.append(current)
+                current = word
+        if current:
+            wrapped.append(current)
+    return wrapped or [""]
+
+
+def fit_title_font(
+    draw: ImageDraw.ImageDraw,
+    title: str,
+    max_width: int,
+    max_height: int,
+    target_size: int,
+    min_size: int = 22,
+) -> tuple[ImageFont.FreeTypeFont, list[str]]:
+    size = target_size
+    while size >= min_size:
+        font = load_font(TITLE_FONT_FACE, TITLE_FONT_FALLBACKS, size)
+        lines = wrap_to_width(draw, wrap_title(title), font, max_width)
+        widths = [measure(draw, line, font)[0] for line in lines]
+        line_h = measure(draw, "Ag", font)[1]
+        gap = max(2, int(size * 0.12))
+        block_h = line_h * len(lines) + gap * (len(lines) - 1)
+        if lines and max(widths) <= max_width and block_h <= max_height:
+            return font, lines
+        size -= 1
+    font = load_font(TITLE_FONT_FACE, TITLE_FONT_FALLBACKS, min_size)
+    return font, wrap_to_width(draw, wrap_title(title), font, max_width)
+
+
+def paint_header_glow(canvas: Image.Image, band_h: int) -> None:
+    """Soft cherry wash at the top of the black title band, like the site header glow."""
+    glow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow)
+    width, _ = canvas.size
+    steps = max(12, band_h // 4)
+    for i in range(steps):
+        t = i / steps
+        alpha = int(70 * (1 - t) ** 1.6)
+        y0 = int(band_h * t)
+        y1 = int(band_h * (i + 1) / steps) + 1
+        inset = int(width * 0.08 * t)
+        gdraw.rectangle((inset, y0, width - inset, y1), fill=(192, 16, 24, alpha))
+    glow = glow.filter(ImageFilter.GaussianBlur(max(8, band_h // 8)))
+    canvas.alpha_composite(glow)
 
 
 def draw_text_with_glow(
@@ -209,73 +275,126 @@ def size_canvas(src: Path, dst: Path) -> tuple[int, int]:
 
 # ---------- title / author overlay ----------
 
-def render_overlays(image_path: Path, output_path: Path, title: str, author: str | None) -> None:
-    """Place `title` in a dark margin above the artwork (and the byline in a
-    matching margin below it) so the original image is never overwritten."""
-    artwork = Image.open(image_path).convert("RGB")
-    art_w, art_h = artwork.size
+def split_cover_title(title: str) -> tuple[str, str | None]:
+    title = " ".join(title.split())
+    if ": " in title:
+        head, tail = title.split(": ", 1)
+        return head, tail
+    return title, None
 
-    # Margins are sized as a fraction of the artwork height so they scale with
-    # the cover. Title margin is more generous than the byline margin.
-    top_margin = max(96, int(art_h * 0.17))
-    bottom_margin = max(56, int(art_h * 0.10)) if author else 0
 
-    canvas_w = art_w
-    canvas_h = art_h + top_margin + bottom_margin
+def fade_lower_edge(canvas: Image.Image) -> None:
+    """Darken the bottom of the art so the title sits in the picture, not on a bar."""
+    width, height = canvas.size
+    overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    px = overlay.load()
+    band = max(1, int(height * 0.38))
+    for i in range(band):
+        t = i / max(1, band - 1)
+        alpha = int(205 * (t ** 1.45))
+        y = height - band + i
+        for x in range(width):
+            px[x, y] = (6, 0, 2, alpha)
+    canvas.alpha_composite(overlay)
 
-    canvas = Image.new("RGB", (canvas_w, canvas_h), MARGIN_BG)
-    canvas.paste(artwork, (0, top_margin))
 
-    # A whisper-thin wine-red rule between each margin and the artwork — this
-    # is what sells the "blade against velvet" feel without being heavy.
-    rule = Image.new("RGB", (canvas_w, max(1, canvas_h // 900)), (90, 14, 22))
-    canvas.paste(rule, (0, top_margin - rule.height))
-    if bottom_margin:
-        canvas.paste(rule, (0, top_margin + art_h))
+def tracked_width(text: str, font: ImageFont.FreeTypeFont, tracking: float) -> float:
+    if not text:
+        return 0
+    width = 0.0
+    for i, ch in enumerate(text):
+        width += font.getlength(ch)
+        if i < len(text) - 1:
+            width += tracking
+    return width
 
-    canvas = canvas.convert("RGBA")
+
+def draw_centered_title(
+    canvas: Image.Image,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    y: int,
+    fill: tuple[int, int, int],
+) -> None:
     draw = ImageDraw.Draw(canvas)
+    bbox = draw.textbbox((0, 0), text, font=font)
+    text_w = bbox[2] - bbox[0]
+    x = (canvas.size[0] - text_w) / 2 - bbox[0]
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    shadow_draw = ImageDraw.Draw(shadow)
+    shadow_draw.text((x, y + 2), text, font=font, fill=(0, 0, 0, 190))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5)))
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((x, y), text, font=font, fill=fill + (255,))
+    canvas.alpha_composite(layer)
 
-    side_pad = int(canvas_w * 0.05)
-    max_text_w = canvas_w - 2 * side_pad
 
-    # --- Title in the top margin (Didot italic, warm ivory + wine glow) ---
-    target_title_size = int(top_margin * 0.55)
-    title_font = fit_font(
-        TITLE_FONT_FACE, TITLE_FONT_FALLBACKS, title, max_text_w, target_title_size, min_size=22
-    )
-    tw, th = measure(draw, title, title_font)
-    tx = (canvas_w - tw) // 2
-    # Italic faces report ascent/descent with extra vertical slack; nudge up
-    # slightly for true optical centering inside the margin.
-    ty = (top_margin - th) // 2 - int(top_margin * 0.06)
-    draw_text_with_glow(
-        canvas, title, title_font, (tx, ty),
-        fill=TITLE_FILL,
-        glow=TITLE_GLOW,
-        glow_blur=max(4, int(top_margin * 0.06)),
-    )
+def draw_tracked_line(
+    canvas: Image.Image,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    y: int,
+    fill: tuple[int, int, int],
+    tracking: float,
+) -> None:
+    width = tracked_width(text, font, tracking)
+    x = (canvas.size[0] - width) / 2
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    cursor = x
+    for ch in text:
+        draw.text((cursor + 1, y + 1), ch, font=font, fill=(0, 0, 0, 140))
+        draw.text((cursor, y), ch, font=font, fill=fill + (255,))
+        cursor += font.getlength(ch) + tracking
+    canvas.alpha_composite(layer)
 
-    # --- Byline in the bottom margin, same family but smaller and quieter ---
+
+def fit_cover_title(text: str, max_width: int, target_size: int) -> ImageFont.FreeTypeFont:
+    size = target_size
+    while size > 28:
+        font = load_font(TITLE_FONT_FACE, TITLE_FONT_FALLBACKS, size)
+        left, _, right, _ = font.getbbox(text)
+        if right - left <= max_width:
+            return font
+        size -= 1
+    return load_font(TITLE_FONT_FACE, TITLE_FONT_FALLBACKS, 28)
+
+
+def render_overlays(image_path: Path, output_path: Path, title: str, author: str | None) -> None:
+    """Set the title and byline into the lower artwork over a soft fade."""
+    canvas = Image.open(image_path).convert("RGBA")
+    fade_lower_edge(canvas)
+    width, height = canvas.size
+    max_text_w = int(width * 0.90)
+
+    main_title, subtitle = split_cover_title(title)
+    title_font = fit_cover_title(main_title, max_text_w, max(42, int(height * 0.056)))
+    subtitle_font = load_font(AUTHOR_FONT_FACE, AUTHOR_FONT_FALLBACKS, max(13, int(height * 0.0105)))
+    author_font = load_font(AUTHOR_FONT_FACE, AUTHOR_FONT_FALLBACKS, max(12, int(height * 0.0098)))
+
+    title_y = height - int(height * 0.148)
+    draw_centered_title(canvas, main_title, title_font, title_y, TITLE_FILL)
+
+    if subtitle:
+        draw_tracked_line(
+            canvas,
+            subtitle.upper(),
+            subtitle_font,
+            height - int(height * 0.083),
+            SUBTITLE_FILL,
+            tracking=max(2.0, width * 0.005),
+        )
+
     if author:
-        target_author_size = int(bottom_margin * 0.42)
-        author_font = fit_font(
-            AUTHOR_FONT_FACE, AUTHOR_FONT_FALLBACKS, author, max_text_w,
-            target_author_size, min_size=14,
-        )
-        aw, ah = measure(draw, author, author_font)
-        ax = (canvas_w - aw) // 2
-        ay = canvas_h - bottom_margin + (bottom_margin - ah) // 2 - int(bottom_margin * 0.08)
-        draw_text_with_glow(
-            canvas, author, author_font, (ax, ay),
-            fill=AUTHOR_FILL,
-            glow=AUTHOR_GLOW,
-            glow_blur=max(3, int(bottom_margin * 0.06)),
+        draw_tracked_line(
+            canvas,
+            author,
+            author_font,
+            height - int(height * 0.047),
+            AUTHOR_FILL,
+            tracking=max(1.0, width * 0.0018),
         )
 
-    # Adding margins can push the canvas past MAX_DIM even though the artwork
-    # passed size_canvas's cap. Downscale at the end so the final JPEG always
-    # respects the KDP "≤ 10,000 px in either dimension" rule.
     final = canvas.convert("RGB")
     fw, fh = final.size
     if max(fw, fh) > MAX_DIM:

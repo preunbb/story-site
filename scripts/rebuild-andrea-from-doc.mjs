@@ -10,7 +10,8 @@
  * Steps:
  *   1. sync-andrea-lucas-complete-to-dist.mjs  → dist/andrea-and-lucas-complete/
  *   2. sync-andrea-part2-preview-md.mjs         → assets/stories/47-preview.md
- *   3. publish-andrea-lucas.mjs --skip-sync     → dist/andrea-lucas-published/
+ *   3. sync-andrea-combined-preview-md.mjs      → assets/stories/62-preview.md
+ *   4. publish-andrea-lucas.mjs --skip-sync     → dist/andrea-lucas-published/
  */
 
 import { spawnSync } from "node:child_process";
@@ -51,14 +52,19 @@ function main() {
     "sync-andrea-lucas-complete-to-dist.mjs",
   );
   run(
-    "2/3 — sync site preview (chapters 8–10)",
+    "2/4 — sync site preview (chapters 8–10)",
     "sync-andrea-part2-preview-md.mjs",
   );
-  run("3/3 — publish PDFs, EPUB, covers", "publish-andrea-lucas.mjs", publishArgs);
+  run(
+    "3/4 — sync combined site preview (chapters 1–2 and 8–10)",
+    "sync-andrea-combined-preview-md.mjs",
+  );
+  run("4/4 — publish PDFs, EPUB, covers", "publish-andrea-lucas.mjs", publishArgs);
 
   console.log("\n[rebuild:andrea-from-doc] done.");
   console.log("  dist/andrea-and-lucas-complete/story.md");
   console.log("  assets/stories/47-preview.md");
+  console.log("  assets/stories/62-preview.md");
   console.log("  dist/andrea-lucas-published/ (Part 1 & 2 PDFs, EPUB, covers, manifest.json)");
 }
 

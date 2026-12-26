@@ -17,7 +17,9 @@ Treat these as intentional words, not misspellings. Do not normalize them to gen
 - **ballpain**
 - **ballache**
 - **ballsack** (and natural plurals like *ball sacks*)
-- **testeria**
+- **testeria** — a fit of irrational panic a boy exhibits when he believes his testicles are damaged or in danger.
+- **testerical** — adjective form of *testeria*; acting or sounding as if in a fit of testeria.
+- **prejaculate** (and close variants like **prejaculating**) — premature ejaculating.
 - **star them / star you / star him** — Izzie (and similar) *stars* cast members in sketches and skits; do not “correct” to *cast*.
 - **drinks get drank** — intentional colloquial; do not change to *drunk* or *are drunk*.
 - **hoorah** (and phrases like **one final hoorah**) — valid spelling/usage; do not change to *hooray* or *hurrah*.
@@ -31,14 +33,33 @@ Treat these as intentional words, not misspellings. Do not normalize them to gen
 - **Church** — prefer capitalized *Church* over *church* when referring to the cult/organization (e.g. Church of the Broken Tree).
 - **Goddess** — prefer capitalized *Goddess* over *goddess* when referring to the cult deity.
 - **mom / Mom** — prefer lowercase *mom* in mid-sentence; capitalize *Mom* at the start of a sentence. Do not flag mom/Mom consistency otherwise.
-- **Unhyphenated compounds** — when a closed compound exists as a standard word (e.g. *nonbeliever*, *stepbrother*), prefer it over a hyphenated variant. Do **not** remove hyphens where grammar requires them (e.g. compound modifiers before a noun: *orgasm-inducing*, *modern-day*, *innocent-looking*).
+- **Unhyphenated compounds** — when a closed compound exists as a standard word (e.g. *nonbeliever*, *stepbrother*), prefer it over a hyphenated variant. Keep hyphens the author already wrote when they prevent a misreading.
+- **Hyphenation** — leave ordinary open compounds and phrasal verbs as written when both forms are readable. Do **not** add hyphens just because a dictionary lists a compounded form. Valid as written: *dry heave*, *dry heaved*, *riled up*, *full on*, *stock still*. Flag hyphenation only for listed preferences such as *step-sister*, or when the open form would be misread.
 - **Numbers ≤ 10** — spell out (*one* … *ten*) instead of digits (*1* … *10*) in prose. Digits are fine for ages, dates, times, measurements, and other contexts where numerals are standard.
+- **Mixed digit/word numbers** — flag forms like *25.six*. Use a consistent numeral (*25.6*) or spell the whole number out.
 
 ## Ignore (never flag or “fix”)
 
 - Curly/smart quotes that face the wrong way (misrotated `“ ” ‘ ’`)
 - Straight/flat quotes (`"` / `'`) that “should” be curly
 - Misplaced or invisible italic / bold runs that readers cannot see in normal reading (Drive/sync formatting ghosts, orphan emphasis spans, bold/italic that doesn’t change apparent wording)
+- Spaces after ellipses — `word…Next` and `word… Next` are both correct. Do not add or remove a space after `…` or `...`.
+- Action beats after dialogue — *smiled*, *laughed*, *giggled*, *chuckled*, *grinned*, *smirked*, *frowned*, and similar actions are beats, not dialogue tags. If the quote already ends with `.`, `?`, or `!` and the beat is a new capitalized sentence (`"Okay." She smiled.`), leave it. Do not rewrite that into a comma plus lowercase tag.
+
+## Already fixed or ignored
+
+Before reporting or posting copy-edit findings, load that story’s done list from `local/copy-edit/state.json` or `GET http://127.0.0.1:8742/api/state`.
+
+- **Fixed / implemented:** Do not bring the error up again. Do not suggest reverting the accepted wording, even if the original form now looks preferable.
+- **Ignored:** Do not bring that error up again.
+- The same error still counts after a rewrite of that sentence. Example: if *neither of them were* was ignored, do not flag *neither of them were* in the rewritten sentence.
+- A genuinely new mistake in a rewritten sentence may still be flagged. Example: after *started incorporated* was ignored, leftover *incorporating of* is a new error.
+- Never re-add an ignored fingerprint.
+
+## Excerpts
+
+- For any typo, the displayed `current` / `proposed` span is the **entire sentence** the typo occurs in, nothing more and nothing less.
+- If a typo spans multiple sentences, include that entire span of sentences.
 
 ## Scope
 

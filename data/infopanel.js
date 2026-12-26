@@ -159,8 +159,8 @@ window.DATA_INFOPANEL = {
       text: "Chews [[char:jose]]'s testicles to mush in [[story:24]].",
     },
     {
-      storyId: 47,
-      text: "Takes [[char:trinn]] to a Cherry Pop! concert where she accidentally punts [[char:lucas]] in his massively overproductive testicles in [[story:47]].",
+      storyId: 62,
+      text: "Takes [[char:trinn]] to a Cherry Pop! concert where she accidentally punts [[char:lucas]] in his massively overproductive testicles in [[story:62]].",
     },
   ],
   vivian: [
@@ -353,8 +353,8 @@ window.DATA_INFOPANEL = {
       text: "Castrates [[char:ryan]] in [[story:46]].",
     },
     {
-      storyId: 47,
-      text: "Attends the [[char:overeasy_technologies|OverEasy]] concert and helps [[char:tamara]] unwind in [[story:47|Andrea and Lucas Part 2]].",
+      storyId: 62,
+      text: "Attends the [[char:overeasy_technologies|OverEasy]] concert and helps [[char:tamara]] unwind in [[story:62|Andrea and Lucas]].",
     },
   ],
   richard: [
@@ -641,8 +641,8 @@ window.DATA_INFOPANEL = {
       text: "Student of [[char:the_gym]]. Sabotages [[char:steven]] into full castration. Trained in self-defense by [[char:serena]] in [[story:28]].",
     },
     {
-      storyId: 47,
-      text: "Twists [[char:felix]]'s balls at [[char:cherry_pop|Cherry]] Pop! in [[story:47]].",
+      storyId: 62,
+      text: "Twists [[char:felix]]'s balls at [[char:cherry_pop|Cherry]] Pop! in [[story:62]].",
     },
     {
       storyId: 59,
@@ -715,12 +715,12 @@ window.DATA_INFOPANEL = {
   ],
   andrea: [
     {
-      storyId: 43,
-      text: "Ruptures [[char:hunter]]'s testicle. Dates and owns [[char:lucas]]. [[char:tamara]]'s sister. Roommates with [[char:izzie]] in [[story:43]].",
+      storyId: 62,
+      text: "Ruptures [[char:hunter]]'s testicle. Dates and owns [[char:lucas]]. [[char:tamara]]'s sister. Roommates with [[char:izzie]] in [[story:62]].",
     },
     {
-      storyId: 47,
-      text: "Pops [[char:trinn]]'s right testicle. Pops [[char:lucas]]'s left testicle. Pops [[char:greyson]]'s left testicle. Pops 11 of the [[char:broken_tree_cultists|cultists]]' remaining right testicles. Owns [[char:lucas]] at [[char:cherry_pop|Cherry]] Pop!. Rescues [[char:lucas]] from the [[char:church_broken_tree]] with [[char:izzie]] and [[char:tamara]]. Kicks [[char:sunni]]'s testicles. Testicle torture ([[char:judah]]) in [[story:47]]. Favorite band ([[char:cherry_pop]]).",
+      storyId: 62,
+      text: "Pops [[char:trinn]]'s right testicle. Pops [[char:lucas]]'s left testicle. Pops [[char:greyson]]'s left testicle. Pops 11 of the [[char:broken_tree_cultists|cultists]]' remaining right testicles. Owns [[char:lucas]] at [[char:cherry_pop|Cherry]] Pop!. Rescues [[char:lucas]] from the [[char:church_broken_tree]] with [[char:izzie]] and [[char:tamara]]. Kicks [[char:sunni]]'s testicles. Testicle torture ([[char:judah]]) in [[story:62]]. Favorite band ([[char:cherry_pop]]).",
     },
     {
       storyId: 49,
@@ -737,12 +737,12 @@ window.DATA_INFOPANEL = {
   ],
   lucas: [
     {
-      storyId: 43,
-      text: "Dated and owned by [[char:andrea]]. Used as an e-slave by [[char:izzie]]. [[char:tamara]] offers to remove what she's sure is a pair of ruptured testicles in [[story:43]].",
+      storyId: 62,
+      text: "Dated and owned by [[char:andrea]]. Used as an e-slave by [[char:izzie]]. [[char:tamara]] offers to remove what she's sure is a pair of ruptured testicles in [[story:62]].",
     },
     {
-      storyId: 47,
-      text: "Left testicle popped by [[char:andrea]]. Owned by [[char:andrea]] at [[char:cherry_pop|Cherry]] Pop!. Mistakenly targeted by [[char:emma]]. Tortured by [[char:eve]]; testicular internals scrambled. Targeted by stepsister [[char:kay]]. Targeted by stepsister [[char:abby]]. Rescued from the [[char:church_broken_tree]] by [[char:izzie]], [[char:tamara]], and [[char:andrea]]. Both broken balls repaired by [[char:tamara]] in [[story:47]].",
+      storyId: 62,
+      text: "Left testicle popped by [[char:andrea]]. Owned by [[char:andrea]] at [[char:cherry_pop|Cherry]] Pop!. Mistakenly targeted by [[char:emma]]. Tortured by [[char:eve]]; testicular internals scrambled. Targeted by stepsister [[char:kay]]. Targeted by stepsister [[char:abby]]. Rescued from the [[char:church_broken_tree]] by [[char:izzie]], [[char:tamara]], and [[char:andrea]]. Both broken balls repaired by [[char:tamara]] in [[story:62]].",
     },
     {
       storyId: 53,
@@ -755,12 +755,12 @@ window.DATA_INFOPANEL = {
   ],
   izzie: [
     {
-      storyId: 43,
-      text: "Uses [[char:lucas]] as an e-slave. Sterilizes [[char:nate]] for content. Roommates with [[char:andrea]] in [[story:43]]. Sponsored influencer for [[char:overeasy_technologies|OverEasy]] product demos.",
+      storyId: 62,
+      text: "Uses [[char:lucas]] as an e-slave. Sterilizes [[char:nate]] for content. Roommates with [[char:andrea]] in [[story:62]]. Sponsored influencer for [[char:overeasy_technologies|OverEasy]] product demos.",
     },
     {
-      storyId: 47,
-      text: "Rescues [[char:lucas]] from the [[char:church_broken_tree]] with [[char:tamara]] and [[char:andrea]]. Pops 52 of the [[char:broken_tree_cultists|cultists]]' remaining right testicles in [[story:47]].",
+      storyId: 62,
+      text: "Rescues [[char:lucas]] from the [[char:church_broken_tree]] with [[char:tamara]] and [[char:andrea]]. Pops 52 of the [[char:broken_tree_cultists|cultists]]' remaining right testicles in [[story:62]].",
     },
     {
       storyId: 51,
@@ -785,11 +785,11 @@ window.DATA_INFOPANEL = {
   ],
   tamara: [
     {
-      storyId: 43,
-      text: "[[char:andrea]]'s sister. Offers to remove what she's sure is a pair of ruptured testicles from [[char:lucas]] in [[story:43]].",
+      storyId: 62,
+      text: "[[char:andrea]]'s sister. Offers to remove what she's sure is a pair of ruptured testicles from [[char:lucas]] in [[story:62]].",
     },
     {
-      storyId: 47,
+      storyId: 62,
       text: "Rescues [[char:lucas]] from the [[char:church_broken_tree]] with [[char:izzie]] and [[char:andrea]]. Repairs both of his broken balls. Unnecessarily removes [[char:trinn]]'s remaining left testicle. Pops nine of the [[char:broken_tree_cultists|cultists]]' remaining right testicles. Testicular defragmentation on [[char:judah]]. Removes [[char:felix]]'s dead testicles. Extracts [[char:greyson]]'s ruptured testicle without anesthesia and prepares to remove his last babymaker in the epilogue. Attempts to supervises intern [[char:yvette|her very incompetent intern]] at the [[char:cherry_pop|Cherry Pop!]] concert. [[char:melody]] encourages her to give in to her darker urges while Tamara operates on Melody's latest victim.",
     },
     {
@@ -803,26 +803,26 @@ window.DATA_INFOPANEL = {
   ],
   bridget: [
     {
-      storyId: 43,
-      text: "Sells EunuchCorn jeans for [[char:overeasy_technologies|OverEasy]]. Works with [[char:nate]] at the denim store in [[story:43]].",
+      storyId: 62,
+      text: "Sells EunuchCorn jeans for [[char:overeasy_technologies|OverEasy]]. Works with [[char:nate]] at the denim store in [[story:62]].",
     },
   ],
   nate: [
     {
-      storyId: 43,
-      text: "After losing his testicles to a hilarious prank by [[char:izzie]], Nate now does his best to sell EunuchCorn jeans for [[char:overeasy_technologies|OverEasy]] in [[story:43]]. [[char:bridget]] is constantly annoyed with his poor sales performance and always looking for new ways to market the deeply unpopular clothing line.",
+      storyId: 62,
+      text: "After losing his testicles to a hilarious prank by [[char:izzie]], Nate now does his best to sell EunuchCorn jeans for [[char:overeasy_technologies|OverEasy]] in [[story:62]]. [[char:bridget]] is constantly annoyed with his poor sales performance and always looking for new ways to market the deeply unpopular clothing line.",
     },
   ],
   hunter: [
     {
-      storyId: 43,
-      text: "Testicle ruptured by [[char:andrea]] in [[story:43]].",
+      storyId: 62,
+      text: "Testicle ruptured by [[char:andrea]] in [[story:62]].",
     },
   ],
   yvette: [
     {
-      storyId: 47,
-      text: "Gives completely unnecessary double orchiectomy to [[char:sunni]]. Intern supervised by [[char:tamara]]. Neglects [[char:felix]]'s torsion until it's fatal. [[char:zennia]]'s daughter in [[story:47]]. Worked the [[char:cherry_pop|Cherry]] Pop! medical tent as [[char:tamara]]'s intern.",
+      storyId: 62,
+      text: "Gives completely unnecessary double orchiectomy to [[char:sunni]]. Intern supervised by [[char:tamara]]. Neglects [[char:felix]]'s torsion until it's fatal. [[char:zennia]]'s daughter in [[story:62]]. Worked the [[char:cherry_pop|Cherry]] Pop! medical tent as [[char:tamara]]'s intern.",
     },
     {
       storyId: 49,
@@ -831,50 +831,50 @@ window.DATA_INFOPANEL = {
   ],
   eve: [
     {
-      storyId: 47,
-      text: "Performs First Rites on [[char:broken_tree_cultists]]. Gives [[char:judah]] his righteous penance. [[char:lucas]]'s Stepmother and [[char:abby]] and [[char:kay]]'s mother. Tortures [[char:lucas]] and scrambles his testicular internals in [[story:47]].",
+      storyId: 62,
+      text: "Performs First Rites on [[char:broken_tree_cultists]]. Gives [[char:judah]] his righteous penance. [[char:lucas]]'s Stepmother and [[char:abby]] and [[char:kay]]'s mother. Tortures [[char:lucas]] and scrambles his testicular internals in [[story:62]].",
     },
   ],
   kay: [
     {
-      storyId: 47,
-      text: "Halfstrates [[char:isaac]] during First Rites. [[char:eve]]'s daughter. [[char:abby]]'s sister. Stepsister who targets [[char:lucas]]. Superior female cultist over [[char:broken_tree_cultists]] in [[story:47]]. Favorite band ([[char:cherry_pop]]). Superior female cultist of the [[char:church_broken_tree]].",
+      storyId: 62,
+      text: "Halfstrates [[char:isaac]] during First Rites. [[char:eve]]'s daughter. [[char:abby]]'s sister. Stepsister who targets [[char:lucas]]. Superior female cultist over [[char:broken_tree_cultists]] in [[story:62]]. Favorite band ([[char:cherry_pop]]). Superior female cultist of the [[char:church_broken_tree]].",
     },
   ],
   abby: [
     {
-      storyId: 47,
-      text: "Fist-castrates [[char:elijah]] in Second Rite. [[char:eve]]'s daughter. [[char:kay]]'s sister. Stepsister who targets [[char:lucas]]. Superior female cultist over [[char:broken_tree_cultists]] in [[story:47]]. Superior female cultist of the [[char:church_broken_tree]].",
+      storyId: 62,
+      text: "Fist-castrates [[char:elijah]] in Second Rite. [[char:eve]]'s daughter. [[char:kay]]'s sister. Stepsister who targets [[char:lucas]]. Superior female cultist over [[char:broken_tree_cultists]] in [[story:62]]. Superior female cultist of the [[char:church_broken_tree]].",
     },
   ],
   trinn: [
     {
-      storyId: 47,
-      text: "[[char:andrea]] pops his right testicle as revenge when his girlfriend [[char:emma]] kicks her Lucas in the balls at the [[char:cherry_pop]] concert in [[story:47]]. [[char:tamara]] mistakenly thinks he deserves to be castrated, so she performs a double orchiectomy on him without anesthesia.",
+      storyId: 62,
+      text: "[[char:andrea]] pops his right testicle as revenge when his girlfriend [[char:emma]] kicks her Lucas in the balls at the [[char:cherry_pop]] concert in [[story:62]]. [[char:tamara]] mistakenly thinks he deserves to be castrated, so she performs a double orchiectomy on him without anesthesia.",
     },
   ],
   sunni: [
     {
-      storyId: 47,
-      text: "Kicked extremely hard in the testicles by [[char:andrea]] at his first [[char:cherry_pop|Cherry Pop!]] concert in [[story:47]]. Although she doesn't rupture them, he unfortunately has the terrible luck to be treated by [[char:yvette]].",
+      storyId: 62,
+      text: "Kicked extremely hard in the testicles by [[char:andrea]] at his first [[char:cherry_pop|Cherry Pop!]] concert in [[story:62]]. Although she doesn't rupture them, he unfortunately has the terrible luck to be treated by [[char:yvette]].",
     },
   ],
   felix: [
     {
-      storyId: 47,
-      text: "Dead testicles removed by [[char:tamara]]. Balls twisted by [[char:kaitlin]] at [[char:cherry_pop|Cherry]] Pop!. Torsion neglected by [[char:yvette]] until fatal in [[story:47]]. Attended [[char:cherry_pop|Cherry]] Pop! as [[char:kaitlin]]'s date.",
+      storyId: 62,
+      text: "Dead testicles removed by [[char:tamara]]. Balls twisted by [[char:kaitlin]] at [[char:cherry_pop|Cherry]] Pop!. Torsion neglected by [[char:yvette]] until fatal in [[story:62]]. Attended [[char:cherry_pop|Cherry]] Pop! as [[char:kaitlin]]'s date.",
     },
   ],
   greyson: [
     {
-      storyId: 47,
-      text: "[[char:andrea]] destroys his left testicle at the [[char:cherry_pop]] concert in [[story:47]]. After he finishes painting the inside of his shorts with his extinction pulse, he hobbles over to the medical tent for [[char:tamara]] to extract what remains of leftie. She'll later remove his remaining right testicle for totally legitimate medical reasons.",
+      storyId: 62,
+      text: "[[char:andrea]] destroys his left testicle at the [[char:cherry_pop]] concert in [[story:62]]. After he finishes painting the inside of his shorts with his extinction pulse, he hobbles over to the medical tent for [[char:tamara]] to extract what remains of leftie. She'll later remove his remaining right testicle for totally legitimate medical reasons.",
     },
   ],
   isaac: [
     {
-      storyId: 47,
-      text: "Halfstrated by [[char:kay]] during his First Rites in [[char:church_broken_tree|the Church of the Broken Tree]] in [[story:47]]. Convert of the [[char:church_broken_tree]].",
+      storyId: 62,
+      text: "Halfstrated by [[char:kay]] during his First Rites in [[char:church_broken_tree|the Church of the Broken Tree]] in [[story:62]]. Convert of the [[char:church_broken_tree]].",
     },
   ],
   nguyen_twins: [
@@ -895,8 +895,8 @@ window.DATA_INFOPANEL = {
       text: "Finishes destroying [[char:theodore]]'s fertility. Oversees [[char:olivia]]'s SeedSpray test. Employs [[char:cathy]], [[char:charlotte]], and [[char:olivia]] at [[char:overeasy_technologies|OverEasy]] in [[story:48]], and helps the latters explore her sexuality in [[story:48/read/6|Chapter 5]].",
     },
     {
-      storyId: 47,
-      text: "[[char:yvette]]'s mother in [[story:47]]. Owns [[char:cherry_pop|Cherry]] Pop!.",
+      storyId: 62,
+      text: "[[char:yvette]]'s mother in [[story:62]]. Owns [[char:cherry_pop|Cherry]] Pop!.",
     },
   ],
   stephanie: [
@@ -919,11 +919,11 @@ window.DATA_INFOPANEL = {
       text: "Employs [[char:diane_postop]]. Employs [[char:amanda_postop]]. Employs [[char:amber_postop]] in [[story:30]].",
     },
     {
-      storyId: 43,
-      text: "Sponsors [[char:izzie]] for product demos. [[char:bridget]] and [[char:nate]] sell EunuchCorn jeans in [[story:43]].",
+      storyId: 62,
+      text: "Sponsors [[char:izzie]] for product demos. [[char:bridget]] and [[char:nate]] sell EunuchCorn jeans in [[story:62]].",
     },
     {
-      storyId: 47,
+      storyId: 62,
       text: "Owns [[char:cherry_pop|Cherry]] Pop!.",
     },
     {
@@ -933,8 +933,8 @@ window.DATA_INFOPANEL = {
   ],
   church_broken_tree: [
     {
-      storyId: 47,
-      text: "High priestess [[char:eve]]. Superior female cultist [[char:kay]]. Superior female cultist [[char:abby]]. Convert [[char:isaac]]. Convert [[char:elijah]]. Member [[char:judah]]. [[char:broken_tree_cultists|Male cultists]]. Targets [[char:lucas]] in [[story:47]].",
+      storyId: 62,
+      text: "High priestess [[char:eve]]. Superior female cultist [[char:kay]]. Superior female cultist [[char:abby]]. Convert [[char:isaac]]. Convert [[char:elijah]]. Member [[char:judah]]. [[char:broken_tree_cultists|Male cultists]]. Targets [[char:lucas]] in [[story:62]].",
     },
   ],
   ballbusting_arena: [
@@ -968,13 +968,13 @@ window.DATA_INFOPANEL = {
   turgid_u: [
     {
       storyId: 60,
-      text: "Students: [[char:jamie_splegham]], [[char:crystal]], and [[char:nelson_masterson]]. New student: [[char:alf]].",
+      text: "Faculty: [[char:coqtiz]] and [[char:yumi]]. Students: [[char:jamie_splegham]], [[char:crystal]], [[char:nelson_masterson]], and new student [[char:alf]], all in [[story:60]].",
     },
   ],
   cherry_pop: [
     {
-      storyId: 47,
-      text: "Owned by [[char:overeasy_technologies]]. [[char:andrea]]'s and [[char:kay]]'s favorite band. [[char:sunni]] is a more casual fan. [[char:emma]] takes long-time boyfriend [[char:trinn]] to a date in [[story:47|the mush pit]], as does [[char:kaitlin]] with involuntary femboy [[char:felix]], and [[char:melody]] with her nameless casual date. [[char:greyson|Some pervert]] attends in the hope that he'd get to experience the ultimate exquisite pain. [[char:yvette]] does her best to assist [[char:tamara]] in the medical tent in [[story:47]]. Owned by [[char:overeasy_technologies]].",
+      storyId: 62,
+      text: "Owned by [[char:overeasy_technologies]]. [[char:andrea]]'s and [[char:kay]]'s favorite band. [[char:sunni]] is a more casual fan. [[char:emma]] takes long-time boyfriend [[char:trinn]] to a date in [[story:62|the mush pit]], as does [[char:kaitlin]] with involuntary femboy [[char:felix]], and [[char:melody]] with her nameless casual date. [[char:greyson|Some pervert]] attends in the hope that he'd get to experience the ultimate exquisite pain. [[char:yvette]] does her best to assist [[char:tamara]] in the medical tent in [[story:62]]. Owned by [[char:overeasy_technologies]].",
     },
     {
       storyId: 48,
@@ -1017,20 +1017,20 @@ window.DATA_INFOPANEL = {
   ],
   elijah: [
     {
-      storyId: 47,
-      text: "Fist-castrated in Second Rite by [[char:abby]] in [[story:47]]. Convert of the [[char:church_broken_tree]].",
+      storyId: 62,
+      text: "Fist-castrated in Second Rite by [[char:abby]] in [[story:62]]. Convert of the [[char:church_broken_tree]].",
     },
   ],
   judah: [
     {
-      storyId: 47,
-      text: "Tortured by [[char:andrea]] until he agrees to help them rescue [[char:lucas]] from [[char:church_broken_tree|the Church of the Broken Tree]] in [[story:47]]. [[char:tamara]] 'defragments' his testicle so it remains intact long enough for [[char:eve]] to express her displeasure with his betrayal.",
+      storyId: 62,
+      text: "Tortured by [[char:andrea]] until he agrees to help them rescue [[char:lucas]] from [[char:church_broken_tree|the Church of the Broken Tree]] in [[story:62]]. [[char:tamara]] 'defragments' his testicle so it remains intact long enough for [[char:eve]] to express her displeasure with his betrayal.",
     },
   ],
   broken_tree_cultists: [
     {
-      storyId: 47,
-      text: "Receive First Rites from [[char:eve]]. 11 remaining right testicles taken by [[char:andrea]]. 52 remaining right testicles taken by [[char:izzie]]. Nine remaining right testicles taken by [[char:tamara]]. Obey [[char:abby]] as superior female cultist. Obey [[char:kay]] as superior female cultist in [[story:47]]. Members of the [[char:church_broken_tree]].",
+      storyId: 62,
+      text: "Receive First Rites from [[char:eve]]. 11 remaining right testicles taken by [[char:andrea]]. 52 remaining right testicles taken by [[char:izzie]]. Nine remaining right testicles taken by [[char:tamara]]. Obey [[char:abby]] as superior female cultist. Obey [[char:kay]] as superior female cultist in [[story:62]]. Members of the [[char:church_broken_tree]].",
     },
   ],
   stuart: [
@@ -1084,25 +1084,25 @@ window.DATA_INFOPANEL = {
   jamie_splegham: [
     {
       storyId: 60,
-      text: "Student at [[char:turgid_u]].",
+      text: "Student at [[char:turgid_u]] in [[story:60]].",
     },
   ],
   crystal: [
     {
       storyId: 60,
-      text: "Student at [[char:turgid_u]].",
+      text: "Student at [[char:turgid_u]] in [[story:60]].",
     },
   ],
   nelson_masterson: [
     {
       storyId: 60,
-      text: "Student at [[char:turgid_u]].",
+      text: "Student at [[char:turgid_u]] in [[story:60]].",
     },
   ],
   alf: [
     {
       storyId: 60,
-      text: "New student at [[char:turgid_u]].",
+      text: "New student at [[char:turgid_u]] in [[story:60]].",
     },
   ],
 };

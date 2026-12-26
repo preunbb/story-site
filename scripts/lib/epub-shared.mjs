@@ -34,7 +34,7 @@ import {
 
 export const AUTHOR = "Preun";
 /** Burned into every EPUB cover image. Matches scripts/make_cover.py. */
-export const COVER_BYLINE = "by Preun BB";
+export const COVER_BYLINE = "Preun BB";
 export const NS_UUID = "urn:uuid:9b9b1d60-7c1c-5a6a-9d0a-preun-story-site";
 
 export const READER_OPTS = {

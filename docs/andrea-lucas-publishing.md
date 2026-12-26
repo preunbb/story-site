@@ -92,8 +92,8 @@ Optional flags (see script header): `--skip-sync` if you already synced, `--end-
 
 KDP and Ko-fi listing covers are **separate JPEGs**, not baked into PDF/EPUB interiors. Every cover **must** show:
 
-1. **Title** — top margin, Optima, candlelit ivory (e.g. `Andrea and Lucas: Part 2` or `Andrea and Lucas`)
-2. **Author** — bottom margin, `by Preun BB` (this is the default in `scripts/make_cover.py`; do not omit or shorten)
+1. **Title** — set into the lower artwork in Didot Italic (e.g. `Andrea and Lucas: Part 2` or `Andrea and Lucas`)
+2. **Author** — small Manrope line under the title, `Preun BB` (this is the default in `scripts/make_cover.py`; do not omit or shorten)
 
 Generate via `make_cover.py` (already implements both lines):
 
@@ -109,7 +109,7 @@ Generate via `make_cover.py` (already implements both lines):
   -o dist/andrea-lucas-published/covers/complete.jpg
 ```
 
-`make_cover.py` never overwrites artwork; it extends the canvas to KDP minimum dimensions and overlays **title + author** in the standard dark-margin style. The `--title` flag overrides the catalog title string only — author stays `by Preun BB` unless we explicitly add a flag later.
+`make_cover.py` never overwrites artwork; it extends the canvas to KDP minimum dimensions and sets **title + author** into the lower artwork. The `--title` flag overrides the catalog title string only — author stays `Preun BB` unless we explicitly add a flag later.
 
 **Publish script requirement:** `publish-andrea-lucas.mjs` should call `make_cover.py` for both covers on every run so regenerated bundles always ship matching listing art with correct title/author typography.
 
@@ -117,7 +117,7 @@ Generate via `make_cover.py` (already implements both lines):
 
 **EPUB note:** Part 2 text-only EPUB is built **without** an embedded cover page (`--no-cover`); upload `covers/part-2.jpg` separately to KDP the same way as PDF. If we later want the JPEG baked into the EPUB, pass the generated cover path into the EPUB renderer.
 
-**PDF interior title pages** currently show title + subtitle only (no author line). That's fine for print-style interiors; the **storefront cover JPEG** is where title + `by Preun BB` must appear.
+**PDF interior title pages** currently show title + subtitle only (no author line). That's fine for print-style interiors; the **storefront cover JPEG** is where title + `Preun BB` must appear.
 
 ---
 
@@ -197,6 +197,6 @@ Epilogue
 1. [ ] `npm run sync:andrea-complete`
 2. [ ] `npm run publish:andrea-lucas`
 3. [ ] Spot-check all four PDFs + `part-2.epub` in `dist/andrea-lucas-published/`
-4. [ ] Verify cover JPEGs show **title + `by Preun BB`** in `dist/andrea-lucas-published/covers/`
+4. [ ] Verify cover JPEGs show **title + `Preun BB`** in `dist/andrea-lucas-published/covers/`
 5. [ ] Amazon: upload text-only interiors (`part-2.pdf` or `part-2.epub`) + cover JPEG
 6. [ ] Ko-fi: offer illustrated PDF variants where appropriate

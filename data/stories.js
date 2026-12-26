@@ -28,12 +28,12 @@ var BEREAVEMENT_PURCHASE_PARTS = [
 
 /**
  * Password-gated complete novel. Not listed in the stories grid — opened via
- * "View Full Story" on Part 1 / Part 2 (#story/andrea-lucas-full/read).
+ * "View Full Story" on Andrea and Lucas (#story/andrea-lucas-full/read).
  */
 window.DATA_ANDREA_LUCAS_FULL = {
   id: "andrea-lucas-full",
   title: "Andrea and Lucas",
-  cover: "assets/covers/andrea_and_lucas_part_2_cover_eve_abby_kay_v1.png",
+  cover: "assets/covers/andrea_and_lucas_combined_v1.png",
   access: "password",
   storyCiphertext: "assets/stories/andrea-and-lucas.enc.json",
   passwordGateHash:
@@ -45,7 +45,7 @@ window.DATA_ANDREA_LUCAS_FULL = {
   purchaseParts: ANDREA_LUCAS_PURCHASE_PARTS,
   series: { id: "andrea-lucas", order: 0 },
   /** Catalog card opened by the reader "Details" link. */
-  detailsStoryId: 43,
+  detailsStoryId: 62,
   catalogHidden: true,
 };
 
@@ -76,7 +76,7 @@ window.DATA_BEREAVEMENT_FULL = {
 window.DATA_STORIES = [
   {
     id: 1,
-    wordCount: 24257,
+    wordCount: 24268,
     title: "Three Strikes",
     summary:
       "A college senior has an unusually blessed anatomy and a very demanding swim coach. She insists on some minor modifications to improve his speed, which he politely declines. She enlists three eager assistants to help change his mind: a Goth, a cheerleader, and an science wiz. Sam does his best to keep all of his blessings safe from the girls, but it's not easy, and all three girls make some very convincing arguments.",
@@ -133,7 +133,7 @@ window.DATA_STORIES = [
   },
   {
     id: 2,
-    wordCount: 7765,
+    wordCount: 7778,
     title: "Castration Anxiety",
     summary:
       "Jeremy's having the weirdest, most painful nightmares. He's desperately hoping his therapist can help him figure things out.",
@@ -270,7 +270,7 @@ window.DATA_STORIES = [
   },
   {
     id: 6,
-    wordCount: 2263,
+    wordCount: 2266,
     title: "A Healthy Relationship",
     summary:
       "Rachel finally has a boyfriend who shares her kink. They try some roleplay in a physics lecture. Published on Amazon as 'Busted under the Desk'.",
@@ -701,7 +701,7 @@ window.DATA_STORIES = [
   },
   {
     id: 22,
-    wordCount: 1305,
+    wordCount: 1304,
     title: "Caged",
     brutalityRating: 2,
     summary:
@@ -887,7 +887,7 @@ window.DATA_STORIES = [
   },
   {
     id: 28,
-    wordCount: 7061,
+    wordCount: 7063,
     title: "Testy",
     brutalityRating: 4,
     summary:
@@ -929,7 +929,7 @@ window.DATA_STORIES = [
   },
   {
     id: 29,
-    wordCount: 1670,
+    wordCount: 1672,
     title: "Legalese",
     brutalityRating: 5,
     summary:
@@ -1159,7 +1159,7 @@ window.DATA_STORIES = [
   },
   {
     id: 39,
-    wordCount: 521,
+    wordCount: 522,
     brutalityRating: 3,
     title: "Trust issues",
     summary:
@@ -1319,6 +1319,8 @@ window.DATA_STORIES = [
       "She's a thicc goth dommy mommy who takes self defense classes. He's a religiously repressed genius nerd with a rare hyperspermia disorder. She's got a roommate who does pranks for social media, and a sister who works as a urological surgeon. He's got a stepmom who's part of an insane femdom cult that he barely escaped from intact. Hijinx ensure. Balls get popped.",
     subtitle: "My first 'premium' story, exclusively for sale.",
     state: 2,
+    hideFromCatalog: true,
+    catalogRedirectId: 62,
     series: { id: "andrea-lucas", order: 1 },
     releaseDate: "2026-03-28",
     characterIds: [
@@ -1463,6 +1465,8 @@ window.DATA_STORIES = [
     summary:
       'Andrea and Lucas\'s ballcracking adventures continue in part 2! On their third date at the Cherry Pop! concert, Lucas learns exactly what a "mush pit entails", while Tamara deals with her incompetent new medical intern. Afterwards, Andrea shows him a new way to submit to her. And when Lucas has a sudden involuntary "family" reunion, it\'s up to Izzie, Andrea and Tamara to save him from the clutches of the brutal Church of the Broken Tree.',
     state: 2,
+    hideFromCatalog: true,
+    catalogRedirectId: 62,
     releaseDate: "2026-07-04",
     series: { id: "andrea-lucas", order: 2 },
     previewRead: {
@@ -1556,8 +1560,134 @@ window.DATA_STORIES = [
     ],
   },
   {
+    id: 62,
+    wordCount: 114569,
+    fullLengthNovel: true,
+    title: "Andrea and Lucas",
+    brutalityRating: 6,
+    cover: "assets/covers/andrea_and_lucas_combined_v1.png",
+    summary:
+      'She\'s a thicc goth dommy mommy who takes self defense classes. He\'s a religiously repressed genius nerd with a rare hyperspermia disorder. She\'s got a roommate who does pranks for social media, and a sister who works as a urological surgeon. He\'s got a stepmom who\'s part of an insane femdom cult that he barely escaped from intact. Hijinx ensure. Balls get popped. On their third date at the Cherry Pop! concert, Lucas learns exactly what a "mush pit entails", while Tamara deals with her incompetent new medical intern. Afterwards, Andrea shows him a new way to submit to her. And when Lucas has a sudden involuntary "family" reunion, it\'s up to Izzie, Andrea and Tamara to save him from the clutches of the brutal Church of the Broken Tree.',
+    subtitle: "My first 'premium' story, exclusively for sale.",
+    state: 2,
+    series: { id: "andrea-lucas", order: 1 },
+    releaseDate: "2026-07-04",
+    characterIds: [
+      "andrea",
+      "lucas",
+      "izzie",
+      "tamara",
+      "bridget",
+      "nate",
+      "hunter",
+      "yvette",
+      "eve",
+      "kay",
+      "abby",
+      "emma",
+      "kaitlin",
+      "trinn",
+      "sunni",
+      "felix",
+      "greyson",
+      "melody",
+      "isaac",
+      "judah",
+      "elijah",
+      "broken_tree_cultists",
+      "cherry_pop",
+    ],
+    tags: ["Premium Story"],
+    purchaseParts: ANDREA_LUCAS_PURCHASE_PARTS,
+    previewRead: {
+      md: "assets/stories/62-preview.md",
+    },
+    scenes: [
+      {
+        path: "assets/scenes/andrea_and_lucas/izzie_and_sterilizer.png",
+        caption:
+          "Izzie shows off OverEasy, inc.'s latest in cutting edge female self defense technology: The Sterilizer™! It's the first taser specifically designed to remove your (male) attacker from the gene pool.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/sterilizer_aftermath.png",
+        caption:
+          "Izzie's recent involuntary 'costar' deals with the fact that his semen is completely sperm-free after she gives him a hilarious demonstration of how the Sterilizer™ works.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/izzie_ball_killers_heel_skit_v8_cute_smile_clean.png",
+        caption:
+          "Now, it's time to show off the Ball Killers™! As fashionable as they are functional, these devious little heals will keep you sexy on the dance floor and safe anywhere there's a dangerous man around, as long as you don't mind cleaning bits of nutmeat off them when you're finished.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/izzie_eunuchcorn_jeans_skit_bridget_punt_shop_remote_v10.png",
+        caption:
+          "Bridget demos a jeans-store punt for the cameras while Andrea's sterilized ex sobs into a pair of Nate the Great branded denim—and Izzie's already grinning like the verdict is final.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/izzie_eunuchcorn_jeans_skit_v1.png",
+        caption:
+          "Izzie visits Andrea's eunuch ex-boyfriend at the jeans store and teases him about the permanent, irreversible injury she inflicted for the sake of content.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch08_cherry_pop_concert_stage_crowd_v1.png",
+        caption:
+          "Cherry Pop! is Andrea's favorite band, and tonight's mush pit promises to be epic.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/yvette_operates_on_sunni.png",
+        caption:
+          "Sunni insists his injuries aren't that bad, but Dr. Yvette knows better: she's definitely going to have to remove both of his testicles. In the background, Felix futilely begs her to give him the tiniest amount of basic medical attention so he can remain a man.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch10_emma_confront_lucas_andrea_shocked_remote_v2.png",
+        caption:
+          "Oops! Emma doesn't see Andrea's cuff on Lucas, and mistakenly thinks it's open season on his nuts like every other unowned guy at the concert. Andrea doesn't take the violation lightly - nobody bruises her nerd's balls but her.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/tamara_and_melody_medical_tent.png",
+        caption:
+          "Melody encourages Tamara to give in to her darker urges while operating on Melody's current boytoy.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/STOMP.png",
+        caption:
+          "Andrea and Fiora compete to find out whose boy had stronger testicles.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/tamara_aftermath_final.png",
+        caption:
+          "Tamara, in the aftermath of the Cherry Pop! concert, deals with the insanely erotic clusterfuck that was the onsite medical tent, and the dozens of unnecessarily severed organs Yvette left lying around.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch12_end_under_sheets_joint_v3.png",
+        caption:
+          "Freshly fucked and feeling especially safe with his Goddess of a girlfriend, Lucas finally opens up about his past.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/tamara_biopsy_gun_cult_guard_v2_thin_worms_tattoos.png",
+        caption:
+          "Tamara attempts to extract information from a Church cult member. She only succeeds at extracting his nutmeat.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch20_tamara_judah_testicular_defragmentation_v3.png",
+        caption:
+          "Testicular defragmentation is an especially painful medical procedure, but Tamara is an expert at it.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch20_judah_testicular_defrag_before_after_v3.png",
+        caption:
+          "Defragmentation may be excruciatingly painful, but a successful one can save a man's fertility. Especially if he's unlucky enough to have only one testicle.",
+      },
+      {
+        path: "assets/scenes/andrea_and_lucas/ch20_kay_unequal_trinity_mark_macro_v3_veiny_hairy_wrinkled.png",
+        caption:
+          "The Mark of the Unequal Trinity. Lucas will never be the same again.",
+      },
+    ],
+  },
+  {
     id: 48,
-    wordCount: 37835,
+    wordCount: 37930,
     title: "Quality Control",
     brutalityRating: 5,
     cover: "assets/covers/quality_control_cover_v1.jpg",
@@ -1885,7 +2015,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 32043,
+    wordCount: 42838,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -1906,7 +2036,7 @@ window.DATA_STORIES = [
     ],
     state: 3,
     releaseDate: "2026-11-12",
-    chaptersToPublish: 3,
+    chaptersToPublish: 4,
     chapterReleases: [
       {
         chapter: 1,
@@ -1923,6 +2053,11 @@ window.DATA_STORIES = [
         title: "Chapter 3: Seven Testicles, Seven Days",
         releaseDate: "2026-11-20",
       },
+      {
+        chapter: 4,
+        title: "Chapter 4: Sparring",
+        releaseDate: "2026-12-24",
+      },
     ],
     chapterShares: [
       {
@@ -1938,11 +2073,18 @@ window.DATA_STORIES = [
         title: "Self Defense — Chapter 3: Seven Testicles, Seven Days",
         description: "Rigorous education has lasting effects.",
       },
+      {
+        chapter: 4,
+        cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
+        title: "Self Defense — Chapter 4: Sparring",
+        description:
+          "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
+      },
     ],
   },
   {
     id: 60,
-    wordCount: 27078,
+    wordCount: 27111,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:
@@ -2033,7 +2175,7 @@ window.DATA_STORIES = [
   },
   {
     id: 61,
-    wordCount: 587,
+    wordCount: 588,
     title: "Andrea's New Jewelry",
     brutalityRating: 3,
     summary: "Andrea gets new jewelry.",

@@ -4,6 +4,7 @@ import { join } from "node:path";
 const STORY_SOURCES = [
   "dist/andrea-and-lucas-complete/story.md",
   "assets/stories/43.md",
+  "assets/stories/62-preview.md",
   "assets/stories/20.md",
 ];
 
