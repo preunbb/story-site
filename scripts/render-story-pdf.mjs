@@ -10,6 +10,8 @@
  *   node scripts/render-story-pdf.mjs [storyId] [--out=path.pdf]
  *                                       [--title="..."] [--no-images]
  *                                       [--cover=path/to/cover.jpg]
+ *                                       [--markdown=path.md]
+ *                                       [--scenes=path.json]
  *
  * --all writes a text-only PDF of each story's public prose (the same
  * markdown the site reader shows, including preview extracts and
@@ -30,8 +32,9 @@
  * With --out=, renders a single PDF to that path. Omit --no-images on that
  * path to embed scene illustrations.
  *
- * Story 49 prints "Online reader password: …" on the contents page, using
- * BEREAVEMENT_READER_PASSWORD from .env.local.
+ * Story 43 (full Andrea and Lucas manuscript) and story 49 (Bereavement
+ * Counseling) print "Online reader password: …" on the contents page, using
+ * ANDREA_LUCAS_READER_PASSWORD and BEREAVEMENT_READER_PASSWORD from .env.local.
  */
 
 import {
@@ -97,6 +100,8 @@ function parseArgs(argv) {
     noImages: false,
     all: false,
     cover: null,
+    markdown: null,
+    scenes: null,
   };
   for (const arg of argv) {
     if (arg === "--all") {
@@ -107,6 +112,10 @@ function parseArgs(argv) {
       out.title = arg.slice("--title=".length);
     } else if (arg.startsWith("--cover=")) {
       out.cover = arg.slice("--cover=".length);
+    } else if (arg.startsWith("--markdown=")) {
+      out.markdown = arg.slice("--markdown=".length);
+    } else if (arg.startsWith("--scenes=")) {
+      out.scenes = arg.slice("--scenes=".length);
     } else if (arg === "--no-images" || arg === "--text-only") {
       out.noImages = true;
     } else if (/^\d+$/.test(arg)) {
@@ -168,15 +177,28 @@ function buildTocHtml({ title, chapters, readerPassword }) {
 }
 
 function readerPasswordForStory(story) {
-  if (Number(story.id) !== BEREAVEMENT_COUNSELING_STORY_ID) return null;
-  const password = process.env.BEREAVEMENT_READER_PASSWORD?.trim();
-  if (!password) {
-    console.error(
-      "BEREAVEMENT_READER_PASSWORD is not set. Add it to .env.local.",
-    );
-    process.exit(1);
+  const id = Number(story.id);
+  if (id === ANDREA_LUCAS_COMPLETE_STORY_ID) {
+    const password = process.env.ANDREA_LUCAS_READER_PASSWORD?.trim();
+    if (!password) {
+      console.error(
+        "ANDREA_LUCAS_READER_PASSWORD is not set. Add it to .env.local.",
+      );
+      process.exit(1);
+    }
+    return password;
   }
-  return password;
+  if (id === BEREAVEMENT_COUNSELING_STORY_ID) {
+    const password = process.env.BEREAVEMENT_READER_PASSWORD?.trim();
+    if (!password) {
+      console.error(
+        "BEREAVEMENT_READER_PASSWORD is not set. Add it to .env.local.",
+      );
+      process.exit(1);
+    }
+    return password;
+  }
+  return null;
 }
 
 function buildCoverHtml(coverSrc) {
@@ -535,10 +557,21 @@ function main() {
   const story = storyForExport(baseStory, stories, {
     titleOverride: args.title,
   });
+  if (args.scenes) {
+    const scenesPath = resolve(repoRoot, args.scenes);
+    const extra = JSON.parse(readFileSync(scenesPath, "utf8"));
+    if (!Array.isArray(extra)) {
+      console.error(`--scenes file must be a JSON array: ${scenesPath}`);
+      process.exit(1);
+    }
+    story.scenes = extra;
+  }
 
   let markdown;
   try {
-    markdown = readStoryMarkdownForExport(story.id);
+    markdown = args.markdown
+      ? readFileSync(resolve(repoRoot, args.markdown), "utf8")
+      : readStoryMarkdownForExport(story.id);
   } catch (e) {
     console.error(`Could not read story ${story.id} markdown: ${e.message}`);
     if (story.id === ANDREA_LUCAS_COMPLETE_STORY_ID) {

@@ -1281,6 +1281,22 @@
           );
         }
       }
+      var fullPairKofi =
+        storyShowsAndreaLucasFullLink(story) &&
+        typeof ANDREA_LUCAS_FULL_PAIR_KOFI_URL === "string"
+          ? ANDREA_LUCAS_FULL_PAIR_KOFI_URL.trim()
+          : "";
+      if (fullPairKofi) {
+        hasKofi = true;
+        partLinks.push(
+          storyPreviewPurchaseLink(
+            fullPairKofi,
+            "Buy the full story on Ko-Fi!",
+            "kofi",
+            null,
+          ),
+        );
+      }
       if (fullLink) partLinks.push(fullLink);
       if (!partLinks.length) return "";
       var multiStores = [hasKofi ? "Ko-fi" : "", hasAmazon ? "Amazon" : ""]
@@ -1300,7 +1316,9 @@
         '<p class="story-reader-preview-cta-text">' +
         multiText +
         "</p>" +
-        '<div class="story-reader-preview-cta-actions">' +
+        '<div class="story-reader-preview-cta-actions' +
+        (fullPairKofi ? " story-reader-preview-cta-actions--pair-grid" : "") +
+        '">' +
         partLinks.filter(Boolean).join("") +
         "</div>" +
         multiNote +

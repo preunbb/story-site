@@ -21,6 +21,8 @@
  *                                       [--title="..."] [--no-cover]
  *                                       [--no-images]
  *                                       [--cover=path/to/cover.jpg]
+ *                                       [--markdown=path.md]
+ *                                       [--scenes=path.json]
  *
  *   --title=    Override the story's display title (used everywhere the title
  *               appears: dc:title metadata, title page, contents, NCX, and the
@@ -77,6 +79,8 @@ function parseArgs(argv) {
     noCover: false,
     noImages: false,
     cover: null,
+    markdown: null,
+    scenes: null,
   };
   for (const arg of argv) {
     if (arg.startsWith("--out=")) {
@@ -85,6 +89,10 @@ function parseArgs(argv) {
       out.title = arg.slice("--title=".length);
     } else if (arg.startsWith("--cover=")) {
       out.cover = arg.slice("--cover=".length);
+    } else if (arg.startsWith("--markdown=")) {
+      out.markdown = arg.slice("--markdown=".length);
+    } else if (arg.startsWith("--scenes=")) {
+      out.scenes = arg.slice("--scenes=".length);
     } else if (arg === "--no-cover") {
       out.noCover = true;
     } else if (arg === "--no-images" || arg === "--text-only") {
@@ -102,15 +110,28 @@ function parseArgs(argv) {
 /* ---------- Content pages ---------- */
 
 function readerPasswordForStory(story) {
-  if (Number(story.id) !== BEREAVEMENT_COUNSELING_STORY_ID) return null;
-  const password = process.env.BEREAVEMENT_READER_PASSWORD?.trim();
-  if (!password) {
-    console.error(
-      "BEREAVEMENT_READER_PASSWORD is not set. Add it to .env.local.",
-    );
-    process.exit(1);
+  const id = Number(story.id);
+  if (id === ANDREA_LUCAS_COMPLETE_STORY_ID) {
+    const password = process.env.ANDREA_LUCAS_READER_PASSWORD?.trim();
+    if (!password) {
+      console.error(
+        "ANDREA_LUCAS_READER_PASSWORD is not set. Add it to .env.local.",
+      );
+      process.exit(1);
+    }
+    return password;
   }
-  return password;
+  if (id === BEREAVEMENT_COUNSELING_STORY_ID) {
+    const password = process.env.BEREAVEMENT_READER_PASSWORD?.trim();
+    if (!password) {
+      console.error(
+        "BEREAVEMENT_READER_PASSWORD is not set. Add it to .env.local.",
+      );
+      process.exit(1);
+    }
+    return password;
+  }
+  return null;
 }
 
 function buildTitlePage(story, readerPassword) {
@@ -347,10 +368,21 @@ function main() {
   const story = storyForExport(baseStory, stories, {
     titleOverride: args.title,
   });
+  if (args.scenes) {
+    const scenesPath = resolve(repoRoot, args.scenes);
+    const extra = JSON.parse(readFileSync(scenesPath, "utf8"));
+    if (!Array.isArray(extra)) {
+      console.error(`--scenes file must be a JSON array: ${scenesPath}`);
+      process.exit(1);
+    }
+    story.scenes = extra;
+  }
 
   let markdown;
   try {
-    markdown = readStoryMarkdownForExport(story.id);
+    markdown = args.markdown
+      ? readFileSync(resolve(repoRoot, args.markdown), "utf8")
+      : readStoryMarkdownForExport(story.id);
   } catch (e) {
     console.error(`Could not read story ${story.id} markdown: ${e.message}`);
     if (story.id === ANDREA_LUCAS_COMPLETE_STORY_ID) {

@@ -4240,6 +4240,21 @@ body.preun-local-andrea .local-andrea-status {
   align-items: stretch;
 }
 
+.story-reader-preview-cta-actions--pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 34rem);
+  margin: 0 auto;
+}
+
+.story-reader-preview-cta-actions--pair-grid .story-reader-preview-cta-link {
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  text-align: center;
+}
+
 .story-reader-preview-cta-note {
   margin: 0.75rem 0 0;
   font-size: 0.88rem;

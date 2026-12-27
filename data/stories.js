@@ -15,6 +15,9 @@ var ANDREA_LUCAS_PURCHASE_PARTS = [
   },
 ];
 
+/** Combined Full Pair Edition. Sold separately from the two serial parts. */
+var ANDREA_LUCAS_FULL_PAIR_KOFI_URL = "https://ko-fi.com/s/cddb5741c1";
+
 /** Shared Ko-fi / Amazon links for story #49 preview + password-gated full. */
 var BEREAVEMENT_PURCHASE_PARTS = [
   {
@@ -2036,7 +2039,7 @@ window.DATA_STORIES = [
     ],
     state: 3,
     releaseDate: "2026-11-12",
-    chaptersToPublish: 4,
+    chaptersToPublish: 3,
     chapterReleases: [
       {
         chapter: 1,
@@ -2053,11 +2056,6 @@ window.DATA_STORIES = [
         title: "Chapter 3: Seven Testicles, Seven Days",
         releaseDate: "2026-11-20",
       },
-      {
-        chapter: 4,
-        title: "Chapter 4: Sparring",
-        releaseDate: "2026-12-24",
-      },
     ],
     chapterShares: [
       {
@@ -2072,13 +2070,6 @@ window.DATA_STORIES = [
         cover: "assets/covers/self_defense_ch03_outside_gym_pastiche_v4.jpg",
         title: "Self Defense — Chapter 3: Seven Testicles, Seven Days",
         description: "Rigorous education has lasting effects.",
-      },
-      {
-        chapter: 4,
-        cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
-        title: "Self Defense — Chapter 4: Sparring",
-        description:
-          "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
       },
     ],
   },
