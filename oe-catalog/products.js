@@ -276,11 +276,11 @@ window.OVER_EASY_CATALOG = {
           caption: "Devotional pendant — pewter on silver cable chain",
         },
         {
-          path: "assets/characters/kay_final.png",
+          path: "assets/characters/kay.png",
           caption: "Model: Kay",
         },
         {
-          path: "assets/characters/abby_final.png",
+          path: "assets/characters/abby.png",
           caption: "Model: Abby",
         },
       ],

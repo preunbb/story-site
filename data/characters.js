@@ -28,7 +28,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Cathy has been an avid scientist all her life. Whether it's testing the relative structural integrity of a boy's left testicle versus his right one, or seeing how long a man can be denied orgasm until his testicles explode, her extracurricular activities have set her up for success as a head researcher at OverEasy technologies. She works hard, and wouldn't trade her job for the world.",
     testiclesKilled: 7,
-    profilePictures: ["assets/characters/cathy_final.png"],
+    profilePictures: ["assets/characters/cathy.png"],
   },
   {
     id: "amy",
@@ -36,14 +36,14 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 5,
     bio: "Dr. Li is a stalwart professional dedicated to finishing what other women start. Cruel, efficient, and professional, she's dedicated to improving the quality of the gene pool. In her free time, she enjoys jogging, reading romantasy, and crushing her patient's balls into mush.",
-    profilePictures: ["assets/characters/amy_v2_busty_asian_sadistic.jpg"],
+    profilePictures: ["assets/characters/amy.jpg"],
   },
   {
     id: "amy_lachbruchjunge",
     name: "Amy Lachbruchjunge",
     gender: "F",
     bio: "Kaitlin's classmate in the self-defense gym.",
-    profilePictures: ["assets/characters/amy_lachbruchjunge_v1.jpg"],
+    profilePictures: ["assets/characters/amy_lachbruchjunge.jpg"],
   },
   {
     id: "sam",
@@ -54,7 +54,7 @@ window.DATA_CHARACTERS = [
     testicleCount: 3,
     testicleSize: "large",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/sam_three_strikes_cover_match_v1.png"],
+    profilePictures: ["assets/characters/sam.png"],
   },
   {
     id: "joan_white",
@@ -62,7 +62,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 6,
     bio: "Western University swim coach—voluminous red hair, legs like a pinup. Dedicated to helping her students become more hydrodynamic one gonad at a time.Later teaches math after too many athletic 'accidents.'",
-    profilePictures: ["assets/characters/joan_white_v1.jpg"],
+    profilePictures: ["assets/characters/joan_white.jpg"],
   },
   {
     id: "james_ex",
@@ -70,7 +70,7 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "Joan's ex-husband. Hunky, black-haired, green-eyed. Ten years of marriage behind them.",
     profilePictures: [
-      "assets/characters/james_ex_v1_hunky_black_hair_green_eyes.jpg",
+      "assets/characters/james_ex.jpg",
     ],
   },
   {
@@ -87,7 +87,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 1,
     bio: "Red-haired, green-eyed, freckled. First-timer at the arena; uses charm and flirting to get close.",
-    profilePictures: ["assets/characters/britt_v2_modern_short_hair.png"],
+    profilePictures: ["assets/characters/britt.png"],
   },
   {
     id: "emma",
@@ -95,7 +95,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 8,
     bio: "Buxom blonde. Confident, with a sadistic streak. Loves the spotlight and calls dibs on what she wants.",
-    profilePictures: ["assets/characters/emma_profile_cast_baseline_v1.png"],
+    profilePictures: ["assets/characters/emma.png"],
   },
   {
     id: "vivian",
@@ -111,35 +111,35 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 7,
     bio: "Russian former Olympian, thick accent. Muscular, cold, brutally efficient. One of the best in the arena.",
-    profilePictures: ["assets/characters/sofia_blond_leotard_arena_v4.png"],
+    profilePictures: ["assets/characters/sofia.png"],
   },
   {
     id: "dan",
     name: "Dan",
     gender: "M",
     bio: "Virgin who signs up for the arena. Falls hard for Britt's flirting.",
-    profilePictures: ["assets/characters/dan_v1.png"],
+    profilePictures: ["assets/characters/dan.png"],
   },
   {
     id: "venn",
     name: "Venn",
     gender: "M",
     bio: "One of the male fighters. Ends up on the wrong end of Vivian's attention.",
-    profilePictures: ["assets/characters/venn_v3.png"],
+    profilePictures: ["assets/characters/venn.png"],
   },
   {
     id: "roger",
     name: "Roger",
     gender: "M",
     bio: "Muscular, fit—the toughest of the virgins. Big package, defensive fighter.",
-    profilePictures: ["assets/characters/roger_v1.png"],
+    profilePictures: ["assets/characters/roger.png"],
   },
   {
     id: "paul",
     name: "Paul",
     gender: "M",
     bio: "Arena fighter. Finds himself spread and at the women's mercy.",
-    profilePictures: ["assets/characters/paul_v1.png"],
+    profilePictures: ["assets/characters/paul.png"],
   },
   {
     id: "rachel",
@@ -147,14 +147,14 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Long-time castration lover and goonette. Often gets lost in her fantasies.",
-    profilePictures: ["assets/characters/rachel_photoreal_v1.jpg"],
+    profilePictures: ["assets/characters/rachel.jpg"],
   },
   {
     id: "greg",
     name: "Greg",
     gender: "M",
     bio: "Rachel's sweetheart. Not the biggest fan of how she treats his ballsack.",
-    profilePictures: ["assets/characters/greg_photoreal_v2.jpg"],
+    profilePictures: ["assets/characters/greg.jpg"],
   },
   {
     id: "allan",
@@ -164,21 +164,21 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 7,
     testicleSize: "giant",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/allan_v2.png"],
+    profilePictures: ["assets/characters/allan.png"],
   },
   {
     id: "william",
     name: "William",
     gender: "M",
     bio: "Unassuming businessman with a fiancée. Books a private, soundproof train compartment for a long ride—and gets company he didn't ask for.",
-    profilePictures: ["assets/characters/william_v1.jpg"],
+    profilePictures: ["assets/characters/william.jpg"],
   },
   {
     id: "june",
     name: "June",
     gender: "F",
     bio: "Kaitlin's gleeful classmate and gym buddy. Soft hands, hard grip; happy to help with a 'prank' on Steven.",
-    profilePictures: ["assets/characters/june_v1.png"],
+    profilePictures: ["assets/characters/june.png"],
   },
   {
     id: "elara",
@@ -186,7 +186,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Blonde, buxom, mid-twenties. Cheerful and cruel. Teams up with Goddess Alexa on the train.",
-    profilePictures: ["assets/characters/elara_v2_bubbly_college.png"],
+    profilePictures: ["assets/characters/elara.png"],
   },
   {
     id: "alexa",
@@ -201,7 +201,7 @@ window.DATA_CHARACTERS = [
     name: "Dennis",
     gender: "M",
     bio: "Boxing coach, former golden gloves. Runs the boys' class. Collides with Serena's self-defense class.",
-    profilePictures: ["assets/characters/dennis_v1.png"],
+    profilePictures: ["assets/characters/dennis.png"],
   },
   {
     id: "serena",
@@ -231,7 +231,7 @@ window.DATA_CHARACTERS = [
     name: "Sanjay",
     gender: "M",
     bio: "Jenny's long-term client. Devoted, generous with his money and property. Wants a real relationship with her.",
-    profilePictures: ["assets/characters/sanjay_v1.png"],
+    profilePictures: ["assets/characters/sanjay.png"],
   },
   {
     id: "brian",
@@ -265,7 +265,7 @@ window.DATA_CHARACTERS = [
     name: "David",
     gender: "M",
     bio: "Tall, skinny, green eyes. Natalie's ex. Later dated Vivian. Comfortable with being watched.",
-    profilePictures: ["assets/characters/david_v1.png"],
+    profilePictures: ["assets/characters/david.png"],
   },
   {
     id: "melody",
@@ -280,14 +280,14 @@ window.DATA_CHARACTERS = [
     name: "Richard (Melody's class partner)",
     gender: "M",
     bio: "Nerdy study group member. Has a crush on Melody and a dumb plan to get her alone. Melody castrates him during their 'biology project.'",
-    profilePictures: ["assets/characters/richard_v1.png"],
+    profilePictures: ["assets/characters/richard.png"],
   },
   {
     id: "richard_stepson",
     name: "Richard Karen",
     gender: "M",
     bio: "Dr. Karen's stepson. Already down to one ball when she finishes him in Stephanie's cup shop.",
-    profilePictures: ["assets/characters/richard_stepson_v1.png"],
+    profilePictures: ["assets/characters/richard_stepson.png"],
   },
   {
     id: "stephanie",
@@ -295,7 +295,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Mid-twenties sports-shop clerk with mousy auburn hair and freckles. Stocks OverEasy OneNut cups and is a little too interested in her customers.",
     profilePictures: [
-      "assets/characters/stephanie_v1_auburn_freckles_shop.jpg",
+      "assets/characters/stephanie.jpg",
     ],
   },
   {
@@ -303,21 +303,21 @@ window.DATA_CHARACTERS = [
     name: "Nathan",
     gender: "M",
     bio: "Study buddy. Skinny build. One of Melody's group.",
-    profilePictures: ["assets/characters/nathan_v1.png"],
+    profilePictures: ["assets/characters/nathan.png"],
   },
   {
     id: "tommy",
     name: "Tommy",
     gender: "M",
     bio: "Study buddy with a crush on Melody. The most well-endowed of the three.",
-    profilePictures: ["assets/characters/tommy_v1.png"],
+    profilePictures: ["assets/characters/tommy.png"],
   },
   {
     id: "simon",
     name: "Simon",
     gender: "M",
     bio: "6', curly brown hair, well-defined biceps. Meets Emma at a bar; she takes him home and ties him to her bed.",
-    profilePictures: ["assets/characters/simon_profile_v1.png"],
+    profilePictures: ["assets/characters/simon.png"],
   },
   {
     id: "jose",
@@ -325,8 +325,8 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "Gym rat who catches Emma's eye at the gym...and regrets it.",
     profilePictures: [
-      "assets/characters/jose_profile_gym_v1.png",
-      "assets/characters/jose_profile_gym_v3_flat_shorts_inward_knees.png",
+      "assets/characters/jose.png",
+      "assets/characters/jose_2.png",
     ],
   },
   {
@@ -371,7 +371,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 9,
     testicleSize: "large",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/wesley_v1.png"],
+    profilePictures: ["assets/characters/wesley.png"],
   },
   {
     id: "daniel",
@@ -393,7 +393,7 @@ window.DATA_CHARACTERS = [
     name: "Cole Wester",
     gender: "M",
     bio: "Nikita's boss. Married, almost twice her age. Fit, works late; drawn to his intern.",
-    profilePictures: ["assets/characters/cole_v1.jpg"],
+    profilePictures: ["assets/characters/cole.jpg"],
   },
   {
     id: "poly",
@@ -401,7 +401,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Tall, pale, long dark hair. Goddess of a cult; leads rituals and accepts only the devoted.",
-    profilePictures: ["assets/characters/poly_v1.jpg"],
+    profilePictures: ["assets/characters/poly.jpg"],
   },
   {
     id: "maria",
@@ -415,35 +415,35 @@ window.DATA_CHARACTERS = [
     name: "Robin",
     gender: "F",
     bio: "Acolyte in the cult of Poly.",
-    profilePictures: ["assets/characters/robin_v1.jpg"],
+    profilePictures: ["assets/characters/robin.jpg"],
   },
   {
     id: "atheras",
     name: "Atheras",
     gender: "M",
     bio: "Prince, nineteen. Scrawny and wimpy-looking next to his ancestors—curly fine hair, silver eyes, skinny frame. Headstrong but soft-spoken; he sets out alone into the forest to rescue his swordmaster despite his mother's warnings.",
-    profilePictures: ["assets/characters/atheras_cast_v1.png"],
+    profilePictures: ["assets/characters/atheras.png"],
   },
   {
     id: "queen_mother",
     name: "Queen Mother",
     gender: "F",
     bio: "Atheras's mother and queen after his father abdicated. Calm, kind-faced, and quietly domineering—protective to a fault, she keeps her sons from hunts, dances, and danger, and once stopped the royal surgeon from circumcising Atheras.",
-    profilePictures: ["assets/characters/queen_mother_cast_v3.png"],
+    profilePictures: ["assets/characters/queen_mother.png"],
   },
   {
     id: "lurian",
     name: "Lurian",
     gender: "F",
     bio: "Atheras and Vergil's older sister. Mischievous princess who torments both brothers' testicles for sport—catching them mid-relief, humiliating them at court, and training a pony to kick Atheras in the balls.",
-    profilePictures: ["assets/characters/lurian_cast_v1.png"],
+    profilePictures: ["assets/characters/lurian.png"],
   },
   {
     id: "vergil",
     name: "Vergil",
     gender: "M",
     bio: "Atheras's younger brother. Buffer and better hung than the scrawny crown prince, but just as timid in personality—respectful, soft-spoken, and routinely bruised by Lurian's cruelty.",
-    profilePictures: ["assets/characters/vergil_cast_v2.png"],
+    profilePictures: ["assets/characters/vergil.png"],
   },
   {
     id: "salei",
@@ -451,14 +451,14 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Young scout from an isolated jungle village. Tall, heavily muscular, and full-breasted, with dark skin and white spiral tattoos on her shoulders, chest, and hips. Her village prizes male seed for the next generation; she is serious and intent on proving herself.",
-    profilePictures: ["assets/characters/salei_v2.jpg"],
+    profilePictures: ["assets/characters/salei.jpg"],
   },
   {
     id: "robert",
     name: "Robert",
     gender: "M",
     bio: "Melody's son and Monique's math partner / victim.",
-    profilePictures: ["assets/characters/robert_v1.png"],
+    profilePictures: ["assets/characters/robert.png"],
   },
   {
     id: "monique",
@@ -479,7 +479,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "large",
     scrotumHang: "low-hanging",
     profilePictures: [
-      "assets/characters/malcolm_fullbody_user_pref_crop_sides_v1.png",
+      "assets/characters/malcolm.png",
     ],
   },
   {
@@ -488,8 +488,8 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Former cheerleader turned receptionist, Michelle works intake for a variety of clinics and therapists around town. She's gotten used to seeing men hobbling out of her clinic missing bits that they had arrived with.",
     profilePictures: [
-      "assets/characters/michelle_desk_wave_curvy_v2.png",
-      "assets/characters/michelle_college_cheerleader_high_kick_v1.png",
+      "assets/characters/michelle.png",
+      "assets/characters/michelle_2.png",
     ],
   },
   {
@@ -497,14 +497,14 @@ window.DATA_CHARACTERS = [
     name: "Hato",
     gender: "M",
     bio: "Red dragon. Engaged to Naimi. Their culture's wedding tradition involves a long period of denial and ballbusting before the ceremony.",
-    profilePictures: ["assets/characters/hato_courtroom_face_v3.png"],
+    profilePictures: ["assets/characters/hato.png"],
   },
   {
     id: "naimi",
     name: "Naimi",
     gender: "F",
     bio: "Dragon. Hato's fiancée. Strong, playful. Handles the traditional pre-wedding role in their culture.",
-    profilePictures: ["assets/characters/naimi_courtroom_face_v1.png"],
+    profilePictures: ["assets/characters/naimi.png"],
   },
   {
     id: "malko",
@@ -512,8 +512,8 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "Young Red Dragon fiancé, engaged to Taviri. Not looking forward to his Pop, but loves his fiancée more than anything.",
     profilePictures: [
-      "assets/characters/malko_profile_2d_painted_v1.png",
-      "assets/characters/malko_courtroom_anxious_shirtless_waistup_v1.png",
+      "assets/characters/malko.png",
+      "assets/characters/malko_2.png",
     ],
   },
   {
@@ -529,7 +529,7 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "High school student. Tutors Alyssa and would do anything for her; gets drawn into her stress-relief routine and escalating situations.",
     penisLengthInches: 7,
-    profilePictures: ["assets/characters/jon_profile_friendzoned_real_v1.png"],
+    profilePictures: ["assets/characters/jon.png"],
   },
   {
     id: "alyssa",
@@ -538,7 +538,7 @@ window.DATA_CHARACTERS = [
     testiclesKilled: 4,
     bio: "Stunning college-freshman blonde—very busty, bubbly, and a little oblivious to how intense she comes across. Wildly flirty and attention-loving; with jock Chad cheating again she vents on Jon, who's like a brother to her.",
     profilePictures: [
-      "assets/characters/alyssa_profile_college_freshman_blonde_v1.png",
+      "assets/characters/alyssa.png",
     ],
   },
   {
@@ -546,14 +546,14 @@ window.DATA_CHARACTERS = [
     name: "Niles",
     gender: "M",
     bio: "Alyssa's friend and massive simp. Maybe if he does enough favors, she'll see him as more than a friend?",
-    profilePictures: ["assets/characters/niles_profile_stairwell_couch_v1.jpg"],
+    profilePictures: ["assets/characters/niles.jpg"],
   },
   {
     id: "chad",
     name: "Chad",
     gender: "M",
     bio: "Alyssa's jock boyfriend. Cheats on her repeatedly; his behavior drives her to use Jon as an outlet.",
-    profilePictures: ["assets/characters/chad_profile_jock_sneer_bulge_v1.png"],
+    profilePictures: ["assets/characters/chad.png"],
   },
   {
     id: "dr_s",
@@ -583,7 +583,7 @@ window.DATA_CHARACTERS = [
     name: "Sean",
     gender: "M",
     bio: "Twenty-one-year-old virgin stepson. Moves in with Genovia and Sylvana; his fantasies make him a constant target for both witches' magic.",
-    profilePictures: ["assets/characters/sean_witches_v1.jpg"],
+    profilePictures: ["assets/characters/sean_witches.jpg"],
   },
   {
     id: "steven",
@@ -594,7 +594,7 @@ window.DATA_CHARACTERS = [
     penisLabel: "Irrelevant, since he can't get hard anymore",
     testicleSize: "small, before they popped",
     scrotumHang: "nonexistent",
-    profilePictures: ["assets/characters/steven_testy_cover_match_v3.jpg"],
+    profilePictures: ["assets/characters/steven.jpg"],
   },
   {
     id: "kaitlin",
@@ -603,7 +603,7 @@ window.DATA_CHARACTERS = [
     testiclesKilled: 4,
     bio: "Steven's sister. Self-defense student who uses her brother as an unarmored practice target for groin strikes. Cheerful, cruel, and eager to share the aftermath with everyone.",
     profilePictures: [
-      "assets/characters/kaitlin_profile_wave_sadistic_smile_v1.png",
+      "assets/characters/kaitlin.png",
     ],
   },
   {
@@ -611,7 +611,7 @@ window.DATA_CHARACTERS = [
     name: "Ross",
     gender: "M",
     bio: "Wakes up at the clinic after being drugged. Subject of a Penile Necessity Assessment; if he can't prove he needs it, the law says it goes.",
-    profilePictures: ["assets/characters/ross_v3.jpg"],
+    profilePictures: ["assets/characters/ross.jpg"],
   },
   {
     id: "the_nurse",
@@ -670,7 +670,7 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "Picked up on a speeding ticket; his name hits the database as a suspect in multiple rape cases. Subject of a soundproof interrogation and the department's strict clearance rules.",
     penisLabelHtml: '<s>7"</s> <s>5"</s> <s>3"</s> <s>1"</s> shaved flat',
-    profilePictures: ["assets/characters/ivan_v1.jpg"],
+    profilePictures: ["assets/characters/ivan.jpg"],
   },
   {
     id: "lieutenant_maria",
@@ -687,7 +687,7 @@ window.DATA_CHARACTERS = [
     bio: "Thick, curvy goth—black makeup, fishnets, steel-toed boots, ink from collarbone to shins. Takes self-defense training seriously and does not like being fucked with by handsy men. She is roommates with Izzie and Tamara's twin sister.",
     profilePictures: [
       "assets/characters/andrea.jpg",
-      "assets/characters/andrea_lean_in_lowcut_tattooed_cleavage_v1.jpg",
+      "assets/characters/andrea_2.jpg",
     ],
   },
   {
@@ -701,8 +701,8 @@ window.DATA_CHARACTERS = [
     scrotumHang: "low-hanging",
     anatomyDiagram: "assets/characters/anatomy/lucas_anatomy_v1.svg",
     profilePictures: [
-      "assets/characters/lucas_before_andrea_toned_v6.jpg",
-      "assets/characters/lucas_after_andrea_toned_v5.jpg",
+      "assets/characters/lucas.jpg",
+      "assets/characters/lucas_2.jpg",
     ],
   },
   {
@@ -718,7 +718,7 @@ window.DATA_CHARACTERS = [
     name: "Leo",
     gender: "M",
     bio: "Climbs with Izzie. Easily distracted.",
-    profilePictures: ["assets/characters/leo_profile_climbing_harness_v1.jpg"],
+    profilePictures: ["assets/characters/leo.jpg"],
   },
   {
     id: "harvey",
@@ -730,7 +730,7 @@ window.DATA_CHARACTERS = [
     testicleLabel: "one large, low-hanging nut",
     gender: "M",
     bio: "College swimmer born a little off-balance, although he's never let it get to his head.",
-    profilePictures: ["assets/characters/harvey_v2.jpg"],
+    profilePictures: ["assets/characters/harvey.jpg"],
   },
 
   {
@@ -784,7 +784,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Lucas's stepmother. A high priestess of the Church of the Broken Tree, she's a devout follower of her goddess --- in mind and body. She knows her Goddess loves her too, as she's blessed with the heavenly pleasure only a woman deserves every time she crushes a testicle between her teeth, in her hands, or beneath her feet. She knows her enjoyment of male agony is a gift from her Goddess, and she's determined to use it to the fullest. Knows, above all else, the one reason she was put on this earth: to rid the world of those two giant disgusting testicles between her step-son's legs.",
     profilePictures: [
-      "assets/characters/eve_church_broken_tree_necklace_v2.png",
+      "assets/characters/eve.png",
     ],
   },
   {
@@ -793,7 +793,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 1,
     bio: "Lucas's older stepsister who grew up in the Church of the Broken Tree. Lithe and fit, she inherited her mother's toned legs and unbridled sadism. She's an atheist at heart, but she loves ballbusting and dominating men so much she's participated in MANY rites and involuntary 'conversion' missions.",
-    profilePictures: ["assets/characters/kay_final.png"],
+    profilePictures: ["assets/characters/kay.png"],
   },
   {
     id: "abby",
@@ -801,7 +801,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Lucas's younger stepsister. Devout daughter of the Church of the Broken Tree. Sweet, earnest, and soft-spoken. Her innocent face sweet demanor, and generously stacked figure have helped her lure in dozens of men to their Second Rite. Abby was horrified of the Goddess's demands when she first learned of them, but she's long since learned to accept the beautiful, orgasmically pious joy that accompanies the horrific pain she lovingly inflicts on her new male acolytes and converts.",
-    profilePictures: ["assets/characters/abby_final.png"],
+    profilePictures: ["assets/characters/abby.png"],
   },
   {
     id: "trinn",
@@ -812,7 +812,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "large",
     scrotumHang: "low-hanging",
     profilePictures: [
-      "assets/characters/trinn_profile_from_part2_emma_scene_v1.png",
+      "assets/characters/trinn.png",
     ],
   },
   {
@@ -824,7 +824,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "medium",
     scrotumHang: "tightly hung",
     profilePictures: [
-      "assets/characters/sunni_cherry_pop_medical_chair_stirrups_worried_v1.png",
+      "assets/characters/sunni.png",
     ],
   },
   {
@@ -836,8 +836,8 @@ window.DATA_CHARACTERS = [
     testicleSize: "extra-tiny",
     scrotumHang: "tightly hung",
     profilePictures: [
-      "assets/characters/felix_androgyn_miniskirt_cherrypop_arena_v1.png",
-      "assets/characters/felix_v2_age25_blonde_curvyhips_fullbody_nobar_v1.png",
+      "assets/characters/felix.png",
+      "assets/characters/felix_2.png",
     ],
   },
   {
@@ -858,7 +858,10 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 9,
     testicleSize: "large",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/isaac_freshman_dorm_portrait_v1.png"],
+    profilePictures: [
+      "assets/characters/isaac.png",
+      "assets/characters/isaac_2.png",
+    ],
   },
   {
     id: "nguyen_twins",
@@ -886,7 +889,7 @@ window.DATA_CHARACTERS = [
     name: "Zennia",
     gender: "F",
     bio: "CEO of Over Easy Technologies—the premium lifestyle brand built on testicular chaos and female empowerment. She's built her career on one simple principle: Woman want to pop balls, and the market hasn't provided them efficient ways to carry this out.",
-    profilePictures: ["assets/characters/zennia_v3_nevermore_keepsakes.jpg"],
+    profilePictures: ["assets/characters/zennia.jpg"],
   },
   {
     id: "overeasy_technologies",
@@ -952,7 +955,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Head of Self-Defense product development at Over Easy Technologies. She met her husband, Theodore, at work, but their marriage has been strained by his fertility issues and her own inconstant desire for both freedom and children. She's gone back and forth on the issue of having children multiple times, and her husband has stuck by her side through it all.",
     profilePictures: [
-      "assets/characters/charlotte_v2_overeasy_retreat_lab.png",
+      "assets/characters/charlotte.png",
     ],
   },
   {
@@ -963,7 +966,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 4,
     testicleSize: "giant",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/theodore_v1.png"],
+    profilePictures: ["assets/characters/theodore.png"],
   },
   {
     id: "elliot",
@@ -973,7 +976,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 4,
     testicleSize: "small",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/elliot_cast_before_v1.png"],
+    profilePictures: ["assets/characters/elliot.png"],
   },
   {
     id: "nameless_volunteers",
@@ -982,7 +985,7 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "OverEasy's quality control department has access to a depthless well of oversexed men who don't read the fine print on their contracts. Bound to their X-Frames in the storage room, they dangle precariously until a technician requisitions them for a product test.",
     profilePictures: [
-      "assets/characters/nameless_volunteers_xframes_v10_abs_crotches.png",
+      "assets/characters/nameless_volunteers.png",
     ],
   },
   {
@@ -993,17 +996,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 2,
     testicleSize: "small",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/elijah_cult_chamber_cast_v1.png"],
-  },
-  {
-    id: "isaac",
-    name: "Isaac",
-    gender: "M",
-    bio: "Well hung and horny, Kay convinces him to  to agree to undergo the First Rite and join the Church as a proper member. He's nervous to leave the chamber one testicle lighter than he entered, but excited to finally blow his load after being blueballed for months on end.",
-    penisLengthInches: 9,
-    testicleSize: "large",
-    scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/isaac_cult_chamber_cast_v2.png"],
+    profilePictures: ["assets/characters/elijah.png"],
   },
   {
     id: "judah",
@@ -1014,7 +1007,7 @@ window.DATA_CHARACTERS = [
     testicleCount: 1,
     testicleSize: "small",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/judah_cult_cast_v2.png"],
+    profilePictures: ["assets/characters/judah.png"],
   },
   {
     id: "broken_tree_cultists",
@@ -1022,7 +1015,7 @@ window.DATA_CHARACTERS = [
     entityType: "group",
     gender: "M",
     bio: "Anonymous ranks of brainwashed Church of the Broken Tree half-men and converts. Brainwashed into worshipping Eve as high mistress and obeying Abby and Kay as their superior female cultists. Eve takes their left testicles; when Andrea, Izzie, and Tamara storm the compound, these devoted males lose their remaining right ones en masse.",
-    profilePictures: ["assets/characters/broken_tree_cultists_cast_v3.png"],
+    profilePictures: ["assets/characters/broken_tree_cultists.png"],
     // Longer aliases only — short "males"/"cultists" are wired per-edge via
     // labelLinks so they don't hyperlink unrelated connection sentences.
     connectionMatchAliases: [
@@ -1040,21 +1033,21 @@ window.DATA_CHARACTERS = [
     testicleCount: 1,
     testicleSize: "small",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/stuart_v1.png"],
+    profilePictures: ["assets/characters/stuart.png"],
   },
   {
     id: "beverly",
     name: "Lauren",
     gender: "F",
     bio: "Stuart's mom. Voluptuous, confident. Has recently decided she doesn't necessarily need to have grandchildren, at least not from all of her children.",
-    profilePictures: ["assets/characters/beverly_v2.png"],
+    profilePictures: ["assets/characters/beverly.png"],
   },
   {
     id: "lauren",
     name: "Beverly",
     gender: "F",
     bio: "Stuart's younger sister. Casual, blunt, and happy to join mom in kicking some sense into her brother.",
-    profilePictures: ["assets/characters/lauren_v1.png"],
+    profilePictures: ["assets/characters/lauren.png"],
   },
   {
     id: "tyler_johannes",
@@ -1064,7 +1057,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "small",
     scrotumHang: "tightly hung",
     bio: "College swimmer with a disappointing record and manhood.",
-    profilePictures: ["assets/characters/tyler_johannes_v2.jpg"],
+    profilePictures: ["assets/characters/tyler_johannes.jpg"],
   },
   {
     id: "keaton",
@@ -1074,7 +1067,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "large",
     scrotumHang: "low-hanging",
     bio: "Softspoken star of the Western U swim team.",
-    profilePictures: ["assets/characters/keaton_v7.jpg"],
+    profilePictures: ["assets/characters/keaton.jpg"],
   },
   {
     id: "broken_patient",
@@ -1082,7 +1075,7 @@ window.DATA_CHARACTERS = [
     gender: "M",
     bio: "Hospital patient whose anonymous assailant left both testicles irreparably shattered. Tamara confirms the damage and schedules a bilateral orchiectomy.",
     testicleCount: 0,
-    profilePictures: ["assets/characters/broken_patient_v2.jpg"],
+    profilePictures: ["assets/characters/broken_patient.jpg"],
   },
   {
     id: "park_jogger",
@@ -1090,7 +1083,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Brown-haired jogger in painted-on yoga shorts. Puts Serena's self-defense lessons to work on a staring creep in the park.",
-    profilePictures: ["assets/characters/park_jogger_v1.jpg"],
+    profilePictures: ["assets/characters/park_jogger.jpg"],
   },
   {
     id: "park_creep",
@@ -1100,7 +1093,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 3,
     testicleSize: "small",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/park_creep_v1.jpg"],
+    profilePictures: ["assets/characters/park_creep.jpg"],
   },
   {
     id: "grant_cocksworth",
@@ -1110,7 +1103,7 @@ window.DATA_CHARACTERS = [
     penisLengthInches: 5,
     testicleSize: "medium",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/grant_cocksworth_v2.jpg"],
+    profilePictures: ["assets/characters/grant_cocksworth.jpg"],
   },
   {
     id: "conor",
@@ -1121,7 +1114,7 @@ window.DATA_CHARACTERS = [
     testicleCount: 1,
     testicleSize: "large",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/conor_v2.jpg"],
+    profilePictures: ["assets/characters/conor.jpg"],
   },
   {
     id: "michael",
@@ -1132,7 +1125,7 @@ window.DATA_CHARACTERS = [
     testicleCount: 1,
     testicleSize: "medium",
     scrotumHang: "tightly hung",
-    profilePictures: ["assets/characters/michael_v1.jpg"],
+    profilePictures: ["assets/characters/michael.jpg"],
   },
   {
     id: "alf",
@@ -1143,7 +1136,7 @@ window.DATA_CHARACTERS = [
     testicleCount: 2,
     testicleSize: "medium",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/alf_v1.jpg"],
+    profilePictures: ["assets/characters/alf.jpg"],
   },
   {
     id: "valerie",
@@ -1151,7 +1144,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     bio: "Alf's mother. She works full-time as an OnlyFans model, and is quite successful. She just wishes her pervert of a son wasn't such a disappointment.",
     hideFromConnections: true,
-    profilePictures: ["assets/characters/valerie_v3.jpg"],
+    profilePictures: ["assets/characters/valerie.jpg"],
   },
   {
     id: "ben",
@@ -1162,7 +1155,7 @@ window.DATA_CHARACTERS = [
     penisLabel: "Perfectly average six inches",
     testicleSize: "medium",
     scrotumHang: "low-hanging",
-    profilePictures: ["assets/characters/ben_profile_v2.jpg"],
+    profilePictures: ["assets/characters/ben.jpg"],
   },
   {
     id: "lee",
@@ -1173,7 +1166,7 @@ window.DATA_CHARACTERS = [
     penisLabel: "Three small, hairless inches",
     testicleSize: "small",
     scrotumHang: "very, very tightly hung",
-    profilePictures: ["assets/characters/lee_profile_v1.jpg"],
+    profilePictures: ["assets/characters/lee.jpg"],
   },
   {
     id: "coqtiz",
@@ -1182,8 +1175,8 @@ window.DATA_CHARACTERS = [
     bio: "Priscilla Coqtiz teaches calculus at Turgid U. Long frustrated with how easily distracted her students are, she's teamed up with Nurse Yumi to secretly work to permanently solve the strange 'seizures' that seem to keep leaving white stains on her male students' pants.",
     hideFromConnections: true,
     profilePictures: [
-      "assets/characters/coqtiz_profile_v1.jpg",
-      "assets/characters/coqtiz_profile_v2_grading_crop.jpg",
+      "assets/characters/coqtiz.jpg",
+      "assets/characters/coqtiz_2.jpg",
     ],
   },
   {
@@ -1193,7 +1186,7 @@ window.DATA_CHARACTERS = [
     bio: "Turgid U's  campus nurse, always happy to help. Especially for the exciteable college guys who stagger over from Professor Coqtiz's class. After Nurse Yumi is done with them, she guarantees they'll never prematurely ejaculate again!",
     hideFromConnections: true,
     profilePictures: [
-      "assets/characters/yumi_profile_v3.jpg",
+      "assets/characters/yumi.jpg",
       "assets/scenes/mother_knows_best/mkb_yumi_triple_castration_v8_bay.jpg",
     ],
   },
@@ -1207,8 +1200,8 @@ window.DATA_CHARACTERS = [
     testicleCount: 0,
     testicleLabel: "Tiny (before his surgery)",
     profilePictures: [
-      "assets/characters/jamie_splegham_preop_denim_wet_cast.jpg",
-      "assets/characters/jamie_splegham_v3_side_rear_tearful.jpg",
+      "assets/characters/jamie_splegham.jpg",
+      "assets/characters/jamie_splegham_2.jpg",
     ],
   },
   {
@@ -1217,7 +1210,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Student at Turgid U and Jamie's classmate. Crystal's been very interested in playing with or creating eunuchs for a long time, but her boyfriend has been surprisingly unsupportive of her interests.",
-    profilePictures: ["assets/characters/crystal_profile_v1.jpg"],
+    profilePictures: ["assets/characters/crystal.jpg"],
   },
   {
     id: "nelson_masterson",
@@ -1229,7 +1222,7 @@ window.DATA_CHARACTERS = [
     testicleSize: "large",
     scrotumHang: "low-hanging",
     profilePictures: [
-      "assets/characters/nelson_masterson_v6_desk_realistic_pack.jpg",
+      "assets/characters/nelson_masterson.jpg",
     ],
   },
 ];
