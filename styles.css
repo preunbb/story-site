@@ -1696,94 +1696,52 @@ html.ai-images-off .story-card-action:focus-visible {
 .connections-spoiler-text {
   filter: blur(0.35rem);
   user-select: none;
-  cursor: pointer;
 }
 
-.connections-spoiler-modal[hidden] {
-  display: none !important;
-}
-
-.connections-spoiler-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
+.connections-section-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin: 0 0 0.5rem;
 }
 
-.connections-spoiler-modal-backdrop {
-  position: absolute;
-  inset: 0;
+.connections-section-header .flyout-section-title {
   margin: 0;
-  padding: 0;
-  border: 0;
-  background: rgba(10, 10, 12, 0.72);
-  cursor: pointer;
 }
 
-.connections-spoiler-modal-panel {
-  position: relative;
-  z-index: 1;
-  width: min(22rem, 100%);
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--grey-card);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-}
-
-.connections-spoiler-modal-title {
-  margin: 0 0 0.55rem;
-  font-size: 1.15rem;
+.connections-spoiler-toggle {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--red-dim);
+  border-radius: 6px;
+  background: rgba(192, 16, 24, 0.14);
+  color: var(--red-bright);
   font-family: var(--font-sans);
-}
-
-.connections-spoiler-modal-body {
-  margin: 0 0 1.1rem;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-.connections-spoiler-modal-actions {
-  display: flex;
-  gap: 0.55rem;
-  justify-content: flex-end;
-}
-
-.connections-spoiler-modal-btn {
-  margin: 0;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--grey-soft);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.connections-spoiler-modal-btn--confirm {
-  border-color: transparent;
-  background: var(--red-dim);
-  color: #fff;
+.connections-spoiler-toggle:hover {
+  background: rgba(192, 16, 24, 0.28);
+  color: var(--ink);
 }
 
-.connections-spoiler-modal-btn--confirm:hover {
-  background: var(--red-bright);
-  color: #1a0506;
+.connections-spoiler-toggle[aria-pressed="true"] {
+  border-color: var(--border);
+  background: var(--grey-soft);
+  color: var(--ink-muted);
 }
 
-.connections-spoiler-modal-btn--cancel:hover {
+.connections-spoiler-toggle[aria-pressed="true"]:hover {
   color: var(--ink);
   background: rgba(192, 16, 24, 0.15);
-}
-
-body.connections-spoiler-modal-open {
-  overflow: hidden;
 }
 
 .connections-kind-filters {
@@ -3233,13 +3191,18 @@ body.tab-connections .connections-detail {
 }
 
 .scene-lightbox-img-wrap {
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 0;
+  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem 0.15rem 0.25rem;
+}
+
+.scene-lightbox-img-wrap.is-loading .scene-lightbox-img {
+  opacity: 0;
 }
 
 .scene-lightbox-img {
@@ -3253,6 +3216,36 @@ body.tab-connections .connections-detail {
   background: var(--grey-card);
   border: 1px solid var(--border);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.18s ease;
+}
+
+@keyframes image-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.image-loading-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--red-bright, #e63946);
+  animation: image-spinner-rotate 0.75s linear infinite;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+
+.is-loading > .image-loading-spinner {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
 }
 
 .scene-lightbox-caption {
@@ -4934,6 +4927,7 @@ body.preun-local-andrea .local-andrea-status {
 }
 
 .flyout-profile-wrap {
+  position: relative;
   flex: 1 1 100%;
   width: 100%;
   max-width: 100%;
@@ -4968,6 +4962,17 @@ body.preun-local-andrea .local-andrea-status {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.18s ease;
+}
+
+.flyout-profile-wrap.is-loading .flyout-profile-img {
+  opacity: 0;
+}
+
+.flyout-connections-loading {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
 }
 
 /* Tall gym portrait: keep her face in the wide panel and the square card. */

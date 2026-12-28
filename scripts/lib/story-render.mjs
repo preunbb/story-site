@@ -121,6 +121,22 @@ export function slugify(s) {
   );
 }
 
+/** Lowercase snake_case slug with punctuation stripped. */
+export function snakeSlug(s) {
+  return (
+    String(s)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 80) || "story"
+  );
+}
+
+/** dist folder name: `<id>_<snake_slug>`, e.g. `1_three_strikes`. */
+export function storyDistFolderName(id, title) {
+  return `${id}_${snakeSlug(title)}`;
+}
+
 /* ---------- HTML / URL helpers ---------- */
 
 export function escapeHtml(s) {

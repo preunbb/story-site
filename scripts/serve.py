@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """Static server for the story site.
 
-Same as `python3 -m http.server`, except archived images under assets/bad
-and assets/obsolete are not served.
+Same as `python3 -m http.server`, except leftover local archive folders
+are not served if they reappear on disk.
 """
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-BLOCKED = ("/assets/bad", "/assets/obsolete")
+BLOCKED_PREFIXES = (
+    "/assets/bad",
+    "/assets/obsolete",
+    "/assets/social",
+)
 
 
 class Handler(SimpleHTTPRequestHandler):
     def _blocked(self):
         path = self.path.split("?", 1)[0]
-        return path == "/assets/bad" or path.startswith("/assets/bad/") or path == "/assets/obsolete" or path.startswith("/assets/obsolete/")
+        return any(path == prefix or path.startswith(prefix + "/") for prefix in BLOCKED_PREFIXES)
 
     def do_GET(self):
         if self._blocked():

@@ -4,7 +4,7 @@ description: >-
   Generate vintage and full-color textless clinical cross-section posters for
   Over Easy catalog products. Researches story prose for trauma mechanism,
   uses brand anatomy plates and product renders as references, saves versioned
-  assets, and optionally appends gallery entries in over-easy-products/products.js.
+  assets, and optionally appends gallery entries in oe-catalog/products.js.
   Use when the user asks for a product cross-section poster, mechanism diagram,
   clinical plate, or gallery art like Ballcracker/Sterilizer/Ball Anvil posters.
 ---
@@ -22,10 +22,10 @@ Remote `GenerateImage` only. Never overwrite existing files.
 
 | Asset | Use |
 | --- | --- |
-| `assets/bad/brands/crushed_testicles_xray_crosssection_v3_reference_plate.png` | Healthy vs shattered cross-section anatomy |
-| `assets/scenes/andrea_and_lucas/overeasy_comparative_gonadal_integrity_poster_realistic_v1.png` | Full-color poster layout, tissue palette |
-| `assets/scenes/andrea_and_lucas/lucas_hyperspermia_scrotum_textbook_diagram_v2.png` | Vintage line-art tone |
-| Product hero in `over-easy-products/products.js` → `image` | Device shape, branding, materials |
+| `assets/over-easy/plates/healthy_testicles_bilateral_external_exploded_v1.png` | Shattered / exploded catalog anatomy plate |
+| `assets/over-easy/scenes/andrea_and_lucas/overeasy_comparative_gonadal_integrity_poster_realistic_v1.png` | Full-color poster layout, tissue palette |
+| `assets/over-easy/scenes/andrea_and_lucas/lucas_hyperspermia_scrotum_textbook_diagram_v2.png` | Vintage line-art tone |
+| Product hero in `oe-catalog/products.js` → `image` | Device shape, branding, materials |
 
 ## Workflow
 
@@ -41,7 +41,7 @@ Progress:
 
 ### 1. Resolve product
 
-- Look up `id`, `name`, `model`, `image`, `description` in `over-easy-products/products.js`.
+- Look up `id`, `name`, `model`, `image`, `description` in `oe-catalog/products.js`.
 - Check `tools/over-easy-product/lib/prompts.mjs` for `imageNotes` and `referenceAssets`.
 - Search story prose (`dist/andrea-and-lucas-complete/story.md`, `assets/stories/*.md`) for how the device is used — **mechanism only** (contact point, force direction, tissue outcome). Do not put story quotes on the poster.
 
@@ -109,7 +109,7 @@ Open the saved file; confirm **zero visible text** and device reads correctly.
 
 ### 6. Gallery (when user asks)
 
-Append to product `images` array in `over-easy-products/products.js` **at the end**:
+Append to product `images` array in `oe-catalog/products.js` **at the end**:
 
 ```js
 {

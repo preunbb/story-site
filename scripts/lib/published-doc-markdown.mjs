@@ -1,6 +1,6 @@
 /**
  * Convert a published Google Doc HTML page (same shape as sync-stories uses)
- * into Markdown. Shared by scripts/sync-stories.mjs and tools/copy-edit-server.
+ * into Markdown. Used by scripts/sync-stories.mjs.
  */
 
 import * as cheerio from "cheerio";

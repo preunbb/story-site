@@ -1,151 +1,80 @@
 #!/usr/bin/env node
 /*
- * Build a publish-ready cover + a pair of EPUBs and PDFs for a story.
- *
- * Wraps these scripts:
- *   1. scripts/make_cover.py   — generates the JPEG cover with the chosen
- *                                title overlaid (in the project's standard
- *                                title and byline set into the artwork).
- *   2. scripts/render-story-epub.mjs — generates two EPUB variants:
- *        - <slug>.epub             : text-only, scene illustrations stripped.
- *                                    This is the canonical KDP / commercial
- *                                    upload (no inline imagery to risk a
- *                                    content review tripping on).
- *        - <slug>-illustrated.epub : same text plus the matching scene
- *                                    images embedded inline (with captions),
- *                                    for direct distribution to readers who
- *                                    want the illustrated experience.
- *      Both include a cover page with the title and author byline burned
- *      into the image. The standalone JPEG is still written for a separate
- *      KDP cover upload.
- *   3. scripts/render-story-pdf.mjs — same two variants as PDF:
- *        - <slug>.pdf             : text-only
- *        - <slug>-illustrated.pdf : with inline scene images
+ * Standard 6-copy story publisher (3 variants × EPUB & PDF) plus covers
+ * and story images, written into dist/<id>_<snake_slug>/:
+ *   1. ai-cover-no-ai-images.{epub,pdf}  — AI cover + no AI images
+ *   2. ai-images.{epub,pdf}              — AI cover + AI images
+ *   3. no-ai-images.{epub,pdf}           — no AI cover + no AI images
+ * Plus:
+ *   covers/cover-ai.jpg, covers/cover-text.jpg, catalog/chapter covers
+ *   images/  — scene illustrations and other story images
  *
  * Usage:
- *   node scripts/publish.mjs <storyId> "<title>"
- *   npm run publish -- <storyId> "<title>"
+ *   node scripts/publish.mjs <storyId> ["<title>"] [extra flags...]
+ *   node scripts/publish.mjs --all [extra flags...]
+ *   npm run publish -- <storyId> ["<title>"] [--no-password] [--out-dir=dist]
+ *   npm run publish -- --all
  *
- * Outputs (relative to repo root):
- *   dist/covers/<title-slug>.jpg
- *   dist/<title-slug>.epub
- *   dist/<title-slug>-illustrated.epub
- *   dist/<title-slug>.pdf
- *   dist/<title-slug>-illustrated.pdf
+ * Delegates to scripts/build-ebook-editions.mjs.
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { slugify } from "./lib/story-render.mjs";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..");
 
 function usage(msg) {
   if (msg) console.error(`error: ${msg}\n`);
-  console.error("Usage: node scripts/publish.mjs <storyId> \"<title>\"");
-  process.exit(2);
-}
-
-function parseArgs(argv) {
-  const positional = argv.filter((a) => !a.startsWith("--"));
-  if (positional.length < 2) usage("missing required positional arguments");
-  const id = Number(positional[0]);
-  if (!Number.isFinite(id) || !Number.isInteger(id)) {
-    usage(`<storyId> must be an integer, got ${JSON.stringify(positional[0])}`);
-  }
-  const title = positional.slice(1).join(" ").trim();
-  if (!title) usage("<title> must be a non-empty string");
-  return { id, title };
-}
-
-function run(label, cmd, args) {
-  console.log(`\n[publish] ${label}: ${cmd} ${args.join(" ")}`);
-  const result = spawnSync(cmd, args, {
-    cwd: repoRoot,
-    stdio: "inherit",
-  });
-  if (result.error) {
-    console.error(`[publish] failed to spawn ${cmd}: ${result.error.message}`);
-    process.exit(1);
-  }
-  if (result.status !== 0) {
-    console.error(`[publish] ${label} exited with code ${result.status}`);
-    process.exit(result.status ?? 1);
-  }
-}
-
-function pythonInterpreter() {
-  // Reuse the project's pinned Pillow venv so make_cover.py can import PIL.
-  const venvPython = join(repoRoot, ".venv-crop", "bin", "python3");
-  if (existsSync(venvPython)) return venvPython;
-  console.warn(
-    `[publish] warning: ${venvPython} not found, falling back to system python3`,
+  console.error(
+    'Usage: node scripts/publish.mjs <storyId> ["<title>"] [--no-password] [--out-dir=dist]\n' +
+      "       node scripts/publish.mjs --all [--no-password] [--out-dir=dist]",
   );
-  return "python3";
+  process.exit(msg ? 2 : 0);
 }
 
 function main() {
-  const { id, title } = parseArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.includes("-h") || argv.includes("--help")) usage();
 
-  console.log(`[publish] story id ${id}, title "${title}"`);
+  const flags = argv.filter((a) => a.startsWith("--"));
+  const positional = argv.filter((a) => !a.startsWith("--"));
+  const publishAll = flags.includes("--all");
 
-  // The EPUB renderer's default filename is `dist/<slugify(title)>.epub`.
-  // The plain cover JPEG uses the same slug so it sits next to that book.
-  const slug = slugify(title) || "story";
-  const coverJpeg = `dist/covers/${slug}.jpg`;
+  const args = [
+    join(repoRoot, "scripts", "build-ebook-editions.mjs"),
+    "--variant=all",
+    "--format=all",
+    "--rebuild-covers",
+    "--no-password",
+  ];
 
-  run("rendering cover", pythonInterpreter(), [
-    "scripts/make_cover.py",
-    String(id),
-    "--title",
-    title,
-    "-o",
-    coverJpeg,
-  ]);
-  const textOnlyPath = `dist/${slug}.epub`;
-  const illustratedPath = `dist/${slug}-illustrated.epub`;
-  const textOnlyPdfPath = `dist/${slug}.pdf`;
-  const illustratedPdfPath = `dist/${slug}-illustrated.pdf`;
+  if (publishAll) {
+    if (positional.length) usage("--all does not take a story id");
+    args.push("--all");
+    args.push(...flags.filter((a) => a !== "--all"));
+  } else {
+    if (!positional.length) usage("missing <storyId>");
+    const id = Number(positional[0]);
+    if (!Number.isInteger(id)) {
+      usage(`<storyId> must be an integer, got ${JSON.stringify(positional[0])}`);
+    }
+    const title = positional.slice(1).join(" ").trim();
+    args.push(`--story=${id}`);
+    if (title) args.push(`--title=${title}`);
+    args.push(...flags);
+  }
 
-  run("rendering text-only epub", "node", [
-    "scripts/render-story-epub.mjs",
-    String(id),
-    `--title=${title}`,
-    "--no-images",
-    `--out=${textOnlyPath}`,
-  ]);
-
-  run("rendering illustrated epub", "node", [
-    "scripts/render-story-epub.mjs",
-    String(id),
-    `--title=${title}`,
-    `--out=${illustratedPath}`,
-  ]);
-
-  run("rendering text-only pdf", "node", [
-    "scripts/render-story-pdf.mjs",
-    String(id),
-    `--title=${title}`,
-    "--no-images",
-    `--out=${textOnlyPdfPath}`,
-  ]);
-
-  run("rendering illustrated pdf", "node", [
-    "scripts/render-story-pdf.mjs",
-    String(id),
-    `--title=${title}`,
-    `--out=${illustratedPdfPath}`,
-  ]);
-
-  console.log("\n[publish] done.");
-  console.log(`[publish]   text-only:    ${textOnlyPath}`);
-  console.log(`[publish]   illustrated:  ${illustratedPath}`);
-  console.log(`[publish]   text-only pdf:    ${textOnlyPdfPath}`);
-  console.log(`[publish]   illustrated pdf:  ${illustratedPdfPath}`);
+  const res = spawnSync(process.execPath, args, {
+    cwd: repoRoot,
+    stdio: "inherit",
+  });
+  if (res.error) {
+    console.error(`[publish] failed: ${res.error.message}`);
+    process.exit(1);
+  }
+  process.exit(res.status ?? 0);
 }
 
 main();

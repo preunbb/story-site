@@ -14,7 +14,7 @@
     />
     <meta
       property="og:image"
-      content="https://preunbb.github.io/story-site/assets/preview_joan_lineup_v2.jpg"
+      content="https://preunbb.github.io/story-site/assets/brands/preview_joan_lineup_v2.jpg"
     />
     <meta property="og:url" content="https://preunbb.github.io/story-site/" />
     <meta property="og:type" content="website" />
@@ -29,7 +29,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://preunbb.github.io/story-site/assets/preview_joan_lineup_v2.jpg"
+      content="https://preunbb.github.io/story-site/assets/brands/preview_joan_lineup_v2.jpg"
     />
     <link rel="icon" type="image/png" href="assets/brands/cherry_pop_emblem_v2_transparent.png" />
     <meta name="theme-color" content="#070708" />
@@ -89,7 +89,7 @@
         >
           <img
             class="tab-oe-logo"
-            src="assets/over-easy/brands/overeasy_logo_v2_eggs_only_transparent_v2.png"
+            src="assets/brands/overeasy_logo_v2_eggs_only_transparent_v2.png"
             alt=""
             width="36"
             height="22"
@@ -226,7 +226,7 @@
           <span class="oe-promo-banner__inner">
             <img
               class="oe-promo-banner__logo"
-              src="assets/over-easy/brands/overeasy_logo_v2_raw_eggs_minimal_banner_v1.png"
+              src="assets/brands/overeasy_logo_v2_raw_eggs_minimal_banner_v1.png"
               alt=""
               width="160"
               height="39"
@@ -565,52 +565,6 @@
         role="tooltip"
       ></div>
 
-      <div
-        id="connections-spoiler-modal"
-        class="connections-spoiler-modal"
-        hidden
-      >
-        <button
-          type="button"
-          class="connections-spoiler-modal-backdrop"
-          data-spoiler-dismiss
-          aria-label="Cancel"
-        ></button>
-        <div
-          class="connections-spoiler-modal-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="connections-spoiler-modal-title"
-        >
-          <h2
-            class="connections-spoiler-modal-title"
-            id="connections-spoiler-modal-title"
-          >
-            Show spoilers?
-          </h2>
-          <p
-            class="connections-spoiler-modal-body"
-            id="connections-spoiler-modal-body"
-          ></p>
-          <div class="connections-spoiler-modal-actions">
-            <button
-              type="button"
-              class="connections-spoiler-modal-btn connections-spoiler-modal-btn--cancel"
-              data-spoiler-dismiss
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              class="connections-spoiler-modal-btn connections-spoiler-modal-btn--confirm"
-              id="connections-spoiler-confirm"
-            >
-              Show spoilers
-            </button>
-          </div>
-        </div>
-      </div>
-
       <section id="panel-ratings" class="panel">
         <h1>Catalog ratings</h1>
         <p class="ratings-lead" id="ratings-lead" hidden>
@@ -788,7 +742,8 @@
           >
             ‹
           </button>
-          <div class="scene-lightbox-img-wrap">
+          <div class="scene-lightbox-img-wrap" id="scene-lightbox-img-wrap">
+            <span class="image-loading-spinner" aria-hidden="true"></span>
             <img
               id="scene-lightbox-img"
               class="scene-lightbox-img"
@@ -870,13 +825,6 @@
               </button>
             </div>
           </div>
-          <a
-            class="story-reader-meta-link"
-            id="story-reader-download"
-            hidden
-          >
-            Download
-          </a>
         </div>
       </header>
       <button
@@ -935,7 +883,6 @@
     <script defer src="data/fanart.js"></script>
     <script defer src="data/source.js"></script>
     <script defer src="data/analytics.js"></script>
-    <script defer src="data/ebooks.js"></script>
     <script defer src="data/music.js"></script>
     <script defer src="script.js"></script>
   </body>

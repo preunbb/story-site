@@ -16,6 +16,8 @@ Point the tool at a folder containing:
 
 The tool writes `final.png` into the same directory, or `final.gif` when the source is an animated GIF.
 
+Published caption projects live at `assets/captions/<slug>/` with `final.png` (or `final.gif`) and `caption.txt`. Shared gallery covers live in `assets/captions/_shared/`. Older caption text belongs in `assets/captions/<slug>/drafts/`. Source images waiting to be captioned go in `assets/captions/tocaption/`.
+
 ### `caption.txt` format
 
 **Bar layouts** — one composite image plus labelled caption sections.
@@ -96,7 +98,7 @@ Within each section, single line breaks start a new line and blank lines separat
 
 Wrap text in `*asterisks*` to render it in italics (e.g. `*crunch*`).
 
-Insert inline wordart and clipart with `[[name]]` — assets live in `assets/caption_inserts/`.
+Insert inline wordart and clipart with `[[name]]` — assets live in `assets/captions/_inserts/`.
 
 **Intensity ladder** (15 assets: 5 words × 3 levels):
 
