@@ -20,7 +20,7 @@ window.OVER_EASY_CATALOG = {
   brand: {
     name: "Over Easy Technologies",
     tagline: "Premium lifestyle hardware for the modern woman.",
-    logo: "assets/over-easy/brands/overeasy_logo_v2_raw_eggs_minimal.png",
+    logo: "assets/brands/overeasy_logo_v2_raw_eggs_minimal.png",
   },
 
   categories: [
@@ -150,7 +150,7 @@ window.OVER_EASY_CATALOG = {
             "As stylish as they are dangerous, these functional heels will keep you sexy and safe.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_izzie_punctured_hold_ball_killers_v3.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_izzie_punctured_hold_ball_killers_v3.png",
           caption:
             "Izzie just used her Ball Killers™ to enforce some very firm boundaries on the dance floor. That's one girl who knows her worth - and one boy who's never going to have kids! He's getting carted off to the hospital to get his scrotum sewed back together. She's heading to the bathroom to wipe off the breeding hazard he rudely spurted onto her Ball Killer ™.",
         },
@@ -218,7 +218,7 @@ window.OVER_EASY_CATALOG = {
           caption: "Every pair of Nevermore™ Keepsakes is completely unique.",
         },
         {
-          path: "assets/over-easy/asdf.png",
+          path: "assets/over-easy/nevermore_mom_earrings.png",
           caption:
             "Nevermore™ aren't just for high fashion - her son's Keepsakes on her ears answers all those pesky questions about why she doesn't have grandkids yet.",
         },
@@ -233,7 +233,7 @@ window.OVER_EASY_CATALOG = {
             "Model Asta wears her newest set of Nevermore™ Keepsakes, given to her by her latest one night stand (whose name unfortunately escapes her).",
         },
         {
-          path: "assets/over-easy/college bronze.png",
+          path: "assets/over-easy/nevermore_college_earrings.png",
           caption:
             "Lucia is embarassed to admit it, but deep down she loves being the first of her friends to get her own pair of Nevermores™ - she really has the best boyfriend on campus!",
         },
@@ -253,7 +253,7 @@ window.OVER_EASY_CATALOG = {
             "Pendant Nevermores™ available when your lover has a little less (or more!) to donate and you'd like your jewelry symmetrical.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_earrings_latina_curvy_v3.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_earrings_latina_curvy_v3.png",
           caption:
             "If bronze is too heavyweight for you, Nevermore Clarity Keepsakes are for you. With a patented rosin plasticine coating, these beautiful pieces let you and your eunuch admire all those gorgeous veins and vesicles that used to supply his balls with life. Try wearing them while you sit on his face to really cement his understanding of your dominance.",
         },
@@ -276,11 +276,11 @@ window.OVER_EASY_CATALOG = {
           caption: "Devotional pendant — pewter on silver cable chain",
         },
         {
-          path: "assets/over-easy/characters/kay_final.png",
+          path: "assets/characters/kay_final.png",
           caption: "Model: Kay",
         },
         {
-          path: "assets/over-easy/characters/abby_final.png",
+          path: "assets/characters/abby_final.png",
           caption: "Model: Abby",
         },
       ],
@@ -423,57 +423,57 @@ window.OVER_EASY_CATALOG = {
         "assets/over-easy/previews/overeasy_testicular_trauma_plates_warning_preview_v1.png",
       images: [
         {
-          path: "assets/over-easy/brands/lopsided.png",
+          path: "assets/over-easy/plates/lopsided.png",
           caption:
             "Even without a rupture, a severe kick can have permanently implications for your manhood. This man recieved an incredibly hard kick to his testicles from a young woman who was participating in a social media 'prank' trend. As a result, his right testicle has completely withered away, and no longer produces either sperm or testosterone. We recommended a unilateral orchiectomy to remove the dysfunctional gonad, but he insisted he keep it...for sentimental reasons, if not reproductive ones.",
         },
         {
-          path: "assets/over-easy/brands/punctured.png",
+          path: "assets/over-easy/plates/punctured.png",
           caption:
             "Be careful of a recently punctured testicle - the high pressure jet of raw semen shooting out from directly inside his gonad can be especially sticky! This injury is the result of a well-prepared woman defending herself from her attacked with her patended BallKillers. Although we couldn't ethically remove the pervert's remaining functional testicle, we may have 'accidentally' forgotten to give him anesthesia before clumsily removing the injured organ.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_neq_gouge_leak_v4.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_neq_gouge_leak_v4.png",
           caption:
             "This poor man's partner wanted to show him exactly what the inequality inherent to the patriarchy feels like to a woman. He'll be a much better feminist now! Testing showed that he's still got a fair amount of testosterone and sperm sloshing around in those slashed up testicles, so we'll just stitch him back up and send him on his way.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_torsion_v1.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_torsion_v1.png",
           caption:
             "A testicular torsion might not look as scary as some of the other injuries, but it's just as permanent and damaging if left untreated for too long. Remember, boys, if you feel ANY pain in your balls, don't risk it - head to the hospital immediately! This poor man wasn't quite fast enough, unfortunately. His balls have been without circulation for much too long to salvage; we'll have to snip them off.",
         },
         {
-          path: "assets/over-easy/brands/healthy_veiny_two_veiny_naked_balls_pressed_so_flat_they_will__v1.png",
+          path: "assets/over-easy/plates/healthy_veiny_two_veiny_naked_balls_pressed_so_flat_they_will__v1.png",
           caption:
             "Contrary to popular belief, testicles can be pressed incredibly flat without permanent damage. Even pancake-flat ones can be reinflated, with suitably competent treatment. Not these ones, though. This is way too flat. This man will not be having children.",
         },
         {
-          path: "assets/over-easy/brands/healthy_veiny_four_hemispheres_inside_intact_scrotal_skin_sack_v1.png",
+          path: "assets/over-easy/plates/healthy_veiny_four_hemispheres_inside_intact_scrotal_skin_sack_v1.png",
           caption:
             "Similar to tree rings, the best way to tell how old a testicle is is to slice it in half and look inside. The especially thick and healthy tubules inside this one tells us that this young man was especially fertile, likely with a sperm count that dwarfed others in his age group. If our enthusiastic young intern hadn't so hastily bisected his gonads for no reason, he likely would've gone on to have many children.",
         },
         {
-          path: "assets/over-easy/brands/healthy_veiny_trio_of_three_testicles_of_different_sizes_side__v2.png",
+          path: "assets/over-easy/plates/healthy_veiny_trio_of_three_testicles_of_different_sizes_side__v2.png",
           caption:
             "Triorchidism is more common than most people think. Unfortunately, the condition correlates strongly with testicular injuries. It's common for women of all ages to see his extra organ as an opportunity to more thoroughly experiment with more esoteric testicular torture, especially when all three gonads vary in size so drastically. This poor man was lucky enough to get away with some severe bruising, but we expect to see him in our clinic again soon.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_bruised_v3.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_bruised_v3.png",
           caption:
             "Bruised testicles can usually recover their sperm count eventually, but this subject won't be so lucky. Our doctors determine his injuries are severe enough that each testicle only has a 30% chance recovery. This is low enough that our medical guidelines recommend immediate removal. He's about to be informed of the bad news so we can obtain his consent to remove both of his barely functioning gonads.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_exploded_v1.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_exploded_v1.png",
           caption:
             "A classic ruptured testicle, symptomatic of an overly sarcastic male. We performed his orchiectomy right away, followed by a quick reminder of why he needs to remember to be polite to women at all time. A lesson he won't soon forget! Luckily, he'll live a perfectly happy life - a man truly only needs one ball to get by!",
         },
         {
-          path: "assets/over-easy/brands/tied_off_2.png",
+          path: "assets/over-easy/plates/tied_off_2.png",
           caption:
             "This patient was initial perfectly healthy, but a slight mixup with his paperwork resulted in our intern treating him inappropriately with her elastrator. Unfortunately, by the time it was discovered, the damage was already done - his deadened testicles were promptly removed.",
         },
         {
-          path: "assets/over-easy/brands/healthy_testicles_bilateral_external_nail_squeeze_rupture_v1.png",
+          path: "assets/over-easy/plates/healthy_testicles_bilateral_external_nail_squeeze_rupture_v1.png",
           caption:
             "Live, unanesthetized vivisections can be uncomfortable for our subjects, but it's one of the most effective ways for a woman to truly understand the inner workings of a man's testicles. These pair were completely healthy when dissection started. They're still salvageable for now, but once the student has finished her assignment, they definitely won't be. She'll be sliding her forceps in carefully, extracting the delicate nutmeat inside bit by bit until he's fully castrated. Ignoring his screams is a big part of her challenge!",
         },

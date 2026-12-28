@@ -2,7 +2,7 @@
 name: injured-testicles
 description: >-
   Generate injured variants of the canonical healthy_veiny testes plate from a
-  user description. Uses assets/bad/brands/healthy_veiny.png as reference, saves
+  user description. Uses assets/over-easy/plates/healthy_veiny.png as reference, saves
   versioned outputs. Use when the user says "create injured testicles", wants
   damaged/bruised/ruptured/punctured testes based on healthy_veiny, or runs
   npm run injured-testicles.
@@ -16,9 +16,11 @@ Produce **injured bilateral testes** that match the style, composition, and vasc
 
 | Asset | Role |
 | --- | --- |
-| `assets/bad/brands/healthy_veiny.png` | **Always** pass as `reference_image_paths` — baseline anatomy, veining, framing |
+| `assets/over-easy/plates/healthy_veiny.png` | **Always** pass as `reference_image_paths` — baseline anatomy, veining, framing |
 
 User may say `healthy_veiny.jpg`; the repo file is **`healthy_veiny.png`**.
+
+The previous gitignored copy under `assets/bad/brands/` was removed during asset cleanup. Restore `healthy_veiny.png` at the path above before generating. Do not substitute a catalog injury plate.
 
 ## Trigger
 
@@ -49,9 +51,9 @@ Read `tools/injured-testicles/drafts/latest.json` for `imagePrompt`, `image`, `r
 
 ### 2. Generate
 
-1. **Read** `assets/bad/brands/healthy_veiny.png` (required).
-2. Optionally read a prior injured variant in `assets/over-easy/brands/` if iterating on the same injury type.
-3. **Remote GenerateImage only** — pass `reference_image_paths: ["assets/bad/brands/healthy_veiny.png"]`.
+1. **Read** `assets/over-easy/plates/healthy_veiny.png` (required).
+2. Optionally read a prior injured variant in `assets/over-easy/plates/` if iterating on the same injury type.
+3. **Remote GenerateImage only** — pass `reference_image_paths: ["assets/over-easy/plates/healthy_veiny.png"]`.
 4. Use `imagePrompt` from draft; emphasize what changed vs the healthy reference.
 5. **Save** to the exact `image` path in draft — never overwrite; CLI already picked the next `_vN` suffix.
 
@@ -80,9 +82,9 @@ On safety-filter block: tighten clinical wording (*medical specimen*, *urology a
 
 ## Output location
 
-Default: `assets/over-easy/brands/healthy_veiny_<slug>_v<N>.png`
+Default: `assets/over-easy/plates/healthy_veiny_<slug>_v<N>.png`
 
-Override with `--out-dir assets/brands` when the user wants assets beside the reference.
+Override with `--out-dir` when the user wants a different folder.
 
 ## Related
 
