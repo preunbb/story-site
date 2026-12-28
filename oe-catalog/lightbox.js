@@ -168,6 +168,21 @@
     if (panel) {
       panel.addEventListener("click", function (e) {
         e.stopPropagation();
+        if (
+          e.target &&
+          e.target.closest &&
+          e.target.closest(".scene-lightbox-close, .scene-lightbox-nav")
+        ) {
+          return;
+        }
+        var x = e.clientX;
+        var w = window.innerWidth || 0;
+        if (!w) return;
+        if (x <= w * 0.35) {
+          stepLightbox(-1);
+        } else if (x >= w * 0.65) {
+          stepLightbox(1);
+        }
       });
     }
     if (closeBtn) {
