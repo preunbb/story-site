@@ -1442,6 +1442,9 @@
     }
     var lt = storyDerivedLengthTag(story);
     if (lt) out.push(lt);
+    if (story && story.commission && out.indexOf("Commission") === -1) {
+      out.push("Commission");
+    }
     return out;
   }
 
@@ -1839,7 +1842,16 @@
     );
   }
 
-  function storyCardHeadingHtml(s) {
+  function storyCardSubtitleHtml(s) {
+    if (!s || !s.commission) return "";
+    var subtitle = s.subtitle && String(s.subtitle).trim();
+    if (!subtitle) return "";
+    return (
+      '<p class="story-card-subtitle">' + escapeHtml(subtitle) + "</p>"
+    );
+  }
+
+  function storyCardHeadingHtml(s, includeSubtitle) {
     var iso = getLatestPublishedChapterReleaseIso(s) || s.releaseDate;
     var shortDate = formatStoryReleaseDateShortLabel(iso);
     var updatedHtml = shortDate
@@ -1852,6 +1864,7 @@
       '<span class="story-card-title">' +
       escapeHtml(s.title) +
       "</span>" +
+      (includeSubtitle ? storyCardSubtitleHtml(s) : "") +
       updatedHtml +
       "</div>"
     );
@@ -2127,6 +2140,18 @@
     );
   }
 
+  function storyHasCommissionTag(s) {
+    return !!(s && s.commission);
+  }
+
+  function storyCommissionTagHtml(place) {
+    return (
+      '<span class="story-commission-tag story-commission-tag--' +
+      place +
+      '" role="img" aria-label="Commission"><span class="story-commission-tag-symbol" aria-hidden="true">C</span></span>'
+    );
+  }
+
   function storyOnCoverBadgesHtml(s) {
     var left = "";
     if (normalizeStoryState(s) === 1) {
@@ -2135,6 +2160,9 @@
     var html = "";
     if (left) {
       html += '<div class="story-cover-badges">' + left + "</div>";
+    }
+    if (storyHasCommissionTag(s)) {
+      html += storyCommissionTagHtml("on-cover");
     }
     if (storyHasPremiumTag(s)) {
       html += storyPremiumTagHtml("on-cover");
@@ -2228,10 +2256,14 @@
     if (storyHasPremiumTag(s)) {
       rowPremiumHtml = storyPremiumTagHtml("in-row");
     }
-    var headingHtml = storyCardHeadingHtml(s);
+    var rowCommissionHtml = "";
+    if (storyHasCommissionTag(s)) {
+      rowCommissionHtml = storyCommissionTagHtml("in-row");
+    }
     var aiImagesOn = getAiImagesEnabled();
+    var headingHtml = storyCardHeadingHtml(s, aiImagesOn);
     if (!aiImagesOn) {
-      var compactTrailing = rowBadgeHtml + rowPremiumHtml;
+      var compactTrailing = rowBadgeHtml + rowCommissionHtml + rowPremiumHtml;
       var compactTrailingHtml = compactTrailing
         ? '<div class="story-card-trailing">' + compactTrailing + "</div>"
         : "";
@@ -2248,11 +2280,12 @@
         '<p class="story-card-summary">' +
         storySummaryHtml(s) +
         "</p>" +
+        storyCardSubtitleHtml(s) +
         storyTextListActionsHtml(s) +
         "</div>";
       return card;
     }
-    var coverTrailing = rowBadgeHtml + rowPremiumHtml;
+    var coverTrailing = rowBadgeHtml + rowCommissionHtml + rowPremiumHtml;
     var coverTrailingHtml = coverTrailing
       ? '<div class="story-card-trailing">' + coverTrailing + "</div>"
       : "";
@@ -2303,11 +2336,9 @@
         '<p class="stories-catalog-empty">No stories match these filters.</p>';
       return;
     }
-    var mainList = [];
-    var commissionList = [];
-    list.forEach(function (s) {
-      if (s && s.commission) commissionList.push(s);
-      else mainList.push(s);
+    catalog.appendChild(createStoriesGrid(list));
+    var commissionList = list.filter(function (s) {
+      return s && s.commission;
     });
     if (commissionList.length) {
       catalog.appendChild(
@@ -2317,9 +2348,6 @@
           commissionList
         )
       );
-    }
-    if (mainList.length) {
-      catalog.appendChild(createStoriesGrid(mainList));
     }
   }
 

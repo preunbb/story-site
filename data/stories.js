@@ -2132,6 +2132,7 @@ window.DATA_STORIES = [
     state: 2,
     releaseDate: "2026-12-06",
     commission: true,
+    subtitle: "Commissioned by anon",
     chapterShares: [
       {
         chapter: 1,
@@ -2186,7 +2187,7 @@ window.DATA_STORIES = [
     brutalityRating: 5,
     summary:
       "Months ago, you asked Mrs. Boutwell to help you with your distracting libido, and your testicles are now floating in a jar in her desk. But she's noticed you're still having issues concentrating in class.",
-    subtitle: "Commission for anon.",
+    subtitle: "Commissioned by anon",
     cover: "assets/covers/unplanted_seeds_and_fallen_timber_cover_v2.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vT8D2GDxWQifHlG9I8-dpxx3tjU5sitl6QAUORDRDFDXYKvAZ3VCb8kX50wThtn1F7cj9TLpT8ZP-iH/pub",
