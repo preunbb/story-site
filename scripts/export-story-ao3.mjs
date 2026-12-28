@@ -16,7 +16,7 @@
  *   manifest.json
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import {
@@ -30,9 +30,52 @@ import {
   loadStories,
   plainTextFromInlineMarkdown,
   readStoryMarkdownForExport,
+  repoRoot,
   slugify,
   splitMarkdownByChapter,
 } from "./lib/story-render.mjs";
+
+const ANDREA_PART1_MD = join(
+  repoRoot,
+  "dist",
+  "andrea-and-lucas-parts",
+  "part-1.md",
+);
+const ANDREA_PART2_MD = join(
+  repoRoot,
+  "dist",
+  "andrea-and-lucas-parts",
+  "part-2.md",
+);
+const ANDREA_COMPLETE_MD = join(
+  repoRoot,
+  "dist",
+  "andrea-and-lucas-complete",
+  "story.md",
+);
+
+function readAo3Markdown(story) {
+  const id = Number(story.id);
+  if (id === 43 && existsSync(ANDREA_PART1_MD)) {
+    return readFileSync(ANDREA_PART1_MD, "utf8");
+  }
+  if (id === 47 && existsSync(ANDREA_PART2_MD)) {
+    return readFileSync(ANDREA_PART2_MD, "utf8");
+  }
+  if (id === 62 && existsSync(ANDREA_COMPLETE_MD)) {
+    return readFileSync(ANDREA_COMPLETE_MD, "utf8");
+  }
+  try {
+    return readStoryMarkdownForExport(id);
+  } catch (err) {
+    const previewMd = story.previewRead && story.previewRead.md;
+    if (previewMd) {
+      const previewPath = resolve(repoRoot, previewMd);
+      if (existsSync(previewPath)) return readFileSync(previewPath, "utf8");
+    }
+    throw err;
+  }
+}
 
 function usage(msg) {
   if (msg) console.error(`error: ${msg}\n`);
@@ -73,7 +116,7 @@ function main() {
 
   let markdown;
   try {
-    markdown = readStoryMarkdownForExport(story.id);
+    markdown = readAo3Markdown(story);
   } catch (e) {
     console.error(`Could not read story ${story.id} markdown: ${e.message}`);
     process.exit(1);

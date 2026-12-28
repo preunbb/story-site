@@ -48,6 +48,59 @@
       label: "Lowblowtober",
     },
   ];
+  /**
+   * Catalog page sections. Newest releases is a highlight row built from
+   * release dates; every story there also appears in one of these sections,
+   * in Commissions, or in Short and non-canon stories.
+   */
+  var CATALOG_NEWEST_LIMIT = 10;
+  var CATALOG_SECTIONS = [
+    {
+      id: "lowblow-tober",
+      title: "Lowblowtober",
+      storyIds: [58, 50, 51, 52, 53, 54, 55, 56, 57],
+    },
+    {
+      id: "epic",
+      title: "Epic length stories",
+      storyIds: [48, 62, 19, 27, 1, 2, 49, 25],
+    },
+    {
+      id: "arena",
+      title: "Ballbusting Arena",
+      storyIds: [42, 10, 16, 14, 15, 5],
+    },
+    {
+      id: "melody",
+      title: "Melody's Adventures in Testicular Violence",
+      storyIds: [46, 20, 26, 11],
+    },
+    {
+      id: "red-dragon",
+      title: "Red Dragon Stories",
+      storyIds: [44, 45, 40, 21],
+    },
+    {
+      id: "overeasy",
+      title: "OverEasy Technologies",
+      storyIds: [61, 48, 32, 30, 31],
+    },
+    {
+      id: "gym",
+      title: "Gym stories",
+      storyIds: [59, 28, 24, 8],
+    },
+    {
+      id: "no-nut-narrator",
+      title: "No Nut Narrator",
+      storyIds: [34, 35],
+    },
+    {
+      id: "scripts",
+      title: "Scripts",
+      storyIds: [23, 33, 37],
+    },
+  ];
   var readerAbort = null;
   var readerStory = null;
 
@@ -2352,19 +2405,73 @@
         '<p class="stories-catalog-empty">No stories match these filters.</p>';
       return;
     }
-    catalog.appendChild(createStoriesGrid(list));
-    var commissionList = list.filter(function (s) {
-      return s && s.commission;
+    var visibleById = {};
+    list.forEach(function (s) {
+      visibleById[Number(s.id)] = s;
     });
-    if (commissionList.length) {
+
+    function appendSection(title, sectionId, sectionStories) {
+      if (!sectionStories.length) return;
       catalog.appendChild(
         createStoriesCatalogSection(
-          "Commissions",
-          "stories-commissions-heading",
-          commissionList
-        )
+          title,
+          "stories-section-" + sectionId,
+          sectionStories,
+        ),
       );
     }
+
+    appendSection(
+      "Newest releases",
+      "newest",
+      catalogNewestStories().filter(function (s) {
+        return !!visibleById[Number(s.id)];
+      }),
+    );
+
+    var ownedIds = {};
+    CATALOG_SECTIONS.forEach(function (sec) {
+      var sectionStories = [];
+      sec.storyIds.forEach(function (id) {
+        ownedIds[id] = true;
+        if (visibleById[id]) sectionStories.push(visibleById[id]);
+      });
+      appendSection(sec.title, sec.id, sectionStories);
+    });
+
+    appendSection(
+      "Short and non-canon stories",
+      "more",
+      list.filter(function (s) {
+        return !ownedIds[Number(s.id)] && !storyHasCommissionTag(s);
+      }),
+    );
+    appendSection(
+      "Commissions",
+      "commissions",
+      list.filter(storyHasCommissionTag),
+    );
+  }
+
+  /** Most recently updated dated stories; compiled collections stand in for their series. */
+  function catalogNewestStories() {
+    var compiledSeries = {};
+    stories.forEach(function (s) {
+      if (s.compileFromSeries && isStoryVisibleInCatalog(s)) {
+        compiledSeries[s.compileFromSeries] = true;
+      }
+    });
+    return stories
+      .filter(function (s) {
+        if (!isStoryVisibleInCatalog(s)) return false;
+        if (!isFinite(releaseDateSortKey(s))) return false;
+        if (!s.compileFromSeries && compiledSeries[storySeriesId(s)]) {
+          return false;
+        }
+        return true;
+      })
+      .sort(compareStoriesByLastUpdated)
+      .slice(0, CATALOG_NEWEST_LIMIT);
   }
 
   function createStoriesGrid(list) {

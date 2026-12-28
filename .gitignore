@@ -4,6 +4,7 @@ node_modules/
 .venv*/
 *.log
 dist/
+dist/ao3/
 assets/stories/andrea_lucas.md
 workers/story-views/.dev.vars
 

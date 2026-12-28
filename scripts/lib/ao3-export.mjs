@@ -14,7 +14,12 @@ const HTML_IMG_RE = /<img\b[^>]*>/gi;
 const STANDALONE_WIKI_TAG_RE = /^\[\[\s*[\s\S]+?\]\]\s*$/;
 const DOC_SPAN_RE =
   /<span class="(?:doc-(?:font-(?:mono|serif|comic|pacifico)|size-[\d.]+pt|color-[0-9a-fA-F]{3,8}|align-center)(?:\s+doc-(?:font-(?:mono|serif|comic|pacifico)|size-[\d.]+pt|color-[0-9a-fA-F]{3,8}|align-center))*|doc-align-center)">([\s\S]*?)<\/span>/gi;
+const DOC_SPAN_ESCAPED_RE =
+  /&lt;span class=&quot;(?:doc-(?:font-(?:mono|serif|comic|pacifico)|size-[\d.]+pt|color-[0-9a-fA-F]{3,8}|align-center)(?:\s+doc-(?:font-(?:mono|serif|comic|pacifico)|size-[\d.]+pt|color-[0-9a-fA-F]{3,8}|align-center))*|doc-align-center)&quot;&gt;([\s\S]*?)&lt;\/span&gt;/gi;
 const DOC_U_RE = /<u>([\s\S]*?)<\/u>/gi;
+const DOC_U_ESCAPED_RE = /&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi;
+const LEFTOVER_SPAN_RE = /<\/?span\b[^>]*>/gi;
+const LEFTOVER_SPAN_ESCAPED_RE = /&lt;\/?span\b[\s\S]*?&gt;/gi;
 
 /** Remove Google-Docs sync spans / underline wrappers; keep inner text and markdown emphasis. */
 export function stripDocSyncMarkupFromMarkdown(block) {
@@ -23,9 +28,11 @@ export function stripDocSyncMarkupFromMarkdown(block) {
   do {
     prev = s;
     s = s.replace(DOC_SPAN_RE, "$1");
+    s = s.replace(DOC_SPAN_ESCAPED_RE, "$1");
     s = s.replace(DOC_U_RE, "$1");
+    s = s.replace(DOC_U_ESCAPED_RE, "$1");
   } while (s !== prev);
-  return s;
+  return s.replace(LEFTOVER_SPAN_RE, "").replace(LEFTOVER_SPAN_ESCAPED_RE, "");
 }
 
 export function stripMarkdownImages(block) {

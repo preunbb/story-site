@@ -765,7 +765,7 @@ window.DATA_STORIES = [
     title: "Friendzoned",
     brutalityRating: 5,
     summary:
-      "Jon tutors Alyssa and would do anything for her. When her boyfriend Chad keeps cheating, she starts taking her stress out on him in study hall—and things spiral from there through the clinic and beyond.",
+      "Alyssa's always been out of Jon's league, and he would do anything to change. So when she asks for a pair of testicles to relieve some stress on, he's too eager to assist. Will that be enough to get him a chance to date the girl of his dreams?",
     cover: "assets/covers/friendzoned_cover_study_hall_alyssa_jon_v1.png",
     amazonUrl:
       "https://www.amazon.com/Friendzoned-part-Losing-ball-dreams-ebook/dp/B07X1346G7",
@@ -2018,7 +2018,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
-    wordCount: 42837,
+    wordCount: 42862,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
