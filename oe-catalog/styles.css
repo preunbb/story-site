@@ -894,3 +894,84 @@ body.scene-lightbox-open {
     letter-spacing: 0.14em;
   }
 }
+
+@media (max-width: 768px) {
+  .scene-lightbox {
+    padding: max(0.2rem, env(safe-area-inset-top)) max(0.2rem, env(safe-area-inset-right))
+      max(0.2rem, env(safe-area-inset-bottom)) max(0.2rem, env(safe-area-inset-left));
+  }
+
+  .scene-lightbox-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    gap: 0.3rem;
+    padding: 0.15rem 0.15rem 0.4rem;
+  }
+
+  .scene-lightbox-close {
+    top: 0.28rem;
+    right: 0.28rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: none;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    font-size: 1.15rem;
+  }
+
+  .scene-lightbox-close:hover {
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+  }
+
+  .scene-lightbox-stage {
+    position: relative;
+    gap: 0;
+  }
+
+  .scene-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 1.7rem;
+    height: 2.15rem;
+    border: none;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    font-size: 1.35rem;
+    transform: translateY(-50%);
+  }
+
+  .scene-lightbox-nav--prev {
+    left: 0.28rem;
+  }
+
+  .scene-lightbox-nav--next {
+    right: 0.28rem;
+  }
+
+  .scene-lightbox-nav:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+  }
+
+  .scene-lightbox-img-wrap {
+    width: 100%;
+    padding: 0;
+  }
+
+  .scene-lightbox-img {
+    max-width: 100%;
+    max-height: min(84vh, 1000px);
+    border-radius: 6px;
+  }
+
+  .scene-lightbox-caption {
+    padding: 0 0.45rem 0.1rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+}
