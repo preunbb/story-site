@@ -2303,12 +2303,46 @@
         '<p class="stories-catalog-empty">No stories match these filters.</p>';
       return;
     }
+    var mainList = [];
+    var commissionList = [];
+    list.forEach(function (s) {
+      if (s && s.commission) commissionList.push(s);
+      else mainList.push(s);
+    });
+    if (mainList.length) {
+      catalog.appendChild(createStoriesGrid(mainList));
+    }
+    if (commissionList.length) {
+      catalog.appendChild(
+        createStoriesCatalogSection(
+          "Commissions",
+          "stories-commissions-heading",
+          commissionList
+        )
+      );
+    }
+  }
+
+  function createStoriesGrid(list) {
     var grid = document.createElement("div");
     grid.className = "stories-grid";
     list.forEach(function (s) {
       grid.appendChild(createStoryCard(s));
     });
-    catalog.appendChild(grid);
+    return grid;
+  }
+
+  function createStoriesCatalogSection(title, headingId, list) {
+    var section = document.createElement("section");
+    section.className = "stories-catalog-section";
+    if (headingId) section.setAttribute("aria-labelledby", headingId);
+    var heading = document.createElement("h2");
+    heading.className = "stories-catalog-section-title";
+    if (headingId) heading.id = headingId;
+    heading.textContent = title;
+    section.appendChild(heading);
+    section.appendChild(createStoriesGrid(list));
+    return section;
   }
 
   function storyHasScenes(s) {
