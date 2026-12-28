@@ -3534,6 +3534,9 @@
 
   /** null until first render — then boolean; mobile defaults collapsed. */
   var connectionsKindFiltersCollapsed = null;
+  var connectionsKindFiltersUserCollapsed = null;
+  var connectionsNodeFiltersUserCollapsed = null;
+  var connectionsDetailOpenId = null;
 
   function connectionsKindFiltersDefaultCollapsed() {
     return (
@@ -3614,6 +3617,58 @@
     if (title) title.textContent = "Show nodes";
   }
 
+  function syncConnectionsControlsCollapsed() {
+    syncConnectionsKindFiltersCollapsed(byId("connections-kind-filters"));
+    syncConnectionsNodeFiltersCollapsed(byId("connections-node-filters"));
+  }
+
+  function setConnectionsDetailOpen(charId) {
+    var sidebar = document.querySelector(".connections-sidebar");
+    var open = !!charId;
+    if (sidebar) sidebar.classList.toggle("has-character", open);
+
+    if (open) {
+      var opening = !connectionsDetailOpenId;
+      var switched =
+        !!connectionsDetailOpenId && connectionsDetailOpenId !== charId;
+      if (opening) {
+        if (connectionsKindFiltersCollapsed === null) {
+          connectionsKindFiltersCollapsed =
+            connectionsKindFiltersDefaultCollapsed();
+        }
+        if (connectionsNodeFiltersCollapsed === null) {
+          connectionsNodeFiltersCollapsed =
+            connectionsKindFiltersDefaultCollapsed();
+        }
+        connectionsKindFiltersUserCollapsed = connectionsKindFiltersCollapsed;
+        connectionsNodeFiltersUserCollapsed = connectionsNodeFiltersCollapsed;
+      }
+      connectionsDetailOpenId = charId;
+      if (opening || switched) {
+        connectionsKindFiltersCollapsed = true;
+        connectionsNodeFiltersCollapsed = true;
+      }
+    } else {
+      connectionsDetailOpenId = null;
+      if (connectionsKindFiltersUserCollapsed !== null) {
+        connectionsKindFiltersCollapsed = connectionsKindFiltersUserCollapsed;
+      }
+      if (connectionsNodeFiltersUserCollapsed !== null) {
+        connectionsNodeFiltersCollapsed = connectionsNodeFiltersUserCollapsed;
+      }
+    }
+    syncConnectionsControlsCollapsed();
+  }
+
+  function clearConnectionsDetail() {
+    var detail = byId("connections-detail");
+    if (detail) {
+      detail.innerHTML =
+        '<p class="connections-detail-empty">Select a character node to see their cast info and links.</p>';
+    }
+    setConnectionsDetailOpen(null);
+  }
+
   function renderConnectionsNodeFilters() {
     var host = byId("connections-node-filters");
     if (!host) return;
@@ -3679,6 +3734,9 @@
             connectionsKindFiltersDefaultCollapsed();
         }
         connectionsNodeFiltersCollapsed = !connectionsNodeFiltersCollapsed;
+        if (!connectionsDetailOpenId) {
+          connectionsNodeFiltersUserCollapsed = connectionsNodeFiltersCollapsed;
+        }
         syncConnectionsNodeFiltersCollapsed(host);
       }
     });
@@ -3711,6 +3769,9 @@
             connectionsKindFiltersDefaultCollapsed();
         }
         connectionsKindFiltersCollapsed = !connectionsKindFiltersCollapsed;
+        if (!connectionsDetailOpenId) {
+          connectionsKindFiltersUserCollapsed = connectionsKindFiltersCollapsed;
+        }
         syncConnectionsKindFiltersCollapsed(host);
         return;
       }
@@ -3986,10 +4047,10 @@
     if (!detail) return;
     var character = getCharacterById(charId);
     if (!character) {
-      detail.innerHTML =
-        '<p class="connections-detail-empty">Select a character node to see their cast info and links.</p>';
+      clearConnectionsDetail();
       return;
     }
+    setConnectionsDetailOpen(character.id);
 
     var pics =
       character.profilePictures && character.profilePictures.length
@@ -5173,11 +5234,7 @@
       } else {
         selectedId = null;
         hideConnectionsEdgeTooltip();
-        var detailEl = byId("connections-detail");
-        if (detailEl) {
-          detailEl.innerHTML =
-            '<p class="connections-detail-empty">Select a character node to see their cast info and links.</p>';
-        }
+        clearConnectionsDetail();
         paint();
       }
     }
@@ -5611,13 +5668,7 @@
         selectedId = id;
         connectionsGraphState.selectedId = id;
         if (id) renderConnectionsDetail(id);
-        else {
-          var detailEl = byId("connections-detail");
-          if (detailEl) {
-            detailEl.innerHTML =
-              '<p class="connections-detail-empty">Select a character node to see their cast info and links.</p>';
-          }
-        }
+        else clearConnectionsDetail();
         applySelectionAppearance();
         if (selOpts.syncHash !== false) {
           replaceConnectionsHash(id || null);

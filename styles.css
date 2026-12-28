@@ -2654,13 +2654,17 @@ body.tab-connections .connections-detail {
   top: auto;
   min-height: 0;
   max-height: none;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   height: auto;
   overflow: auto;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   padding: 1rem 1.1rem;
   background: var(--grey-card);
+}
+
+body.tab-connections .connections-sidebar.has-character .connections-detail {
+  flex: 1 1 auto;
 }
 
 /* Mobile: character sheet must scroll through every connection link */
@@ -2689,7 +2693,7 @@ body.tab-connections .connections-detail {
 
   body.tab-connections .connections-detail {
     /* Flex scrollport — no height:100% (clips last links under sidebar padding) */
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     align-self: stretch;
     min-height: 0;
     height: auto;
@@ -2702,6 +2706,10 @@ body.tab-connections .connections-detail {
     overscroll-behavior: contain;
     touch-action: pan-y;
     border-radius: 10px;
+  }
+
+  body.tab-connections .connections-sidebar.has-character .connections-detail {
+    flex: 1 1 auto;
   }
 }
 
@@ -3109,30 +3117,29 @@ body.tab-connections .connections-detail {
 
 .scene-lightbox-close {
   position: absolute;
-  top: 0.35rem;
+  top: 0.4rem;
   right: 0.35rem;
   z-index: 2;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--grey-card);
-  color: var(--ink-muted);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
+  text-shadow: 0 0 2px #000, 0 1px 4px rgba(0, 0, 0, 0.95);
+  mix-blend-mode: difference;
 }
 
 .scene-lightbox-close:hover {
-  background: var(--grey-soft);
-  color: var(--ink);
+  background: transparent;
+  color: #fff;
 }
 
 .scene-lightbox-close:focus {
@@ -3144,37 +3151,47 @@ body.tab-connections .connections-detail {
 }
 
 .scene-lightbox-stage {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0;
   width: 100%;
 }
 
 .scene-lightbox-nav {
-  flex-shrink: 0;
-  align-self: center;
-  width: 2.5rem;
-  height: 3.25rem;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2rem;
+  height: 2.5rem;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--grey-card);
-  color: var(--ink);
-  font-size: 1.75rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.55rem;
   line-height: 1;
   cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
+  text-shadow: 0 0 2px #000, 0 1px 4px rgba(0, 0, 0, 0.95);
+  mix-blend-mode: difference;
+  transform: translateY(-50%);
+}
+
+.scene-lightbox-nav--prev {
+  left: 0.1rem;
+}
+
+.scene-lightbox-nav--next {
+  right: 0.1rem;
 }
 
 .scene-lightbox-nav:hover:not(:disabled) {
-  background: var(--grey-soft);
-  color: var(--red-bright);
+  background: transparent;
+  color: #fff;
 }
 
 .scene-lightbox-nav:focus {
@@ -3198,7 +3215,7 @@ body.tab-connections .connections-detail {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 0.15rem 0.25rem;
+  padding: 0.2rem 0.15rem 0.15rem;
 }
 
 .scene-lightbox-img-wrap.is-loading .scene-lightbox-img {
