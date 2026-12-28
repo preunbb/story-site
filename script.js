@@ -2309,9 +2309,6 @@
       if (s && s.commission) commissionList.push(s);
       else mainList.push(s);
     });
-    if (mainList.length) {
-      catalog.appendChild(createStoriesGrid(mainList));
-    }
     if (commissionList.length) {
       catalog.appendChild(
         createStoriesCatalogSection(
@@ -2320,6 +2317,9 @@
           commissionList
         )
       );
+    }
+    if (mainList.length) {
+      catalog.appendChild(createStoriesGrid(mainList));
     }
   }
 
