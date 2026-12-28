@@ -73,12 +73,12 @@
     {
       id: "melody",
       title: "Melody's Adventures in Testicular Violence",
-      storyIds: [46, 20, 26, 11],
+      storyIds: [20, 11, 26, 46],
     },
     {
       id: "red-dragon",
       title: "Red Dragon Stories",
-      storyIds: [44, 45, 40, 21],
+      storyIds: [40, 21, 44, 45],
     },
     {
       id: "overeasy",
@@ -2121,12 +2121,6 @@
     return story.series && story.series.id ? story.series.id : null;
   }
 
-  function storySeriesOrder(story) {
-    if (!story.series || typeof story.series.order !== "number")
-      return Infinity;
-    return story.series.order;
-  }
-
   function findStorySeries(seriesId) {
     if (!seriesId) return null;
     for (var i = 0; i < STORY_SERIES.length; i++) {
@@ -2140,12 +2134,11 @@
     return storySeriesId(story) === series.id;
   }
 
-  function compareStoriesForFilter(a, b, series) {
-    if (series) {
-      var ia = storySeriesOrder(a);
-      var ib = storySeriesOrder(b);
-      if (ia !== ib) return ia - ib;
-    }
+  /** Catalog section order: lowest story.order first. */
+  function compareStoriesByOrder(a, b) {
+    var oa = typeof a.order === "number" ? a.order : Number.POSITIVE_INFINITY;
+    var ob = typeof b.order === "number" ? b.order : Number.POSITIVE_INFINITY;
+    if (oa !== ob) return oa - ob;
     return compareStoriesByLastUpdated(a, b);
   }
 
@@ -2395,9 +2388,7 @@
       if (!passesBrutalityFilter(s, bMode, bLevel)) return false;
       return true;
     });
-    list.sort(function (a, b) {
-      return compareStoriesForFilter(a, b, activeSeries);
-    });
+    list.sort(compareStoriesByOrder);
 
     catalog.innerHTML = "";
     if (!list.length) {
@@ -2436,6 +2427,7 @@
         ownedIds[id] = true;
         if (visibleById[id]) sectionStories.push(visibleById[id]);
       });
+      sectionStories.sort(compareStoriesByOrder);
       appendSection(sec.title, sec.id, sectionStories);
     });
 

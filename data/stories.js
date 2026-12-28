@@ -79,6 +79,7 @@ window.DATA_BEREAVEMENT_FULL = {
 window.DATA_STORIES = [
   {
     id: 1,
+    order: 610,
     wordCount: 24268,
     title: "Three Strikes",
     summary:
@@ -136,6 +137,7 @@ window.DATA_STORIES = [
   },
   {
     id: 2,
+    order: 280,
     wordCount: 7778,
     title: "Castration Anxiety",
     summary:
@@ -198,6 +200,7 @@ window.DATA_STORIES = [
   },
   {
     id: 4,
+    order: 230,
     wordCount: 1070,
     title: "A Day in the Life of a Dominatrix",
     summary: "A brief glimpse into Jenny's busy life.",
@@ -210,6 +213,7 @@ window.DATA_STORIES = [
   },
   {
     id: 5,
+    order: 530,
     wordCount: 4647,
     title: "The Ballbusting Arena 1: Battle Royale",
     summary:
@@ -273,6 +277,7 @@ window.DATA_STORIES = [
   },
   {
     id: 6,
+    order: 240,
     wordCount: 2266,
     title: "A Healthy Relationship",
     summary:
@@ -288,6 +293,7 @@ window.DATA_STORIES = [
   },
   {
     id: 7,
+    order: 250,
     wordCount: 2364,
     title: "A Painful Train Ride",
     summary:
@@ -301,6 +307,7 @@ window.DATA_STORIES = [
   },
   {
     id: 8,
+    order: 300,
     wordCount: 5083,
     brutalityRating: 3,
     title: "Club Fight",
@@ -338,6 +345,7 @@ window.DATA_STORIES = [
   },
   {
     id: 9,
+    order: 310,
     wordCount: 1897,
     brutalityRating: 3,
     title: "Commitment",
@@ -354,6 +362,7 @@ window.DATA_STORIES = [
   },
   {
     id: 10,
+    order: 570,
     wordCount: 7935,
     brutalityRating: 4,
     title: "The Ballbusting Arena 5: First Times",
@@ -370,6 +379,7 @@ window.DATA_STORIES = [
   },
   {
     id: 11,
+    order: 260,
     wordCount: 5699,
     brutalityRating: 5,
     title: "Melody's First Time",
@@ -386,6 +396,7 @@ window.DATA_STORIES = [
   },
   {
     id: 12,
+    order: 440,
     wordCount: 2873,
     brutalityRating: 4,
     title: "One Night Stand",
@@ -399,6 +410,7 @@ window.DATA_STORIES = [
   },
   {
     id: 13,
+    order: 350,
     wordCount: 5058,
     brutalityRating: 3,
     title: "Her Proposal",
@@ -412,6 +424,7 @@ window.DATA_STORIES = [
   },
   {
     id: 15,
+    order: 540,
     wordCount: 3746,
     brutalityRating: 3,
     title: "The Ballbusting Arena 2: Sofia's Choice",
@@ -456,6 +469,7 @@ window.DATA_STORIES = [
   },
   {
     id: 14,
+    order: 550,
     wordCount: 6153,
     title: "The Ballbusting Arena 3: Retired",
     summary:
@@ -504,6 +518,7 @@ window.DATA_STORIES = [
   },
   {
     id: 16,
+    order: 560,
     wordCount: 4342,
     brutalityRating: 4,
     title: "The Ballbusting Arena 4: Last Minute",
@@ -553,6 +568,7 @@ window.DATA_STORIES = [
   },
   {
     id: 17,
+    order: 600,
     wordCount: 3317,
     brutalityRating: 3,
     title: "The Internship",
@@ -575,6 +591,7 @@ window.DATA_STORIES = [
   },
   {
     id: 18,
+    order: 580,
     wordCount: 1845,
     brutalityRating: 3,
     title: "The Cult",
@@ -588,6 +605,7 @@ window.DATA_STORIES = [
   },
   {
     id: 19,
+    order: 520,
     wordCount: 13749,
     title: "The Amazon's Fruits",
     brutalityRating: 4,
@@ -622,6 +640,7 @@ window.DATA_STORIES = [
   },
   {
     id: 20,
+    order: 180,
     wordCount: 25525,
     title: "School Bully",
     brutalityRating: 5,
@@ -688,6 +707,7 @@ window.DATA_STORIES = [
   },
   {
     id: 21,
+    order: 220,
     wordCount: 2390,
     title: "Relief",
     brutalityRating: 1,
@@ -704,6 +724,7 @@ window.DATA_STORIES = [
   },
   {
     id: 22,
+    order: 270,
     wordCount: 1304,
     title: "Caged",
     brutalityRating: 2,
@@ -717,6 +738,7 @@ window.DATA_STORIES = [
   },
   {
     id: 23,
+    order: 290,
     wordCount: 2277,
     title: "Castration Appointment at the Kink Agency",
     brutalityRating: 3,
@@ -734,6 +756,7 @@ window.DATA_STORIES = [
   },
   {
     id: 24,
+    order: 330,
     wordCount: 3786,
     title: "Food for Thot",
     brutalityRating: 4,
@@ -761,6 +784,7 @@ window.DATA_STORIES = [
   },
   {
     id: 25,
+    order: 340,
     wordCount: 20092,
     title: "Friendzoned",
     brutalityRating: 5,
@@ -807,6 +831,7 @@ window.DATA_STORIES = [
   },
   {
     id: 26,
+    order: 390,
     wordCount: 10516,
     title: "Busted by the Babysitter",
     brutalityRating: 4,
@@ -845,6 +870,7 @@ window.DATA_STORIES = [
   },
   {
     id: 27,
+    order: 380,
     wordCount: 9173,
     title: "Living with Ballbusting Witches",
     brutalityRating: 3,
@@ -890,6 +916,7 @@ window.DATA_STORIES = [
   },
   {
     id: 28,
+    order: 510,
     wordCount: 7063,
     title: "Testy",
     brutalityRating: 4,
@@ -932,6 +959,7 @@ window.DATA_STORIES = [
   },
   {
     id: 29,
+    order: 370,
     wordCount: 1672,
     title: "Legalese",
     brutalityRating: 5,
@@ -945,6 +973,7 @@ window.DATA_STORIES = [
   },
   {
     id: 30,
+    order: 460,
     wordCount: 6420,
     title: "Postop",
     brutalityRating: 3,
@@ -1003,6 +1032,7 @@ window.DATA_STORIES = [
   },
   {
     id: 31,
+    order: 430,
     wordCount: 2818,
     title: "Office Management",
     brutalityRating: 5,
@@ -1018,6 +1048,7 @@ window.DATA_STORIES = [
   },
   {
     id: 32,
+    order: 400,
     wordCount: 2665,
     title: "Nash Equilibrium",
     brutalityRating: 5,
@@ -1046,6 +1077,7 @@ window.DATA_STORIES = [
   },
   {
     id: 33,
+    order: 590,
     wordCount: 1291,
     title: "The First Guy I Ever Ballbusted",
     brutalityRating: 3,
@@ -1059,6 +1091,7 @@ window.DATA_STORIES = [
   },
   {
     id: 34,
+    order: 420,
     wordCount: 3424,
     title: "No Nut Narrator: Squeeze",
     brutalityRating: 1,
@@ -1074,6 +1107,7 @@ window.DATA_STORIES = [
   },
   {
     id: 35,
+    order: 410,
     wordCount: 896,
     title: "No Nut Narrator: Ass",
     brutalityRating: 1,
@@ -1090,6 +1124,7 @@ window.DATA_STORIES = [
   },
   {
     id: 36,
+    order: 450,
     wordCount: 8016,
     title: "Paperwork",
     brutalityRating: 5,
@@ -1134,6 +1169,7 @@ window.DATA_STORIES = [
   },
   {
     id: 37,
+    order: 470,
     wordCount: 1376,
     title: "Prank Gone Wrong",
     brutalityRating: 3,
@@ -1147,6 +1183,7 @@ window.DATA_STORIES = [
   },
   {
     id: 38,
+    order: 360,
     wordCount: 11728,
     title: "James' Big Balls",
     summary:
@@ -1162,6 +1199,7 @@ window.DATA_STORIES = [
   },
   {
     id: 39,
+    order: 620,
     wordCount: 522,
     brutalityRating: 3,
     title: "Trust issues",
@@ -1176,6 +1214,7 @@ window.DATA_STORIES = [
   },
   {
     id: 40,
+    order: 210,
     wordCount: 67344,
     brutalityRating: 5,
     title: "Dragon Slaying Alternative Chapter 13: Kayla",
@@ -1275,6 +1314,7 @@ window.DATA_STORIES = [
   },
   {
     id: 41,
+    order: 490,
     title: "Road Trip",
     brutalityRating: 1,
     cover: "assets/covers/road_trip.jpg",
@@ -1289,6 +1329,7 @@ window.DATA_STORIES = [
 
   {
     id: 42,
+    order: 190,
     wordCount: 10007,
     title: "The Ballbusting Arena 6: Natalie Enters the Ring",
     brutalityRating: 4,
@@ -1313,6 +1354,7 @@ window.DATA_STORIES = [
 
   {
     id: 43,
+    order: 200,
     wordCount: 28712,
     fullLengthNovel: true,
     title: "Andrea and Lucas: Part 1",
@@ -1373,6 +1415,7 @@ window.DATA_STORIES = [
 
   {
     id: 44,
+    order: 320,
     wordCount: 3702,
     title: "Courtroom Wedding",
     summary:
@@ -1408,6 +1451,7 @@ window.DATA_STORIES = [
 
   {
     id: 45,
+    order: 480,
     wordCount: 3673,
     title: "Courtroom Wedding (Human Edition)",
     summary: "Human version of Courtroom Wedding.",
@@ -1422,6 +1466,7 @@ window.DATA_STORIES = [
   },
   {
     id: 46,
+    order: 500,
     wordCount: 12845,
     title: "Melody Seduces a Virgin",
     summary:
@@ -1460,6 +1505,7 @@ window.DATA_STORIES = [
   },
   {
     id: 47,
+    order: 170,
     fullLengthNovel: true,
     wordCount: 85857,
     title: "Andrea and Lucas: Part 2",
@@ -1564,6 +1610,7 @@ window.DATA_STORIES = [
   },
   {
     id: 62,
+    order: 160,
     wordCount: 114569,
     fullLengthNovel: true,
     title: "Andrea and Lucas",
@@ -1690,6 +1737,7 @@ window.DATA_STORIES = [
   },
   {
     id: 48,
+    order: 50,
     wordCount: 37930,
     title: "Quality Control",
     brutalityRating: 5,
@@ -1792,6 +1840,7 @@ window.DATA_STORIES = [
   },
   {
     id: 49,
+    order: 150,
     wordCount: 26211,
     title: "Bereavement Counseling",
     brutalityRating: 1,
@@ -1844,6 +1893,7 @@ window.DATA_STORIES = [
   },
   {
     id: 50,
+    order: 140,
     wordCount: 1027,
     title: "Lowblowtober 6: Accidental",
     brutalityRating: 3,
@@ -1866,6 +1916,7 @@ window.DATA_STORIES = [
   },
   {
     id: 51,
+    order: 130,
     wordCount: 1430,
     title: "Lowblowtober 7: Fall",
     brutalityRating: 3,
@@ -1887,6 +1938,7 @@ window.DATA_STORIES = [
   },
   {
     id: 52,
+    order: 120,
     wordCount: 944,
     title: "Lowblowtober 8: Broken",
     brutalityRating: 1,
@@ -1901,6 +1953,7 @@ window.DATA_STORIES = [
   },
   {
     id: 53,
+    order: 110,
     wordCount: 1513,
     title: "Lowblowtober 9: Mid-Sex",
     brutalityRating: 1,
@@ -1916,6 +1969,7 @@ window.DATA_STORIES = [
   },
   {
     id: 54,
+    order: 100,
     wordCount: 2453,
     title: "Lowblowtober 10: Balls",
     brutalityRating: 3,
@@ -1937,6 +1991,7 @@ window.DATA_STORIES = [
   },
   {
     id: 55,
+    order: 90,
     wordCount: 1766,
     title: "Lowblowtober 11: Staring",
     brutalityRating: 3,
@@ -1968,6 +2023,7 @@ window.DATA_STORIES = [
   },
   {
     id: 56,
+    order: 80,
     wordCount: 3105,
     title: "Lowblowtober 12: Slap",
     brutalityRating: 3,
@@ -1983,6 +2039,7 @@ window.DATA_STORIES = [
   },
   {
     id: 57,
+    order: 70,
     wordCount: 2739,
     title: "Lowblowtober 13: Knee",
     brutalityRating: 3,
@@ -2005,6 +2062,7 @@ window.DATA_STORIES = [
    */
   {
     id: 58,
+    order: 60,
     wordCount: 15017,
     title: "Lowblowtober Collection",
     summary: "See #lowblowtober2026 on Twitter!",
@@ -2018,6 +2076,7 @@ window.DATA_STORIES = [
   },
   {
     id: 59,
+    order: 40,
     wordCount: 42862,
     title: "Self Defense",
     brutalityRating: 3,
@@ -2075,6 +2134,7 @@ window.DATA_STORIES = [
   },
   {
     id: 60,
+    order: 30,
     wordCount: 27111,
     title: "Mother Knows Best",
     brutalityRating: 4,
@@ -2168,6 +2228,7 @@ window.DATA_STORIES = [
   },
   {
     id: 61,
+    order: 20,
     wordCount: 588,
     title: "Andrea's New Jewelry",
     brutalityRating: 3,
@@ -2182,6 +2243,7 @@ window.DATA_STORIES = [
   },
   {
     id: 63,
+    order: 10,
     wordCount: 2729,
     title: "Unsown Seeds, Fallen Timber",
     brutalityRating: 5,
