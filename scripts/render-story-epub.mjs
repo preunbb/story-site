@@ -19,7 +19,7 @@
  * Usage:
  *   node scripts/render-story-epub.mjs [storyId] [--out=path.epub]
  *                                       [--title="..."] [--no-cover]
- *                                       [--no-images]
+ *                                       [--no-images] [--no-password]
  *                                       [--cover=path/to/cover.jpg]
  *                                       [--markdown=path.md]
  *                                       [--scenes=path.json]
@@ -78,6 +78,7 @@ function parseArgs(argv) {
     title: null,
     noCover: false,
     noImages: false,
+    noPassword: false,
     cover: null,
     markdown: null,
     scenes: null,
@@ -97,6 +98,8 @@ function parseArgs(argv) {
       out.noCover = true;
     } else if (arg === "--no-images" || arg === "--text-only") {
       out.noImages = true;
+    } else if (arg === "--no-password") {
+      out.noPassword = true;
     } else if (/^\d+$/.test(arg)) {
       out.id = Number(arg);
     } else if (!arg.startsWith("--")) {
@@ -397,7 +400,7 @@ function main() {
 
   markdown = expandOptionalContentMarkdown(markdown);
 
-  const readerPassword = readerPasswordForStory(story);
+  const readerPassword = args.noPassword ? null : readerPasswordForStory(story);
 
   const chapters = splitMarkdownByChapter(markdown);
   if (!chapters.length) {

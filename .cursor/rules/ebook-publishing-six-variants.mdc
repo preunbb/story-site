@@ -1,0 +1,26 @@
+# Ebook publishing: 6 copies per story
+
+Whenever publishing a story (creating distributable ebooks for Ko-fi / Amazon / readers), always generate **6 files** per story (3 variants × EPUB & PDF) plus covers and every story image, all inside `dist/<id>_<snake_slug>/` (example: `dist/1_three_strikes/`):
+
+1. **AI cover + no AI images** → `ai-cover-no-ai-images.{epub,pdf}`
+2. **AI cover + AI images** → `ai-images.{epub,pdf}`
+3. **No AI cover + no AI images** → `no-ai-images.{epub,pdf}`
+
+Also copy into that same folder:
+- `covers/` — catalog cover, flip cover, chapter-heading covers, generated AI cover, generated text-only cover
+- `images/` — scene illustrations and any other images used in the story
+
+Use the built-in parallel CLI — never hand-roll ad-hoc render commands or inline cover scripts:
+
+```bash
+# Any catalog story (builds all 6 files + covers + story images + verifies)
+npm run publish -- <storyId> ["Optional Title Override"]
+
+# Every fully released catalog story, plus Andrea Full Pair / Part 1 / Part 2
+npm run publish -- --all
+
+# Andrea & Lucas (Full Pair, Part 1, Part 2 — 6 copies each; full manuscripts, no reader password)
+npm run ebooks:andrea -- --edition=all --variant=all
+```
+
+Pass `--no-password` or `--password` when overriding reader password inclusion. Premium ebooks use the full manuscript.

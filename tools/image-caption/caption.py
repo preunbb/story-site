@@ -64,7 +64,8 @@ ITALIC_FONT_CANDIDATES = (
 ITALIC_MARKUP_RE = re.compile(r"\*([^*]+)\*")
 INLINE_ASSET_RE = re.compile(r"\[\[([a-z0-9_-]+)\]\](?::(\d+)px)?", re.IGNORECASE)
 WRAP_UNIT_RE = re.compile(r"\[\[[a-z0-9_-]+\]\](?::\d+px)?|\S+", re.IGNORECASE)
-CAPTION_INSERTS_SUBDIR = Path("assets") / "caption_inserts"
+CAPTION_INSERTS_SUBDIR = Path("assets") / "captions" / "_inserts"
+CAPTION_INSERTS_LEGACY_SUBDIR = Path("assets") / "caption_inserts"
 INLINE_ASSET_HEIGHT_SCALE = 0.88  # fit within a mixed text line
 INLINE_ASSET_ONLY_HEIGHT_SCALE = 1.28  # standalone [[asset]] lines may be taller
 INLINE_ASSET_H_PAD = 14  # horizontal clearance on each side of an asset
@@ -96,8 +97,12 @@ def set_caption_assets_root(start: Path) -> None:
 def caption_insert_path(name: str) -> Path | None:
     if _REPO_ROOT is None:
         return None
-    path = _REPO_ROOT / CAPTION_INSERTS_SUBDIR / f"{name.lower()}.png"
-    return path if path.is_file() else None
+    filename = f"{name.lower()}.png"
+    for subdir in (CAPTION_INSERTS_SUBDIR, CAPTION_INSERTS_LEGACY_SUBDIR):
+        path = _REPO_ROOT / subdir / filename
+        if path.is_file():
+            return path
+    return None
 
 
 def caption_asset_path(name: str) -> Path | None:

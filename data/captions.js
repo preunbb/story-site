@@ -2,6 +2,7 @@
 // (each folder needs final.png or final.gif).
 // For animated outputs use: { slug: "folder-name", media: "final.gif" }
 // Graphic-warning covers: { slug: "...", graphicWarning: true }
+// Shared warning-cover art lives in assets/captions/_shared/.
 window.DATA_CAPTIONS = [
   {
     title: "Life as a Half-man",
@@ -56,7 +57,7 @@ window.DATA_CAPTIONS = [
         slug: "medical-consult",
         graphicWarning: true,
         graphicWarningCover:
-          "assets/captions/graphic_warning_cover_square_v1.png",
+          "assets/captions/_shared/graphic_warning_cover_square_v1.png",
       },
     ],
   },

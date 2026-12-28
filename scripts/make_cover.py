@@ -410,6 +410,23 @@ def render_overlays(image_path: Path, output_path: Path, title: str, author: str
     )
 
 
+def build_text_only_canvas(out_path: Path, width: int = 1600, height: int = 2560) -> None:
+    """Create a dark typographic base canvas with zero AI/illustrated artwork."""
+    img = Image.new("RGB", (width, height), (12, 8, 10))
+    draw = ImageDraw.Draw(img, "RGBA")
+    for y in range(height):
+        t = y / (height - 1)
+        r = int(18 + 28 * (1 - abs(t - 0.42) * 1.4))
+        g = int(8 + 6 * (1 - t))
+        b = int(10 + 8 * (1 - t))
+        draw.line([(0, y), (width, y)], fill=(max(0, r), max(0, g), max(0, b)))
+    draw.rectangle((120, 1680, width - 120, 1684), fill=(192, 16, 24, 220))
+    draw.rectangle((120, 2140, width - 120, 2144), fill=(192, 16, 24, 160))
+    img = img.filter(ImageFilter.GaussianBlur(0.4))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, format="PNG")
+
+
 # ---------- entrypoint ----------
 
 def main() -> int:
@@ -419,12 +436,17 @@ def main() -> int:
         nargs="?",
         type=int,
         default=None,
-        help="Story id from data/stories.js. Omit when --artwork is set.",
+        help="Story id from data/stories.js. Omit when --artwork or --text-only is set.",
     )
     parser.add_argument(
         "--artwork",
         default=None,
         help="Source image to letterbox and title. Skips the stories.js lookup.",
+    )
+    parser.add_argument(
+        "--text-only",
+        action="store_true",
+        help="Generate a zero-AI dark typographic cover (no illustration artwork).",
     )
     parser.add_argument(
         "--title",
@@ -444,21 +466,31 @@ def main() -> int:
     args = parser.parse_args()
 
     story = None
-    if args.artwork:
+    temp_text_art: Path | None = None
+    if args.text_only:
+        if args.story_id is not None:
+            story = lookup_story(args.story_id)
+            title_text = args.title if args.title is not None else story["title"]
+        else:
+            if args.title is None:
+                raise SystemExit("--title or story_id is required with --text-only")
+            title_text = args.title
+        cover_path = None
+    elif args.artwork:
         cover_path = Path(args.artwork).resolve()
         if args.title is None:
             raise SystemExit("--title is required with --artwork")
         title_text = args.title
     else:
         if args.story_id is None:
-            raise SystemExit("pass a story id, or --artwork with --title")
+            raise SystemExit("pass a story id, --artwork, or --text-only with --title")
         story = lookup_story(args.story_id)
         cover_rel = story.get("cover")
         if not cover_rel:
             raise SystemExit(f"story {story['id']} has no cover field in data/stories.js")
         cover_path = (REPO_ROOT / cover_rel).resolve()
         title_text = args.title if args.title is not None else story["title"]
-    if not cover_path.is_file():
+    if cover_path is not None and not cover_path.is_file():
         raise SystemExit(f"cover image not found: {cover_path}")
 
     if args.output:
@@ -473,15 +505,27 @@ def main() -> int:
     sized_path = output_path.with_name(output_path.stem + ".__sized.jpg")
 
     try:
-        final_w, final_h = size_canvas(cover_path, sized_path)
+        if args.text_only:
+            temp_text_art = output_path.with_name(output_path.stem + ".__textart.png")
+            build_text_only_canvas(temp_text_art)
+            final_w, final_h = size_canvas(temp_text_art, sized_path)
+        else:
+            assert cover_path is not None
+            final_w, final_h = size_canvas(cover_path, sized_path)
         render_overlays(sized_path, output_path, title_text, args.author or None)
     finally:
         sized_path.unlink(missing_ok=True)
+        if temp_text_art is not None:
+            temp_text_art.unlink(missing_ok=True)
 
     label = (
-        f"story {story['id']} '{story['title']}'"
-        if story
-        else f"artwork '{title_text}'"
+        f"text-only '{title_text}'"
+        if args.text_only
+        else (
+            f"story {story['id']} '{story['title']}'"
+            if story
+            else f"artwork '{title_text}'"
+        )
     )
     print(f"[ok] {label} -> {output_path} ({final_w}x{final_h})")
     return 0

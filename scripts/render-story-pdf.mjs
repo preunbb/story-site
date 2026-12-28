@@ -9,6 +9,7 @@
  *   node scripts/render-story-pdf.mjs --all
  *   node scripts/render-story-pdf.mjs [storyId] [--out=path.pdf]
  *                                       [--title="..."] [--no-images]
+ *                                       [--no-password]
  *                                       [--cover=path/to/cover.jpg]
  *                                       [--markdown=path.md]
  *                                       [--scenes=path.json]
@@ -98,6 +99,7 @@ function parseArgs(argv) {
     output: null,
     title: null,
     noImages: false,
+    noPassword: false,
     all: false,
     cover: null,
     markdown: null,
@@ -118,6 +120,8 @@ function parseArgs(argv) {
       out.scenes = arg.slice("--scenes=".length);
     } else if (arg === "--no-images" || arg === "--text-only") {
       out.noImages = true;
+    } else if (arg === "--no-password") {
+      out.noPassword = true;
     } else if (/^\d+$/.test(arg)) {
       out.id = Number(arg);
     } else if (!arg.startsWith("--")) {
@@ -544,8 +548,10 @@ function main() {
   loadEnvLocal(repoRoot);
   const args = parseArgs(process.argv.slice(2));
   if (args.all) {
-    renderCatalogPdfs();
-    return;
+    console.error(
+      "Catalog PDFs in assets/ebooks are retired. Use `npm run publish -- --all` to build dist/<id>_<slug>/ folders.",
+    );
+    process.exit(1);
   }
   const stories = loadStories();
   const baseStory = findStory(stories, args.id);
@@ -585,7 +591,7 @@ function main() {
   }
 
   const slug = slugify(story.title);
-  const readerPassword = readerPasswordForStory(story);
+  const readerPassword = args.noPassword ? null : readerPasswordForStory(story);
   let exportCoverSrc;
   try {
     exportCoverSrc = coverSrcForPdf(story, args.cover);
@@ -638,6 +644,9 @@ function main() {
   ];
   if (args.cover) {
     epubArgs.push(`--cover=${args.cover}`);
+  }
+  if (args.noPassword) {
+    epubArgs.push("--no-password");
   }
   const epub = spawnSync(
     process.execPath,

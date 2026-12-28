@@ -565,52 +565,6 @@
         role="tooltip"
       ></div>
 
-      <div
-        id="connections-spoiler-modal"
-        class="connections-spoiler-modal"
-        hidden
-      >
-        <button
-          type="button"
-          class="connections-spoiler-modal-backdrop"
-          data-spoiler-dismiss
-          aria-label="Cancel"
-        ></button>
-        <div
-          class="connections-spoiler-modal-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="connections-spoiler-modal-title"
-        >
-          <h2
-            class="connections-spoiler-modal-title"
-            id="connections-spoiler-modal-title"
-          >
-            Show spoilers?
-          </h2>
-          <p
-            class="connections-spoiler-modal-body"
-            id="connections-spoiler-modal-body"
-          ></p>
-          <div class="connections-spoiler-modal-actions">
-            <button
-              type="button"
-              class="connections-spoiler-modal-btn connections-spoiler-modal-btn--cancel"
-              data-spoiler-dismiss
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              class="connections-spoiler-modal-btn connections-spoiler-modal-btn--confirm"
-              id="connections-spoiler-confirm"
-            >
-              Show spoilers
-            </button>
-          </div>
-        </div>
-      </div>
-
       <section id="panel-ratings" class="panel">
         <h1>Catalog ratings</h1>
         <p class="ratings-lead" id="ratings-lead" hidden>
@@ -788,7 +742,8 @@
           >
             ‹
           </button>
-          <div class="scene-lightbox-img-wrap">
+          <div class="scene-lightbox-img-wrap" id="scene-lightbox-img-wrap">
+            <span class="image-loading-spinner" aria-hidden="true"></span>
             <img
               id="scene-lightbox-img"
               class="scene-lightbox-img"
@@ -870,13 +825,6 @@
               </button>
             </div>
           </div>
-          <a
-            class="story-reader-meta-link"
-            id="story-reader-download"
-            hidden
-          >
-            Download
-          </a>
         </div>
       </header>
       <button
@@ -935,7 +883,6 @@
     <script defer src="data/fanart.js"></script>
     <script defer src="data/source.js"></script>
     <script defer src="data/analytics.js"></script>
-    <script defer src="data/ebooks.js"></script>
     <script defer src="data/music.js"></script>
     <script defer src="script.js"></script>
   </body>
