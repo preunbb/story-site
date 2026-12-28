@@ -7,10 +7,15 @@ dist/
 assets/stories/andrea_lucas.md
 workers/story-views/.dev.vars
 
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.mypy_cache/
+
 # Local-only archives / working files — not part of the live site.
-# Kept on disk; never pushed. GitHub Pages is capped at 1 GB.
 assets/obsolete/
 assets/bad/
+assets/social/
 assets/captions/tocaption/
 assets/caption_inserts/
 assets/captions/_inserts/
@@ -18,6 +23,9 @@ assets/captions/**/raw/
 assets/captions/**/subimages/
 assets/captions/**/drafts/
 assets/captions/**/final_raw.*
+
+# Generation reference plate, if restored locally. Not catalog content.
+assets/over-easy/plates/healthy_veiny.png
 
 # Unserved root images (not referenced by the live site).
 logo.png
