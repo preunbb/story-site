@@ -728,7 +728,7 @@ window.DATA_STORIES = [
     cover: "assets/covers/castration_appointment_at_the_kink_agency.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vSmRTiAPjYMYME6TkjqBo2WIALcx0zF8bwSBtoiAcpB29emdpneSkyBUzTQOmqxI8WW0F0EHiFLL1G9/pub",
-    audioUrl: "Castration Appointment at the Kink Agency.m4a",
+    audioUrl: "assets/audio/castration_appointment_at_the_kink_agency.m4a",
     characterIds: [],
     state: 2,
   },
@@ -1973,7 +1973,7 @@ window.DATA_STORIES = [
     brutalityRating: 3,
     summary:
       "College can be a tough adjustment period for some students. Bullying dynamics from high school can often carry over. OverEasy has partnered with campus shops to sell stylish and fashionable OneNut cups for the young men too unwise to defend themselves from former high school bullies.",
-    cover: "assets/covers/12_slap/lowblow_tober_12_slap_cover_v59.jpg",
+    cover: "assets/covers/lowblow_tober_12_slap_cover_v59.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vQn-8fEFDvZIRTP9kwbq7OIE7GyZIdgqH3LwcyESIPR6ogTT0grGtKLkitCVV29mV_xhRRSLtzoSCgI/pub",
     characterIds: ["monique", "michael"],
