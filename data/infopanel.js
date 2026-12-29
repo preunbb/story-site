@@ -646,7 +646,7 @@ window.DATA_INFOPANEL = {
     },
     {
       storyId: 59,
-      text: "Student at [[char:the_gym]]. Knees [[char:lee]], [[char:ben]], [[char:lucas]], and [[char:chad]], and knees brother [[char:steven]]'s empty groin. Films [[char:serena]] helping [[char:steven]] in [[story:59]].",
+      text: "Classmates with [[char:alyssa]], [[char:andrea]], [[char:ben]], [[char:chad]], [[char:lee]], and [[char:lucas]] in [[char:the_gym]] in [[story:59]].",
     },
   ],
   ross: [
