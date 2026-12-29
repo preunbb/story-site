@@ -36,7 +36,14 @@ var BEREAVEMENT_PURCHASE_PARTS = [
 window.DATA_ANDREA_LUCAS_FULL = {
   id: "andrea-lucas-full",
   title: "Andrea and Lucas",
-  cover: "assets/covers/andrea_and_lucas_combined_v1.png",
+  cover: "assets/covers/andrea_and_lucas.png",
+  chapterShares: [
+    {
+      chapter: 9,
+      cover: "assets/covers/andrea_and_lucas_part_2_cover_eve_abby_kay_v1.png",
+      title: "Andrea and Lucas — Chapter 8: Cherry Pop!",
+    },
+  ],
   access: "password",
   storyCiphertext: "assets/stories/andrea-and-lucas.enc.json",
   passwordGateHash:
@@ -1615,7 +1622,7 @@ window.DATA_STORIES = [
     fullLengthNovel: true,
     title: "Andrea and Lucas",
     brutalityRating: 6,
-    cover: "assets/covers/andrea_and_lucas_combined_v1.png",
+    cover: "assets/covers/andrea_and_lucas.png",
     summary:
       'She\'s a thicc goth dommy mommy who takes self defense classes. He\'s a religiously repressed genius nerd with a rare hyperspermia disorder. She\'s got a roommate who does pranks for social media, and a sister who works as a urological surgeon. He\'s got a stepmom who\'s part of an insane femdom cult that he barely escaped from intact. Hijinx ensure. Balls get popped. On their third date at the Cherry Pop! concert, Lucas learns exactly what a "mush pit entails", while Tamara deals with her incompetent new medical intern. Afterwards, Andrea shows him a new way to submit to her. And when Lucas has a sudden involuntary "family" reunion, it\'s up to Izzie, Andrea and Tamara to save him from the clutches of the brutal Church of the Broken Tree.',
     subtitle: "My first 'premium' story, exclusively for sale.",
@@ -1652,6 +1659,13 @@ window.DATA_STORIES = [
     previewRead: {
       md: "assets/stories/62-preview.md",
     },
+    chapterShares: [
+      {
+        chapter: 3,
+        cover: "assets/covers/andrea_and_lucas_part_2_cover_eve_abby_kay_v1.png",
+        title: "Andrea and Lucas — Chapter 8: Cherry Pop!",
+      },
+    ],
     scenes: [
       {
         path: "assets/scenes/andrea_and_lucas/izzie_and_sterilizer.png",

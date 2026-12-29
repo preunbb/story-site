@@ -16,7 +16,6 @@ __pycache__/
 # Local-only archives / working files — not part of the live site.
 assets/obsolete/
 assets/bad/
-assets/social/
 assets/captions/tocaption/
 assets/caption_inserts/
 assets/captions/_inserts/
