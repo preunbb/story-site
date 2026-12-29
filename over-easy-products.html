@@ -49,14 +49,16 @@
             aria-label="Product category"
           ></select>
         </label>
-        <nav class="oe-tabs" id="oe-tabs" aria-label="Product categories">
-          <div class="oe-tabs__inner" id="oe-tabs-inner"></div>
+        <div class="oe-tabs-wrap">
+          <nav class="oe-tabs" id="oe-tabs" aria-label="Product categories">
+            <div class="oe-tabs__inner" id="oe-tabs-inner"></div>
+          </nav>
           <span
             class="oe-tabs__indicator"
             id="oe-tabs-indicator"
             aria-hidden="true"
           ></span>
-        </nav>
+        </div>
       </div>
     </header>
 
@@ -151,6 +153,7 @@
           brand.footerNote;
 
         const tabsEl = document.getElementById("oe-tabs");
+        const tabsWrap = tabsEl.parentElement;
         const tabsInner = document.getElementById("oe-tabs-inner");
         const tabsIndicator = document.getElementById("oe-tabs-indicator");
         const categorySelect = document.getElementById("oe-category-select");
@@ -187,9 +190,11 @@
         function updateTabIndicator() {
           const activeBtn = tabsInner.querySelector(".oe-tab--active");
           if (!activeBtn || !tabsIndicator) return;
-          const left =
-            activeBtn.offsetLeft + tabsInner.offsetLeft - tabsEl.scrollLeft;
-          tabsIndicator.style.width = activeBtn.offsetWidth + "px";
+          const label = activeBtn.querySelector(".oe-tab__label") || activeBtn;
+          const wrapRect = tabsWrap.getBoundingClientRect();
+          const labelRect = label.getBoundingClientRect();
+          const left = labelRect.left - wrapRect.left;
+          tabsIndicator.style.width = Math.max(0, labelRect.width) + "px";
           tabsIndicator.style.transform = "translateX(" + left + "px)";
         }
 

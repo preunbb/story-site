@@ -167,8 +167,11 @@ img {
   background: var(--oe-white);
 }
 
-.oe-tabs {
+.oe-tabs-wrap {
   position: relative;
+}
+
+.oe-tabs {
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
@@ -238,20 +241,14 @@ img {
   position: absolute;
   left: 0;
   bottom: 0;
+  width: 0;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--oe-yolk) 18%,
-    var(--oe-yolk) 82%,
-    transparent 100%
-  );
-  border-radius: 999px;
+  background: var(--oe-yolk);
+  border-radius: 1px;
   pointer-events: none;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 18px rgba(245, 166, 35, 0.45);
 }
 
 /* Catalog */
@@ -885,7 +882,7 @@ body.scene-lightbox-open {
     display: block;
   }
 
-  .oe-tabs {
+  .oe-tabs-wrap {
     display: none;
   }
 
