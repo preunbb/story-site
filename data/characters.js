@@ -385,7 +385,7 @@ window.DATA_CHARACTERS = [
     name: "Nikita",
     gender: "F",
     testiclesKilled: 2,
-    bio: "Intern and personal assistant. Smart, attractive; has fantasies she's never shared with anyone.",
+    bio: "She's kept her dark fantasies for years, but her manager at her summer internship is just too hot. Nikita can't stop thinking about taking his manhood.",
     profilePictures: ["assets/characters/nikita_internship_v6.jpg"],
   },
   {
