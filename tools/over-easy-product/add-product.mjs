@@ -66,7 +66,6 @@ const starterCatalogEntry = {
   image: imageRelative,
   tagline: copy.tagline,
   description: copy.description,
-  features: copy.features,
   badge: existingProduct?.badge ?? hints.badge ?? "Hardware",
   newArrival: existingProduct?.newArrival ?? true,
 };

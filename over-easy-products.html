@@ -509,7 +509,7 @@
               ? '<p class="oe-card__tagline">' + escapeHtml(p.tagline) + "</p>"
               : "") +
             '<p class="oe-card__desc">' +
-            escapeHtml(p.description) +
+            escapeHtml(p.description).replace(/\n/g, "<br>") +
             "</p>" +
             '<div class="oe-card__footer">' +
             footerParts.join("") +

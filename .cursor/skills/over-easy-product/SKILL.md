@@ -52,7 +52,7 @@ Contains: `imagePrompt`, `assetFilename`, `referenceAssets`, `productSpecs`, `ex
 
 ## Step 3 — Edit catalog copy
 
-Edit **`over-easy-products/products.js`** for tagline, description, and features.
+Edit **`oe-catalog/products.js`** for tagline and description. Do **not** add a `features` list on new products unless the user asks for one.
 
 For **new** products, `draft.json` may include `starterCatalogEntry` — tweak in `products.js` before `--apply`.
 
@@ -81,5 +81,6 @@ npm run oe-product -- "<Product Name>" --apply
 
 - Put Izzie/Abby/Lucas/etc. or skit/rite events in catalog copy
 - Paste story sentences into tagline/description/features
+- Add a `features` list on new products unless the user asks for one
 - Overwrite images without new version suffix
 - Maintain copy in draft files — `products.js` only

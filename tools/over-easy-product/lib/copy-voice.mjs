@@ -103,19 +103,10 @@ export function buildMarketingCopy({ slug, hints, specs, existingProduct }) {
     packaging: `${displayName} — for when the night went well for you and shouldn't leave a legacy for anyone else. Patented formula; surprisingly gentle where you need it.`,
   };
 
-  const defaultFeatures = [
-    "Canonical Over Easy raw-egg pictogram branding",
-    "Designed for confident everyday carry",
-    ...specs.slice(0, 4),
-  ];
-
   return {
     tagline: taglines[kind] ?? taglines.device,
     description: descriptions[kind] ?? descriptions.device,
-    features: defaultFeatures.length > 2 ? defaultFeatures : [
-      "Canonical Over Easy raw-egg pictogram branding",
-      "Edit features in oe-catalog/products.js",
-    ],
+    features: [],
   };
 }
 

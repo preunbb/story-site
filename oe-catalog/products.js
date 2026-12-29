@@ -37,6 +37,26 @@ window.OVER_EASY_CATALOG = {
 
   products: [
     {
+      id: "nevermore-lastshots",
+      category: "fashion",
+      newArrival: true,
+      purchaseUrl: "../#story/63/read",
+      name: "Nevermore™ LastShots Pendant",
+      model: "OET-NMLS-1",
+      image:
+        "assets/over-easy/scenes/nevermore-keepsakes/overeasy_nevermore_lastshots_pendant_cleavage_v5.jpg",
+      images: [
+        {
+          path: "assets/over-easy/scenes/nevermore-keepsakes/overeasy_nevermore_lastshots_pendant_cleavage_v5.jpg",
+          caption:
+            "Opal from across the room. The remains of his bloodline, up close.",
+        },
+      ],
+      tagline: "One last contribution from a most precious pair of gems.",
+      description:
+        "An elegant vial to capture his final orgasm before you remove his testicles.\nIf purchasing as a companion piece to your KeepSakes, make sure to fill the 'setting' with his 'gem' before having him clipped and dipped.",
+    },
+    {
       id: "pharmaceuticals",
       category: "pharmaceuticals",
       newArrival: true,
@@ -924,7 +944,6 @@ window.OVER_EASY_CATALOG = {
     {
       id: "invertcage",
       category: "sex-toys",
-      newArrival: true,
       purchaseUrl: "../#story/49/read",
       name: "CockCrusher™ Inverted Chastity Cage",
       model: "OET-IC-XS",
