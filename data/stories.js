@@ -574,7 +574,7 @@ window.DATA_STORIES = [
     title: "The Internship",
     summary:
       "Nikita is an intern and personal assistant to her married boss, Mr. Wester. She has some very unusual fantasies. He accidentally discovers the erotica she reads.",
-    cover: "assets/covers/the_internship.jpg",
+    cover: "assets/covers/the_internship_cover_v11.jpg",
     amazonUrl:
       "https://www.amazon.com/Three-Ballbusting-Short-Stories-Castrated-ebook/dp/B07X3LZJ55",
     driveUrl:
@@ -2077,7 +2077,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 42862,
+    wordCount: 42886,
     title: "Self Defense",
     brutalityRating: 3,
     summary:

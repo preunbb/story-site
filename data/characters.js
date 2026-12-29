@@ -386,7 +386,7 @@ window.DATA_CHARACTERS = [
     gender: "F",
     testiclesKilled: 2,
     bio: "Intern and personal assistant. Smart, attractive; has fantasies she's never shared with anyone.",
-    profilePictures: ["assets/characters/nikita.jpg"],
+    profilePictures: ["assets/characters/nikita_internship_v6.jpg"],
   },
   {
     id: "cole",
