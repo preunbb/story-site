@@ -2091,7 +2091,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 43521,
+    wordCount: 43525,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -2155,7 +2155,7 @@ window.DATA_STORIES = [
         cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
         title: "Self Defense — Chapter 4: Sparring",
         description:
-          "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
+          "The girls finally put their lessons to practical use! Alyssa faces off with Lucas, the one-nut; Kaitlin takes Steven and Lee (with barely a functional pair between them), and Andrea and Chad duke it out.",
       },
     ],
   },
