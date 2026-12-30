@@ -221,7 +221,7 @@ window.DATA_STORIES = [
   {
     id: 5,
     order: 530,
-    wordCount: 4650,
+    wordCount: 4649,
     title: "The Ballbusting Arena 1: Battle Royale",
     summary:
       "Britt has her first day in the ring. Published on Amazon as part of a collection.",
@@ -285,7 +285,7 @@ window.DATA_STORIES = [
   {
     id: 6,
     order: 240,
-    wordCount: 2266,
+    wordCount: 2265,
     title: "A Healthy Relationship",
     summary:
       "Rachel finally has a boyfriend who shares her kink. They try some roleplay in a physics lecture. Published on Amazon as 'Busted under the Desk'.",
@@ -315,7 +315,7 @@ window.DATA_STORIES = [
   {
     id: 8,
     order: 300,
-    wordCount: 5091,
+    wordCount: 5092,
     brutalityRating: 3,
     title: "Club Fight",
     summary:
@@ -353,7 +353,7 @@ window.DATA_STORIES = [
   {
     id: 9,
     order: 310,
-    wordCount: 1897,
+    wordCount: 1896,
     brutalityRating: 3,
     title: "Commitment",
     summary:
@@ -432,7 +432,7 @@ window.DATA_STORIES = [
   {
     id: 15,
     order: 540,
-    wordCount: 3746,
+    wordCount: 3758,
     brutalityRating: 3,
     title: "The Ballbusting Arena 2: Sofia's Choice",
     summary:
@@ -477,7 +477,7 @@ window.DATA_STORIES = [
   {
     id: 14,
     order: 550,
-    wordCount: 6155,
+    wordCount: 6156,
     title: "The Ballbusting Arena 3: Retired",
     summary:
       "Fiona takes Brad to her old arena for a VIP night. Club rules apply; they watch Sofia and Amy in the ring. Published on Amazon as part of a collection.",
@@ -526,7 +526,7 @@ window.DATA_STORIES = [
   {
     id: 16,
     order: 560,
-    wordCount: 4343,
+    wordCount: 4341,
     brutalityRating: 4,
     title: "The Ballbusting Arena 4: Last Minute",
     summary:
@@ -576,7 +576,7 @@ window.DATA_STORIES = [
   {
     id: 17,
     order: 600,
-    wordCount: 3312,
+    wordCount: 3311,
     brutalityRating: 3,
     title: "The Internship",
     summary:
@@ -648,7 +648,7 @@ window.DATA_STORIES = [
   {
     id: 20,
     order: 180,
-    wordCount: 25524,
+    wordCount: 25520,
     title: "School Bully",
     brutalityRating: 5,
     summary:
@@ -792,7 +792,7 @@ window.DATA_STORIES = [
   {
     id: 25,
     order: 340,
-    wordCount: 20100,
+    wordCount: 20098,
     title: "Friendzoned",
     brutalityRating: 5,
     summary:
@@ -878,7 +878,7 @@ window.DATA_STORIES = [
   {
     id: 27,
     order: 380,
-    wordCount: 9169,
+    wordCount: 9159,
     title: "Living with Ballbusting Witches",
     brutalityRating: 3,
     summary:
@@ -981,7 +981,7 @@ window.DATA_STORIES = [
   {
     id: 30,
     order: 460,
-    wordCount: 6420,
+    wordCount: 6417,
     title: "Postop",
     brutalityRating: 3,
     summary:
@@ -1056,7 +1056,7 @@ window.DATA_STORIES = [
   {
     id: 32,
     order: 400,
-    wordCount: 2665,
+    wordCount: 2664,
     title: "Nash Equilibrium",
     brutalityRating: 5,
     summary:
@@ -1132,7 +1132,7 @@ window.DATA_STORIES = [
   {
     id: 36,
     order: 450,
-    wordCount: 8016,
+    wordCount: 8019,
     title: "Paperwork",
     brutalityRating: 5,
     summary:
@@ -1177,7 +1177,7 @@ window.DATA_STORIES = [
   {
     id: 37,
     order: 470,
-    wordCount: 1376,
+    wordCount: 1378,
     title: "Prank Gone Wrong",
     brutalityRating: 3,
     summary:
@@ -1423,7 +1423,7 @@ window.DATA_STORIES = [
   {
     id: 44,
     order: 320,
-    wordCount: 3701,
+    wordCount: 3697,
     title: "Courtroom Wedding",
     summary:
       "Mal'ko and Taviri are excited to get married, but the insanity of the Red Dragon marital industrial complex is offputting. They opt for a simple, quick courtroom wedding.",
@@ -1459,7 +1459,7 @@ window.DATA_STORIES = [
   {
     id: 45,
     order: 480,
-    wordCount: 3673,
+    wordCount: 3667,
     title: "Courtroom Wedding (Human Edition)",
     summary: "Human version of Courtroom Wedding.",
     cover: "assets/covers/courtroom_human.png",
@@ -1752,7 +1752,7 @@ window.DATA_STORIES = [
   {
     id: 48,
     order: 50,
-    wordCount: 37985,
+    wordCount: 37981,
     title: "Quality Control",
     brutalityRating: 5,
     cover: "assets/covers/quality_control_cover_v1.jpg",
@@ -2091,7 +2091,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 43476,
+    wordCount: 43521,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -2149,7 +2149,7 @@ window.DATA_STORIES = [
   {
     id: 60,
     order: 30,
-    wordCount: 27128,
+    wordCount: 27129,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:

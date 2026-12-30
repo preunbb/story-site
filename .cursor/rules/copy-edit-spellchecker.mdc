@@ -27,14 +27,14 @@ Treat these as intentional words, not misspellings. Do not normalize them to gen
 ## Style preferences (flag or fix when copy-editing)
 
 - **OverEasy** — always the closed compound *OverEasy* (one word, capital O and E). Never *Over Easy*, *over easy*, or *overeasy* in prose, summaries, bios, or catalog copy. (Product *logo wordmark* may still show spaced OVER EASY on hardware art; running text still uses *OverEasy*.)
-- **step-sister** — prefer hyphenated *step-sister* over *stepsister* or *step sister*.
+- **Stepfamily terms** — always write these as one word (stepsister, stepmom, stepson, stepbrother, stepfamily, etc.). Treat hyphenated forms as spelling errors.
 - **okay** — prefer *okay* over *ok*.
 - **liquify** — prefer *liquify* over *liquefy*.
 - **Church** — prefer capitalized *Church* over *church* when referring to the cult/organization (e.g. Church of the Broken Tree).
 - **Goddess** — prefer capitalized *Goddess* over *goddess* when referring to the cult deity.
 - **mom / Mom** — prefer lowercase *mom* in mid-sentence; capitalize *Mom* at the start of a sentence. Do not flag mom/Mom consistency otherwise.
 - **Unhyphenated compounds** — when a closed compound exists as a standard word (e.g. *nonbeliever*, *stepbrother*), prefer it over a hyphenated variant. Keep hyphens the author already wrote when they prevent a misreading.
-- **Hyphenation** — leave ordinary open compounds and phrasal verbs as written when both forms are readable. Do **not** add hyphens just because a dictionary lists a compounded form. Valid as written: *dry heave*, *dry heaved*, *riled up*, *full on*, *stock still*. Flag hyphenation only for listed preferences such as *step-sister*, or when the open form would be misread.
+- **Hyphenation** — leave ordinary open compounds and phrasal verbs as written when both forms are readable. Do **not** add hyphens just because a dictionary lists a compounded form. Valid as written: *dry heave*, *dry heaved*, *riled up*, *full on*, *stock still*. Flag hyphenation only for listed preferences such as stepfamily terms, or when the open form would be misread.
 - **Numbers ≤ 10** — spell out (*one* … *ten*) instead of digits (*1* … *10*) in prose. Digits are fine for ages, dates, times, measurements, and other contexts where numerals are standard.
 - **Mixed digit/word numbers** — flag forms like *25.six*. Use a consistent numeral (*25.6*) or spell the whole number out.
 
