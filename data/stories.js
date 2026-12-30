@@ -2152,7 +2152,7 @@ window.DATA_STORIES = [
       },
       {
         chapter: 4,
-        cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
+        cover: "assets/covers/self_defense_ch04_cover_v12_andrea_chad_kick.png",
         title: "Self Defense — Chapter 4: Sparring",
         description:
           "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
