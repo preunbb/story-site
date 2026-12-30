@@ -2099,6 +2099,44 @@ window.DATA_STORIES = [
     cover: "assets/covers/self_defense_cover_v24.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vSLu1Ryq-TXULrx1qTeuFPCXfkab5JYWMPRFSXIv8OEZGW32NcQkhzC-PUuq-3WwXdBJrodE9o1-aLF/pub",
+    scenes: [
+      {
+        path: "assets/scenes/self_defense/ch04_alyssa_lucas_knee_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_alyssa_lucas_landing_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_alyssa_lucas_landing_v2.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_alyssa_lucas_overhead_draft_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_alyssa_lucas_overhead_v2.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_andrea_chad_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_bell_inset_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_kaitlin_lee_steven_pincer_v1.png",
+        caption: "lorem ipsum",
+      },
+      {
+        path: "assets/scenes/self_defense/ch04_kaitlin_steven_v1.png",
+        caption: "lorem ipsum",
+      },
+    ],
     characterIds: [
       "ben",
       "lee",
@@ -2152,7 +2190,7 @@ window.DATA_STORIES = [
       },
       {
         chapter: 4,
-        cover: "assets/covers/self_defense_ch04_cover_v13_andrea_chad_kick.png",
+        cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
         title: "Self Defense — Chapter 4: Sparring",
         description:
           "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
