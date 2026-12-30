@@ -387,7 +387,7 @@ window.DATA_STORIES = [
   {
     id: 11,
     order: 260,
-    wordCount: 5699,
+    wordCount: 5691,
     brutalityRating: 5,
     title: "Melody's First Time",
     summary:
@@ -526,7 +526,7 @@ window.DATA_STORIES = [
   {
     id: 16,
     order: 560,
-    wordCount: 4342,
+    wordCount: 4343,
     brutalityRating: 4,
     title: "The Ballbusting Arena 4: Last Minute",
     summary:
@@ -576,7 +576,7 @@ window.DATA_STORIES = [
   {
     id: 17,
     order: 600,
-    wordCount: 3317,
+    wordCount: 3319,
     brutalityRating: 3,
     title: "The Internship",
     summary:
@@ -599,7 +599,7 @@ window.DATA_STORIES = [
   {
     id: 18,
     order: 580,
-    wordCount: 1845,
+    wordCount: 1849,
     brutalityRating: 3,
     title: "The Cult",
     summary:
@@ -648,7 +648,7 @@ window.DATA_STORIES = [
   {
     id: 20,
     order: 180,
-    wordCount: 25526,
+    wordCount: 25524,
     title: "School Bully",
     brutalityRating: 5,
     summary:
@@ -715,7 +715,7 @@ window.DATA_STORIES = [
   {
     id: 21,
     order: 220,
-    wordCount: 2390,
+    wordCount: 2385,
     title: "Relief",
     brutalityRating: 1,
     summary:
@@ -792,7 +792,7 @@ window.DATA_STORIES = [
   {
     id: 25,
     order: 340,
-    wordCount: 20092,
+    wordCount: 20100,
     title: "Friendzoned",
     brutalityRating: 5,
     summary:
@@ -1099,7 +1099,7 @@ window.DATA_STORIES = [
   {
     id: 34,
     order: 420,
-    wordCount: 3420,
+    wordCount: 3419,
     title: "No Nut Narrator: Squeeze",
     brutalityRating: 1,
     summary: "Day 3 of No Nut November. Steve just wants to get home.",
@@ -1752,7 +1752,7 @@ window.DATA_STORIES = [
   {
     id: 48,
     order: 50,
-    wordCount: 37930,
+    wordCount: 37985,
     title: "Quality Control",
     brutalityRating: 5,
     cover: "assets/covers/quality_control_cover_v1.jpg",
@@ -2091,7 +2091,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 42886,
+    wordCount: 43473,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
@@ -2258,7 +2258,7 @@ window.DATA_STORIES = [
   {
     id: 63,
     order: 10,
-    wordCount: 2726,
+    wordCount: 2725,
     title: "Unsown Seeds, Fallen Timber",
     brutalityRating: 5,
     summary:
