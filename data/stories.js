@@ -221,7 +221,7 @@ window.DATA_STORIES = [
   {
     id: 5,
     order: 530,
-    wordCount: 4647,
+    wordCount: 4649,
     title: "The Ballbusting Arena 1: Battle Royale",
     summary:
       "Britt has her first day in the ring. Published on Amazon as part of a collection.",
@@ -315,7 +315,7 @@ window.DATA_STORIES = [
   {
     id: 8,
     order: 300,
-    wordCount: 5083,
+    wordCount: 5091,
     brutalityRating: 3,
     title: "Club Fight",
     summary:
@@ -404,7 +404,7 @@ window.DATA_STORIES = [
   {
     id: 12,
     order: 440,
-    wordCount: 2873,
+    wordCount: 2872,
     brutalityRating: 4,
     title: "One Night Stand",
     summary:
@@ -418,7 +418,7 @@ window.DATA_STORIES = [
   {
     id: 13,
     order: 350,
-    wordCount: 5058,
+    wordCount: 5060,
     brutalityRating: 3,
     title: "Her Proposal",
     summary:
@@ -648,7 +648,7 @@ window.DATA_STORIES = [
   {
     id: 20,
     order: 180,
-    wordCount: 25525,
+    wordCount: 25526,
     title: "School Bully",
     brutalityRating: 5,
     summary:
@@ -746,7 +746,7 @@ window.DATA_STORIES = [
   {
     id: 23,
     order: 290,
-    wordCount: 2277,
+    wordCount: 2280,
     title: "Castration Appointment at the Kink Agency",
     brutalityRating: 3,
     summary:
@@ -764,7 +764,7 @@ window.DATA_STORIES = [
   {
     id: 24,
     order: 330,
-    wordCount: 3786,
+    wordCount: 3781,
     title: "Food for Thot",
     brutalityRating: 4,
     summary:
@@ -839,7 +839,7 @@ window.DATA_STORIES = [
   {
     id: 26,
     order: 390,
-    wordCount: 10516,
+    wordCount: 10515,
     title: "Busted by the Babysitter",
     brutalityRating: 4,
     summary:
@@ -878,7 +878,7 @@ window.DATA_STORIES = [
   {
     id: 27,
     order: 380,
-    wordCount: 9173,
+    wordCount: 9169,
     title: "Living with Ballbusting Witches",
     brutalityRating: 3,
     summary:
@@ -1099,7 +1099,7 @@ window.DATA_STORIES = [
   {
     id: 34,
     order: 420,
-    wordCount: 3424,
+    wordCount: 3420,
     title: "No Nut Narrator: Squeeze",
     brutalityRating: 1,
     summary: "Day 3 of No Nut November. Steve just wants to get home.",
@@ -1115,7 +1115,7 @@ window.DATA_STORIES = [
   {
     id: 35,
     order: 410,
-    wordCount: 896,
+    wordCount: 897,
     title: "No Nut Narrator: Ass",
     brutalityRating: 1,
     summary:
@@ -1337,7 +1337,7 @@ window.DATA_STORIES = [
   {
     id: 42,
     order: 190,
-    wordCount: 10007,
+    wordCount: 10017,
     title: "The Ballbusting Arena 6: Natalie Enters the Ring",
     brutalityRating: 4,
     cover: "assets/covers/arena_6.png",
@@ -1423,7 +1423,7 @@ window.DATA_STORIES = [
   {
     id: 44,
     order: 320,
-    wordCount: 3702,
+    wordCount: 3701,
     title: "Courtroom Wedding",
     summary:
       "Mal'ko and Taviri are excited to get married, but the insanity of the Red Dragon marital industrial complex is offputting. They opt for a simple, quick courtroom wedding.",
@@ -1474,7 +1474,7 @@ window.DATA_STORIES = [
   {
     id: 46,
     order: 500,
-    wordCount: 12845,
+    wordCount: 12848,
     title: "Melody Seduces a Virgin",
     summary:
       "Melody's castration kink is back in full force, ever since her son lost his balls. She's been craving a chance to explore her awakened urges, and the nervous, virginal Ryan is just the guy to help her.",
@@ -1931,7 +1931,7 @@ window.DATA_STORIES = [
   {
     id: 51,
     order: 130,
-    wordCount: 1430,
+    wordCount: 1437,
     title: "Lowblowtober 7: Fall",
     brutalityRating: 3,
     summary: "Leo and Izzie go climbing.",
@@ -1984,7 +1984,7 @@ window.DATA_STORIES = [
   {
     id: 54,
     order: 100,
-    wordCount: 2453,
+    wordCount: 2450,
     title: "Lowblowtober 10: Balls",
     brutalityRating: 3,
     summary:
@@ -2054,7 +2054,7 @@ window.DATA_STORIES = [
   {
     id: 57,
     order: 70,
-    wordCount: 2739,
+    wordCount: 2740,
     title: "Lowblowtober 13: Knee",
     brutalityRating: 3,
     summary:
@@ -2077,7 +2077,7 @@ window.DATA_STORIES = [
   {
     id: 58,
     order: 60,
-    wordCount: 15017,
+    wordCount: 15022,
     title: "Lowblowtober Collection",
     summary: "See #lowblowtober2026 on Twitter!",
     summaryUrl: "https://x.com/Barf_on_Squid/status/2095124787605442582",
@@ -2149,7 +2149,7 @@ window.DATA_STORIES = [
   {
     id: 60,
     order: 30,
-    wordCount: 27111,
+    wordCount: 27128,
     title: "Mother Knows Best",
     brutalityRating: 4,
     summary:
@@ -2258,7 +2258,7 @@ window.DATA_STORIES = [
   {
     id: 63,
     order: 10,
-    wordCount: 2729,
+    wordCount: 2726,
     title: "Unsown Seeds, Fallen Timber",
     brutalityRating: 5,
     summary:
