@@ -6082,7 +6082,7 @@ html.ai-images-off .story-card {
   background: transparent;
   border-bottom: var(--rule);
 }
-.story-card:hover .story-card-title { color: #ff8590; }
+html:not(.ai-images-off) .story-card:hover .story-card-title { color: #ff8590; }
 html.ai-images-off .story-card-body {
   flex-flow: row wrap;
   align-items: center;

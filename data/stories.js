@@ -1857,7 +1857,7 @@ window.DATA_STORIES = [
     order: 150,
     wordCount: 26211,
     title: "Bereavement Counseling",
-    brutalityRating: 1,
+    brutalityRating: 3,
     summary:
       "Dr. Karen sees a new patient dealing with a particularly sensitive injury.",
     cover: "assets/covers/bereavement.png",
@@ -2099,44 +2099,6 @@ window.DATA_STORIES = [
     cover: "assets/covers/self_defense_cover_v24.jpg",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vSLu1Ryq-TXULrx1qTeuFPCXfkab5JYWMPRFSXIv8OEZGW32NcQkhzC-PUuq-3WwXdBJrodE9o1-aLF/pub",
-    scenes: [
-      {
-        path: "assets/scenes/self_defense/ch04_alyssa_lucas_knee_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_alyssa_lucas_landing_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_alyssa_lucas_landing_v2.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_alyssa_lucas_overhead_draft_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_alyssa_lucas_overhead_v2.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_andrea_chad_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_bell_inset_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_kaitlin_lee_steven_pincer_v1.png",
-        caption: "lorem ipsum",
-      },
-      {
-        path: "assets/scenes/self_defense/ch04_kaitlin_steven_v1.png",
-        caption: "lorem ipsum",
-      },
-    ],
     characterIds: [
       "ben",
       "lee",
@@ -2296,7 +2258,7 @@ window.DATA_STORIES = [
     order: 20,
     wordCount: 588,
     title: "Andrea's New Jewelry",
-    brutalityRating: 3,
+    brutalityRating: 1,
     summary: "Andrea gets new jewelry.",
     cover: "assets/covers/andrea_new_jewelry_cover_v2.jpg",
     driveUrl:
@@ -2311,7 +2273,7 @@ window.DATA_STORIES = [
     order: 10,
     wordCount: 2725,
     title: "Unsown Seeds, Fallen Timber",
-    brutalityRating: 5,
+    brutalityRating: 1,
     summary:
       "Months ago, you asked Mrs. Boutwell to help you with your distracting libido, and your testicles are now floating in a jar in her desk. But she's noticed you're still having issues concentrating in class.",
     subtitle: "Commissioned by anon",
