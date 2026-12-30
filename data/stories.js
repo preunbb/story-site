@@ -221,7 +221,7 @@ window.DATA_STORIES = [
   {
     id: 5,
     order: 530,
-    wordCount: 4649,
+    wordCount: 4650,
     title: "The Ballbusting Arena 1: Battle Royale",
     summary:
       "Britt has her first day in the ring. Published on Amazon as part of a collection.",
@@ -477,7 +477,7 @@ window.DATA_STORIES = [
   {
     id: 14,
     order: 550,
-    wordCount: 6153,
+    wordCount: 6155,
     title: "The Ballbusting Arena 3: Retired",
     summary:
       "Fiona takes Brad to her old arena for a VIP night. Club rules apply; they watch Sofia and Amy in the ring. Published on Amazon as part of a collection.",
@@ -576,7 +576,7 @@ window.DATA_STORIES = [
   {
     id: 17,
     order: 600,
-    wordCount: 3319,
+    wordCount: 3312,
     brutalityRating: 3,
     title: "The Internship",
     summary:
@@ -1099,7 +1099,7 @@ window.DATA_STORIES = [
   {
     id: 34,
     order: 420,
-    wordCount: 3419,
+    wordCount: 3422,
     title: "No Nut Narrator: Squeeze",
     brutalityRating: 1,
     summary: "Day 3 of No Nut November. Steve just wants to get home.",
@@ -1337,7 +1337,7 @@ window.DATA_STORIES = [
   {
     id: 42,
     order: 190,
-    wordCount: 10017,
+    wordCount: 10021,
     title: "The Ballbusting Arena 6: Natalie Enters the Ring",
     brutalityRating: 4,
     cover: "assets/covers/arena_6.png",
@@ -2091,7 +2091,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 43473,
+    wordCount: 43476,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
