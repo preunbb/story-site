@@ -2112,7 +2112,8 @@ window.DATA_STORIES = [
     ],
     state: 3,
     releaseDate: "2026-11-12",
-    chaptersToPublish: 3,
+    chaptersToPublish: 4,
+    featureLatestChapter: true,
     chapterReleases: [
       {
         chapter: 1,
@@ -2129,6 +2130,11 @@ window.DATA_STORIES = [
         title: "Chapter 3: Seven Testicles, Seven Days",
         releaseDate: "2026-11-20",
       },
+      {
+        chapter: 4,
+        title: "Chapter 4: Sparring",
+        releaseDate: "2026-12-30",
+      },
     ],
     chapterShares: [
       {
@@ -2143,6 +2149,13 @@ window.DATA_STORIES = [
         cover: "assets/covers/self_defense_ch03_outside_gym_pastiche_v4.jpg",
         title: "Self Defense — Chapter 3: Seven Testicles, Seven Days",
         description: "Rigorous education has lasting effects.",
+      },
+      {
+        chapter: 4,
+        cover: "assets/covers/self_defense_ch04_cover_v8_alyssa_squeeze_lucas.jpg",
+        title: "Self Defense — Chapter 4: Sparring",
+        description:
+          "The class spars for real. Alyssa draws Lucas, and Andrea asks for Chad.",
       },
     ],
   },

@@ -2463,7 +2463,18 @@
         return true;
       })
       .sort(compareStoriesByLastUpdated)
-      .slice(0, CATALOG_NEWEST_LIMIT);
+      .slice(0, CATALOG_NEWEST_LIMIT)
+      .map(function (story) {
+        if (!story.featureLatestChapter) return story;
+        var chapter = story.chaptersToPublish;
+        var share = storyChapterShareConfig(story, chapter);
+        if (!share) return story;
+        return Object.assign({}, story, {
+          title: story.title + " Chapter " + chapter,
+          cover: share.cover || story.cover,
+          catalogChapter: chapter,
+        });
+      });
   }
 
   function createStoriesGrid(list) {
