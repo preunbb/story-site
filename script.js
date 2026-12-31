@@ -2634,8 +2634,7 @@
       width: entry.width,
       height: entry.height,
       path: "assets/captions/" + slug + "/" + media,
-      wide: entry.wide || !!entry.narrowMedia,
-      narrowPath: entry.narrowMedia && "assets/captions/" + slug + "/" + entry.narrowMedia,
+      wide: entry.wide,
       caption: "",
       alt: humanizeCaptionSlug(slug),
       graphicWarning: graphicWarning,
@@ -2712,10 +2711,6 @@
       escapeHtml(item.alt || item.caption || "Caption image") +
       '" class="scene-img" loading="lazy">';
     if (item.wide) fig.classList.add("caption-wide");
-    if (item.narrowPath) {
-      mediaHtml = '<picture><source media="(max-width: 55.99rem)" srcset="' +
-        escapeHtml(item.narrowPath) + '">' + mediaHtml + '</picture>';
-    }
     if (item.graphicWarning) {
       fig.classList.add("scene-figure--graphic-warning");
       fig.setAttribute("title", "Click to reveal graphic content");

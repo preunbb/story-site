@@ -154,15 +154,10 @@ npm run caption-columns -- photo.jpg left.png right.png --out-dir ./exports
 The command respects camera orientation and keeps the complete photo at its
 native dimensions. Only the caption panels scale, in proportion.
 
-| Output | Layout | Gallery field |
-| --- | --- | --- |
-| `columns_v1.png` | Left panel, photo, right panel, all the same height | `media` |
-| `stacked_v1.png` | Left panel above the photo, right panel below, all the same width | `narrowMedia` |
-
-Omit `--out-dir` to save beside the photo. Each run uses the next version
-number available above both sets of files. The command prints the paths and
-dimensions and leaves the gallery unchanged. When adding the pair to
-`data/captions.js`, use the desktop file's width and height.
+Each run saves one versioned file such as `columns_v1.png`. Use this same
+image on every screen size. Omit `--out-dir` to save beside the photo.
+The command prints the filename and dimensions. Register them in
+`data/captions.js` with `media`, `width`, `height`, and `wide: true`.
 
 ## Triptych compositing
 

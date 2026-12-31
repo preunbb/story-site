@@ -12,7 +12,7 @@ window.DATA_CAPTIONS = [
     title: "Life as a Half-man",
     captions: [
       { slug: "after-kick", media: "final_v2.png", width: 1440, height: 884 },
-      { slug: "guess", media: "final_v2.png", width: 1640, height: 939 },
+      { slug: "guess", media: "columns_v3.png", wide: true, width: 1736, height: 939 },
       { slug: "bully", media: "columns_v2.png", width: 1496, height: 797, wide: true },
       { slug: "squeeze", media: "final_v2.png", width: 2160, height: 1280 },
       { slug: "bentoverbigtits", media: "final_v2.png", width: 1640, height: 1003 },
