@@ -53,8 +53,8 @@ window.DATA_CAPTIONS = [
   {
     title: "Self-Defense with Mom",
     captions: [
-      { slug: "mommy-next-day", media: "final_v2.png", width: 2538, height: 2048 },
-      { slug: "mommy-next-day-2", media: "final_v2.png", width: 2553, height: 2048 },
+      { slug: "mommy-next-day", media: "columns_v2.png", width: 3936, height: 2048, wide: true },
+      { slug: "mommy-next-day-2", media: "columns_v2.png", width: 3936, height: 2048, wide: true },
     ],
   },
   {
