@@ -1783,6 +1783,12 @@
         );
       }
     }
+    function appendStores(links) {
+      if (links.length) {
+        buttons.push('<div class="story-card-stores">' + links.join("") + "</div>");
+      }
+    }
+
     if (story.purchaseParts && story.purchaseParts.length >= 2) {
       for (var pbi = 0; pbi < story.purchaseParts.length; pbi++) {
         var buyPart = story.purchaseParts[pbi];
@@ -1790,11 +1796,12 @@
           typeof buyPart.part === "number" && !isNaN(buyPart.part)
             ? buyPart.part
             : pbi + 1;
+        var pair = [];
         if (buyPart.amazonUrl) {
-          buttons.push(
+          pair.push(
             storyTextListActionButton({
               href: buyPart.amazonUrl,
-              label: "Buy part " + partNum + " on Amazon",
+              label: "Buy part\u00a0" + partNum + " on\u00a0Amazon",
               variant: "amazon",
               external: true,
               tooltip: buyPart.kofiUrl ? KOFI_PREFERENCE_TOOLTIP : null,
@@ -1802,20 +1809,22 @@
           );
         }
         if (buyPart.kofiUrl) {
-          buttons.push(
+          pair.push(
             storyTextListActionButton({
               href: buyPart.kofiUrl,
-              label: "Buy part " + partNum + " on Ko-fi",
+              label: "Buy part\u00a0" + partNum + " on\u00a0Ko‑fi",
               variant: "kofi",
               external: true,
             }),
           );
         }
+        appendStores(pair);
       }
     } else {
+      var stores = [];
       var amazonUrl = storyCatalogAmazonUrl(story);
       if (amazonUrl) {
-        buttons.push(
+        stores.push(
           storyTextListActionButton({
             href: amazonUrl,
             label: "Buy on Amazon",
@@ -1827,7 +1836,7 @@
       }
       var kofiUrl = storyCatalogKofiUrl(story);
       if (kofiUrl) {
-        buttons.push(
+        stores.push(
           storyTextListActionButton({
             href: kofiUrl,
             label: "Buy on Ko-fi",
@@ -1836,6 +1845,7 @@
           }),
         );
       }
+      appendStores(stores);
     }
     if (!buttons.length) return "";
     return '<div class="story-card-actions">' + buttons.join("") + "</div>";
@@ -6940,7 +6950,7 @@
     "music",
     "connections",
     "about",
-    "other-authors",
+    "other-creators",
   ];
 
   function localDistRatingsEnabled() {
@@ -7012,9 +7022,9 @@
     } else if (name === "music") {
       lazyTabPanelsDone.music = true;
       renderMusicPanel();
-    } else if (name === "other-authors") {
-      lazyTabPanelsDone["other-authors"] = true;
-      renderOtherAuthors(pendingOtherAuthors);
+    } else if (name === "other-creators") {
+      lazyTabPanelsDone["other-creators"] = true;
+      renderOtherCreators(pendingOtherAuthors);
     }
   }
 
@@ -7130,6 +7140,7 @@
       return p.length > 0;
     });
     var first = parts[0] || "";
+    if (first === "other-authors") first = "other-creators";
     var queryChar = connectionsCharacterFromQuery();
     if (first === "character" && parts[1]) {
       return { tab: "characters", characterId: parts[1] };
@@ -9604,34 +9615,46 @@
     }
   }
 
-  function renderOtherAuthors(otherAuthors) {
-    var root = byId("other-authors-root");
-    if (!root || !otherAuthors || !otherAuthors.length) return;
-    root.innerHTML = "";
-    otherAuthors.forEach(function (group) {
-      var type = group.type;
-      var authors = group.authors || [];
-      if (!type || !authors.length) return;
-      var h2 = document.createElement("h2");
-      var section = document.createElement("section");
-      h2.className = "other-authors-subtitle";
-      h2.textContent = type;
-      section.appendChild(h2);
-      var ul = document.createElement("ul");
-      ul.className = "other-authors-list";
-      authors.forEach(function (author) {
-        var li = document.createElement("li");
-        var a = document.createElement("a");
-        a.href = author.link || "#";
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = author.name || "";
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-      section.appendChild(ul);
-      root.appendChild(section);
+  function renderOtherCreators(authorGroups) {
+    var authors = byId("authors-root");
+    var artists = byId("artists-root");
+    if (!authors || !artists) return;
+    authors.replaceChildren();
+    artists.replaceChildren();
+    authorGroups.forEach(function (group) {
+      appendCreatorGroup(authors, group.type, group.authors);
     });
+
+    var profiles = new Map();
+    fanart.forEach(function (item) {
+      if (item.artistUrl && item.credit) {
+        profiles.set(item.artistUrl, { name: "@" + item.credit, link: item.artistUrl });
+      }
+    });
+    appendCreatorGroup(artists, "Twitter / X", Array.from(profiles.values()));
+  }
+
+  function appendCreatorGroup(root, title, creators) {
+    if (!title || !creators || !creators.length) return;
+    var section = document.createElement("section");
+    var heading = document.createElement("h3");
+    heading.className = "creator-subtitle";
+    heading.textContent = title;
+    section.appendChild(heading);
+    var ul = document.createElement("ul");
+    ul.className = "creator-list";
+    creators.forEach(function (creator) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = creator.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = creator.name;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    section.appendChild(ul);
+    root.appendChild(section);
   }
 
   function mergeAndreaScenesIntoStoriesList(list) {

@@ -187,13 +187,13 @@
               >Fanart</a
             >
             <a
-              href="#other-authors"
+              href="#other-creators"
               class="tab"
-              data-tab="other-authors"
+              data-tab="other-creators"
               role="menuitem"
-              aria-label="Other authors"
-              ><span class="tab-text-full">Other authors</span
-              ><span class="tab-text-short" aria-hidden="true">Authors</span></a
+              aria-label="Other creators"
+              ><span class="tab-text-full">Other creators</span
+              ><span class="tab-text-short" aria-hidden="true">Creators</span></a
             >
             <a
               href="#ratings"
@@ -718,11 +718,16 @@
         <div id="music-root" class="music-root"></div>
       </section>
 
-      <section id="panel-other-authors" class="panel">
-        <h1>Other authors</h1>
-        <div class="other-authors-grid" id="other-authors-root">
-          <!-- Filled by script from data/otherAuthors.js -->
-        </div>
+      <section id="panel-other-creators" class="panel">
+        <h1>Other creators</h1>
+        <section>
+          <h2>Authors</h2>
+          <div class="creator-grid" id="authors-root"></div>
+        </section>
+        <section>
+          <h2>Artists</h2>
+          <div class="creator-grid" id="artists-root"></div>
+        </section>
       </section>
     </main>
 

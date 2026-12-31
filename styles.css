@@ -393,7 +393,7 @@ html:not(.ai-images-off) .ai-images-toggle-label--tiles {
 .tab[data-tab="about"] {
   order: 10;
 }
-.tab[data-tab="other-authors"] {
+.tab[data-tab="other-creators"] {
   order: 11;
 }
 
@@ -1283,28 +1283,52 @@ html.ai-images-off .story-card-action--download:hover {
   background: rgba(192, 16, 24, 0.08);
 }
 
-html.ai-images-off .story-card-action--kofi,
-html.ai-images-off .story-card-action--amazon {
-  color: #fff;
-  background: var(--support);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 2px 8px rgba(192, 16, 24, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+html.ai-images-off .story-card-stores {
+  display: flex;
+  gap: .5rem;
 }
 
-html.ai-images-off .story-card-action--kofi:hover,
-html.ai-images-off .story-card-action--amazon:hover {
-  color: #fff;
-  background: var(--support-hover);
-  box-shadow:
-    0 4px 14px rgba(227, 28, 38, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+html.ai-images-off .story-card-stores .story-card-action {
+  background: transparent;
+  border: 1px solid #853345;
+  color: #efb3bb;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .065em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  transition: background-color .18s, border-color .18s, color .18s;
 }
 
-html.ai-images-off .story-card-action--kofi:focus-visible,
-html.ai-images-off .story-card-action--amazon:focus-visible {
-  outline-color: var(--support-hover);
+html.ai-images-off .story-card-stores .story-card-action:is(:hover, :focus-visible) {
+  background: #60162a66;
+  border-color: #ff6476;
+  color: var(--ink);
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  html.ai-images-off .story-card-stores {
+    flex-basis: 100%;
+  }
+
+  html.ai-images-off .story-card-stores .story-card-action {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: calc(50% - .25rem);
+    min-height: 44px;
+    padding: .4rem .25rem;
+    gap: .25rem;
+    height: auto;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 359px) {
+  html.ai-images-off .story-card-stores .story-card-action {
+    letter-spacing: .025em;
+    font-size: .69rem;
+  }
 }
 
 html.ai-images-off .story-card-action--soon,
@@ -3127,32 +3151,42 @@ body.tab-connections .connections-sidebar.has-character .connections-detail {
   -webkit-overflow-scrolling: touch;
 }
 
-#panel-other-authors {
+#panel-other-creators {
   max-width: 61rem;
   margin-inline: auto;
 }
 
-.other-authors-grid {
+#panel-other-creators > section + section {
+  margin-top: 2rem;
+}
+
+#panel-other-creators h2 {
+  margin: 0 0 .85rem;
+  font: italic 2rem/1.1 var(--display);
+  letter-spacing: -.035em;
+}
+
+.creator-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem clamp(2rem, 6vw, 5rem);
 }
 
-.other-authors-subtitle {
+.creator-subtitle {
   margin: 0 0 .25rem;
 }
 
-.other-authors-list {
+.creator-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.other-authors-list li + li {
+.creator-list li + li {
   border-top: var(--rule);
 }
 
-.other-authors-list a {
+.creator-list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3164,19 +3198,19 @@ body.tab-connections .connections-sidebar.has-character .connections-detail {
   overflow-wrap: anywhere;
 }
 
-.other-authors-list a::after {
+.creator-list a::after {
   content: "↗" / "";
   color: var(--ink-muted);
   font: 1.15rem/1 system-ui, sans-serif;
 }
 
-.other-authors-list a:is(:hover, :focus-visible),
-.other-authors-list a:is(:hover, :focus-visible)::after {
+.creator-list a:is(:hover, :focus-visible),
+.creator-list a:is(:hover, :focus-visible)::after {
   color: #ff8590;
 }
 
 @media (max-width: 45rem) {
-  .other-authors-grid {
+  .creator-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.35rem;
   }
@@ -5857,7 +5891,7 @@ html.ai-images-off .stories-catalog-section {
   border: 0;
   border-radius: 0;
 }
-.other-authors-subtitle,
+.creator-subtitle,
 .characters-section-title,
 .characters-story-title,
 .content .stories-catalog-section-title,
@@ -5873,7 +5907,7 @@ html.ai-images-off .stories-catalog-section-title {
   text-transform: uppercase;
   color: #ff6273;
 }
-.other-authors-subtitle::after,
+.creator-subtitle::after,
 .characters-section-title::after,
 .characters-story-title::after,
 .stories-catalog-section-title::after {

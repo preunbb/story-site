@@ -647,8 +647,10 @@ window.DATA_STORIES = [
     summary:
       "Robert's school bully Monique is exceptionally cruel to him. His mother, Melody, tries to help, but her own urges complicate matters, especially when she catches his fat-cocked friend masturbating in their bathroom and finds a new outlet for her dark desires.",
     cover: "assets/covers/school_bully_cover_v5_cast_stomp_punt.jpg",
-    amazonUrl:
-      "https://www.amazon.com/Ballbusted-School-Bully-Part-1-ebook/dp/B07X3NGYVZ",
+    purchaseParts: [
+      { part: 1, amazonUrl: "https://www.amazon.com/dp/B07X3NGYVZ" },
+      { part: 2, amazonUrl: "https://www.amazon.com/dp/B07X3P4LZR" },
+    ],
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vQf1mQ7QQv9z6iUH6DZRHEYn3XF_aURjfZukcC-Ibc5xRI0OpD4yU-5hfKvhGrQS1ADEOL5wptL1L1D/pub",
     characterIds: [
@@ -786,8 +788,10 @@ window.DATA_STORIES = [
     summary:
       "Alyssa's always been out of Jon's league, and he would do anything to change. So when she asks for a pair of testicles to relieve some stress on, he's too eager to assist. Will that be enough to get him a chance to date the girl of his dreams?",
     cover: "assets/covers/friendzoned_cover_study_hall_alyssa_jon_v1.png",
-    amazonUrl:
-      "https://www.amazon.com/Friendzoned-part-Losing-ball-dreams-ebook/dp/B07X1346G7",
+    purchaseParts: [
+      { part: 1, amazonUrl: "https://www.amazon.com/dp/B07X1346G7" },
+      { part: 2, amazonUrl: "https://www.amazon.com/dp/B07X47HCP2" },
+    ],
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vSas93kZnUArH8U_GUSKjn3vkVSgKdlcp44id_q0dcsv-J0eGTExnF5mpLsdwvh1kASg74ll7k1X412/pub",
     characterIds: [
@@ -1426,20 +1430,14 @@ window.DATA_STORIES = [
     brutalityRating: 2,
     scenes: [
       {
-        path: "assets/scenes/courtroom_wedding/ballprint_dragon_v9.png",
-        caption: "Mal'ko's ballprint pressed against the courtroom slacks.",
+        path: "assets/scenes/courtroom_wedding/waiting_room_v1.png",
+        caption:
+          "Taviri waits patiently for their number to be called. Malko tries not to dribble too much precum in anticipation.",
       },
       {
-        path: "assets/scenes/courtroom_wedding/ballprint_dragon_v8.png",
-        caption: "Same ballprint, wider angle.",
-      },
-      {
-        path: "assets/scenes/courtroom_wedding/ballprint_dragon_v7.png",
-        caption: "Same ballprint, tighter cut.",
-      },
-      {
-        path: "assets/scenes/courtroom_wedding/ballprint_dragon_v4_2d.png",
-        caption: "Earlier composition of the same shot.",
+        path: "assets/scenes/courtroom_wedding/popping_permit_v1.png",
+        caption:
+          "Red dragons don't have fingerprints, so they need to resort to a different method of identity verification. The map of testicular damage patterned onto every male scrotum is as unique as a snowflake, so Skarnians use ballprints intead. Paperwork can be a doozy!",
       },
     ],
   },
@@ -2156,6 +2154,7 @@ window.DATA_STORIES = [
     summary:
       "Nineteen-year-old Alf still lives at home, unemployed, and far too interested in his mother's work as an OnlyFans model. After a particularly humiliating incident, she finally has enough. Between his very painful operation with Nurse Amy, and the delicious cruelty of Professor Coqtiz at Turgid U, she hopes he'll manage to get himself under control...or risk getting a couple more much more devastating operations.",
     cover: "assets/covers/mother_knows_best_cover_v5.jpg",
+    amazonUrl: "https://www.amazon.com/dp/B0HVBSQTQ7",
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vT50vGJ6PioLhuOjvODf_eyzCMrY8MQ3WKp-vXIIRn7w6bIrrRTkXYj3IE1qYiTOaPYZKo3uvG9VMQj/pub",
     scenes: [
