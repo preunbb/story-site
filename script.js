@@ -1056,7 +1056,8 @@
       coverHtml =
         '<div class="story-reader-cover-wrap">' +
         imgHtml({
-          src: story.cover,
+          src: previewPath(story.cover),
+          fallbackSrc: story.cover,
           alt: story.title || "Cover",
           className: "story-reader-cover-img",
           placeholder: PLACEHOLDER_COVER,
@@ -2249,9 +2250,104 @@
     return html;
   }
 
+  // The catalog keeps original paths for zoom, downloads and old links.
+  function previewPath(src) {
+    var entry = (window.MEDIA_PREVIEWS || {})[src];
+    return entry ? entry[0] : src;
+  }
+
+  function playback(src, label, onFailure) {
+    var video = document.createElement("video");
+    video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+    video.setAttribute("aria-label", label);
+    video.onerror = onFailure;
+    video.src = src;
+    return video;
+  }
+
+  function startLoop(video) {
+    video.play().catch(function (err) {
+      if (err.name === "NotAllowedError") video.controls = true;
+    });
+  }
+
+  function releaseVideo(video) {
+    video.onerror = null;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.remove();
+  }
+
+  function loadGalleryImage(img) {
+    var original = img.dataset.original;
+    var src = previewPath(original);
+    delete img.dataset.original;
+    if (src.endsWith(".mp4")) {
+      var video = playback(src, img.alt, function () {
+        video.replaceWith(img);
+        releaseVideo(video);
+        img.src = original;
+      });
+      video.className = img.className;
+      video.width = img.width;
+      video.height = img.height;
+      video.style.aspectRatio = img.getAttribute("width") + "/" + img.getAttribute("height");
+      img.replaceWith(video);
+      startLoop(video);
+      return;
+    }
+    if (src !== original) img.onerror = function () {
+      img.onerror = null;
+      img.src = original;
+    };
+    img.src = src;
+  }
+
+  // Native lazy loading can start several screens of downloads behind a dialog.
+  var nearbyMedia = new Set();
+  function updateGalleryMedia() {
+    var blocked = document.body.classList.contains("scene-lightbox-open");
+    nearbyMedia.forEach(function (fig) {
+      var video = fig.querySelector("video");
+      if (video) {
+        if (blocked) video.pause();
+        else if (video.paused) startLoop(video);
+      }
+      if (blocked) return;
+      fig.querySelectorAll("img[data-original]").forEach(function (img) {
+        if (img.classList.contains("scene-img") && fig.matches(".scene-figure--graphic-warning:not(.is-revealed)")) return;
+        loadGalleryImage(img);
+      });
+    });
+  }
+
+  var galleryObserver = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var fig = entry.target;
+      if (entry.isIntersecting) nearbyMedia.add(fig);
+      else {
+        nearbyMedia.delete(fig);
+        var video = fig.querySelector("video");
+        if (video) video.pause();
+      }
+    });
+    updateGalleryMedia();
+  }, { rootMargin: "160px 0px" });
+
+  function observeGallery(root) {
+    root.querySelectorAll("figure").forEach(function (fig) {
+      if (galleryObserver) galleryObserver.observe(fig);
+      else nearbyMedia.add(fig);
+    });
+    if (!galleryObserver) updateGalleryMedia();
+  }
+
   function storyCoverImg(src, alt) {
     return imgHtml({
-      src: src || PLACEHOLDER_COVER,
+      src: previewPath(src) || PLACEHOLDER_COVER,
+      fallbackSrc: src,
+      extras: 'loading="lazy" decoding="async"',
       alt: alt,
       className: "story-cover",
       placeholder: PLACEHOLDER_COVER,
@@ -2575,20 +2671,27 @@
         fig.setAttribute("data-scene-index", String(sceneIndexInStory));
         sceneIndexInStory += 1;
         fig.innerHTML =
-          '<img src="' +
+          '<img data-original="' +
           escapeHtml(sc.path) +
           '" alt="' +
           escapeHtml(sc.caption || s.title || "Scene") +
-          '" class="scene-img" loading="lazy">' +
+          '" class="scene-img" decoding="async">' +
           '<figcaption class="scene-caption">' +
           escapeHtml(sc.caption || "") +
           "</figcaption>";
+        var preview = (window.MEDIA_PREVIEWS || {})[sc.path];
+        if (preview) {
+          fig.firstChild.width = preview[1];
+          fig.firstChild.height = preview[2];
+          fig.firstChild.style.aspectRatio = "auto " + preview[1] + "/" + preview[2];
+        }
         body.appendChild(fig);
       });
       section.appendChild(body);
       root.appendChild(section);
     });
     root.prepend(index);
+    observeGallery(root);
   }
 
   function humanizeCaptionSlug(slug) {
@@ -2705,11 +2808,11 @@
         "</figcaption>"
       : "";
     var mediaHtml =
-      '<img src="' +
+      '<img data-original="' +
       escapeHtml(item.path) +
       '" alt="' +
       escapeHtml(item.alt || item.caption || "Caption image") +
-      '" class="scene-img" loading="lazy">';
+      '" class="scene-img" decoding="async">';
     if (item.wide) fig.classList.add("caption-wide");
     if (item.graphicWarning) {
       fig.classList.add("scene-figure--graphic-warning");
@@ -2719,7 +2822,7 @@
         '<div class="caption-graphic-wrap">' +
         mediaHtml +
         '<button type="button" class="caption-graphic-cover" aria-label="Warning: graphically exposed testicles. Click to reveal.">' +
-        '<img src="' +
+        '<img data-original="' +
         escapeHtml(coverSrc) +
         '" alt="" class="caption-graphic-cover-img" draggable="false">' +
         '<span class="caption-graphic-cover-hint">Click to reveal</span>' +
@@ -2761,6 +2864,7 @@
       root.appendChild(section);
     });
     if (number > 1) root.prepend(index);
+    if (captionIndexForSlug(parseHash().captionSlug) < 0) observeGallery(root);
   }
 
   function musicTrackHtml(track, index) {
@@ -5833,6 +5937,7 @@
     }
     if (fig.classList.contains("is-revealed")) return false;
     fig.classList.add("is-revealed");
+    updateGalleryMedia();
     fig.setAttribute("title", "Click to enlarge");
     var cover = fig.querySelector(".caption-graphic-cover");
     if (cover) cover.setAttribute("aria-hidden", "true");
@@ -5899,7 +6004,7 @@
   function captionFigureTarget(fig) {
     if (!fig) return null;
     var img = fig.querySelector && fig.querySelector(".scene-img");
-    if (!img || !img.getAttribute("src")) return null;
+    if (!img) return null;
     var idxRaw = fig.getAttribute("data-caption-index");
     if (idxRaw == null) return null;
     var idx = parseInt(idxRaw, 10);
@@ -5984,6 +6089,12 @@
     sceneLightbox.setAttribute("aria-hidden", on ? "false" : "true");
     sceneLightbox.classList.toggle("open", on);
     document.body.classList.toggle("scene-lightbox-open", on);
+    if (!on) {
+      clearLightboxVideo();
+      var gallery = byId("captions-list");
+      if (gallery) observeGallery(gallery);
+    }
+    updateGalleryMedia();
     if (!on && sceneLightboxReturnFocus && sceneLightboxReturnFocus.focus) {
       try {
         sceneLightboxReturnFocus.focus();
@@ -6045,6 +6156,15 @@
     }
   }
 
+  function clearLightboxVideo() {
+    if (!sceneLightboxImgWrap) return;
+    var video = sceneLightboxImgWrap.querySelector("video");
+    if (video) releaseVideo(video);
+    sceneLightboxImg.style.display = "";
+    var download = byId("scene-original-gif");
+    if (download) download.hidden = true;
+  }
+
   function applySceneLightboxSlide() {
     if (!sceneLightboxImg || !sceneLightboxSlides.length) return;
     var slide = sceneLightboxSlides[sceneLightboxIndex];
@@ -6063,14 +6183,33 @@
         }
       };
     }
-    sceneLightboxImg.src = slide.path;
-    sceneLightboxImg.alt = slide.alt || "";
-    if (
-      sceneLightboxImgWrap &&
-      sceneLightboxImg.complete &&
-      sceneLightboxImg.naturalWidth > 0
-    ) {
-      sceneLightboxImgWrap.classList.remove("is-loading");
+    clearLightboxVideo();
+    function showOriginal() {
+      sceneLightboxImg.fetchPriority = "high";
+      sceneLightboxImg.alt = slide.alt || "";
+      sceneLightboxImg.src = slide.path;
+      if (sceneLightboxImgWrap && sceneLightboxImg.complete && sceneLightboxImg.naturalWidth) {
+        sceneLightboxImgWrap.classList.remove("is-loading");
+      }
+    }
+    var src = previewPath(slide.path);
+    if (src.endsWith(".mp4")) {
+      sceneLightboxImg.style.display = "none";
+      sceneLightboxImg.removeAttribute("src");
+      var video = playback(src, slide.alt, function () {
+        if (loadTok !== sceneLightboxLoadToken) return;
+        clearLightboxVideo();
+        showOriginal();
+      });
+      video.className = "scene-lightbox-img";
+      video.onloadeddata = sceneLightboxImg.onload;
+      sceneLightboxImgWrap.appendChild(video);
+      var link = byId("scene-original-gif");
+      link.href = slide.path;
+      link.hidden = false;
+      startLoop(video);
+    } else {
+      showOriginal();
     }
     var capTrim = slide.caption != null ? String(slide.caption).trim() : "";
     if (sceneLightboxPanel) {
@@ -6167,7 +6306,7 @@
   function sceneFigureTarget(fig) {
     if (!fig) return null;
     var img = fig.querySelector && fig.querySelector(".scene-img");
-    if (!img || !img.getAttribute("src")) return null;
+    if (!img) return null;
     var sid = fig.getAttribute("data-story-id");
     var idxRaw = fig.getAttribute("data-scene-index");
     if (sid == null || idxRaw == null) return null;
@@ -7984,7 +8123,7 @@
     return (
       '<figure class="story-reader-scene story-reader-scene--cover">' +
       '<img src="' +
-      escapeHtml(cfg.cover) +
+      escapeHtml(previewPath(cfg.cover)) +
       '" alt="' +
       escapeHtml(alt) +
       '" class="scene-img" loading="lazy">' +
@@ -8014,7 +8153,7 @@
       match.index +
       '">' +
       '<img src="' +
-      escapeHtml(sc.path) +
+      escapeHtml(previewPath(sc.path)) +
       '" alt="' +
       escapeHtml(sc.caption || story.title || "Scene") +
       '" class="scene-img" loading="lazy">' +
@@ -9302,7 +9441,8 @@
         coverHtml =
           '<div class="flyout-story-cover-wrap">' +
           imgHtml({
-            src: story.cover,
+            src: previewPath(story.cover),
+            fallbackSrc: story.cover,
             alt: story.title || "Cover",
             className: "flyout-story-cover-img",
             placeholder: PLACEHOLDER_COVER,
