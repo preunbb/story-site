@@ -2628,7 +2628,7 @@
     var link = document.createElement("a");
     link.href = "#" + tab + "/" + slug;
     link.innerHTML = "<span>" + label + "</span>" + escapeHtml(title);
-    index.appendChild(link);
+    if (index) index.appendChild(link);
     var section = document.createElement("section");
     section.id = tab + "-collection-" + slug;
     section.innerHTML =
@@ -2737,7 +2737,6 @@
       width: entry.width,
       height: entry.height,
       path: "assets/captions/" + slug + "/" + media,
-      wide: entry.wide,
       caption: "",
       alt: humanizeCaptionSlug(slug),
       graphicWarning: graphicWarning,
@@ -2813,7 +2812,7 @@
       '" alt="' +
       escapeHtml(item.alt || item.caption || "Caption image") +
       '" class="scene-img" decoding="async">';
-    if (item.wide) fig.classList.add("caption-wide");
+    fig.setAttribute("aria-label", item.alt || "Open caption");
     if (item.graphicWarning) {
       fig.classList.add("scene-figure--graphic-warning");
       fig.setAttribute("title", "Click to reveal graphic content");
@@ -2849,21 +2848,75 @@
       return;
     }
 
-    var index = createCollectionIndex("Caption collections");
+    var toolbar = document.createElement("div");
+    toolbar.className = "caption-toolbar";
+    var jump = document.createElement("select");
+    jump.setAttribute("aria-label", "Jump to a caption collection");
+    jump.add(new Option("All collections (" + captionSections.length + ")", ""));
+    toolbar.appendChild(jump);
+    var count = document.createElement("span");
+    count.textContent = captions.length + " captions";
+    toolbar.appendChild(count);
+    var modes = document.createElement("div");
+    modes.className = "caption-modes";
+    modes.setAttribute("role", "group");
+    modes.setAttribute("aria-label", "Caption layout");
+    function setMode(mode) {
+      root.classList.toggle("captions-large", mode === "large");
+      modes.querySelectorAll("button").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.value === mode));
+      });
+    }
+    ["Grid", "Large"].forEach(function (name) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.value = name.toLowerCase();
+      button.textContent = name;
+      button.onclick = function () {
+        setMode(button.value);
+        try { localStorage.setItem("captionLayout", button.value); } catch (_) {}
+      };
+      modes.appendChild(button);
+    });
+    toolbar.appendChild(modes);
+    root.appendChild(toolbar);
+    setMode("grid");
+    try { setMode(localStorage.getItem("captionLayout")); } catch (_) {}
+    jump.onchange = function () {
+      var section = byId(jump.value);
+      if (!section) return;
+      section.focus({ preventScroll: true });
+      scrollToCollection(section);
+      jump.selectedIndex = 0;
+    };
+
     var number = 0;
     captionSections.forEach(function (sec) {
       var section = sec.title
-        ? createCollectionSection(index, "captions", slugifyCaptionSection(sec.title), sec.title, ++number)
+        ? createCollectionSection(null, "captions", slugifyCaptionSection(sec.title), sec.title, ++number)
         : document.createElement("section");
       var body = document.createElement("div");
       body.className = "captions-section-body";
+      if (sec.title) {
+        jump.add(new Option(sec.title + " (" + sec.items.length + ")", section.id));
+        section.tabIndex = -1;
+        var back = section.querySelector("header a");
+        back.textContent = "Top ↑";
+        back.setAttribute("aria-label", "Back to caption collections");
+        back.onclick = function (e) {
+          e.preventDefault();
+          replaceCaptionsHash("");
+          window.scrollTo(0, 0);
+          jump.focus({ preventScroll: true });
+        };
+      }
+      if (sec.items.length === 1) section.classList.add("caption-single");
       sec.items.forEach(function (item) {
         body.appendChild(buildCaptionFigure(item));
       });
       section.appendChild(body);
       root.appendChild(section);
     });
-    if (number > 1) root.prepend(index);
     if (captionIndexForSlug(parseHash().captionSlug) < 0) observeGallery(root);
   }
 
