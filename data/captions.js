@@ -5,6 +5,18 @@
 // Shared warning-cover art lives in assets/captions/_shared/.
 window.DATA_CAPTIONS = [
   {
+    title: "Take a Deep Breath",
+    captions: [{ slug: "take-a-deep-breath", media: "columns_v1.png", width: 6536, height: 3648, wide: true }],
+  },
+  {
+    title: "KA-RUNCH!",
+    captions: [{ slug: "ka-runch", media: "columns_v1.gif", width: 1228, height: 710, wide: true }],
+  },
+  {
+    title: "Cut, Cut, Cut!",
+    captions: [{ slug: "cut-cut-cut", media: "columns_v3.png", width: 1636, height: 853, wide: true }],
+  },
+  {
     title: "I'm So Proud of You!",
     captions: [{ slug: "proud-of-you", media: "final_v2.png", width: 1350, height: 1800 }],
   },
