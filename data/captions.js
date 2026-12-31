@@ -1,60 +1,73 @@
 // Caption gallery — sections of folder names under assets/captions/
-// (each folder needs final.png or final.gif).
+// Set media to the published filename and dimensions to its intrinsic size.
 // For animated outputs use: { slug: "folder-name", media: "final.gif" }
 // Graphic-warning covers: { slug: "...", graphicWarning: true }
 // Shared warning-cover art lives in assets/captions/_shared/.
 window.DATA_CAPTIONS = [
   {
+    title: "I'm So Proud of You!",
+    captions: [{ slug: "proud-of-you", media: "final_v2.png", width: 1350, height: 1800 }],
+  },
+  {
     title: "Life as a Half-man",
     captions: [
-      "after-kick",
-      "guess",
-      "bully",
-      "squeeze",
-      "bentoverbigtits",
-      "goingdown",
-      "bestie",
-      "dhl-back-kick",
-      "back-from-hospital",
-      "please",
+      { slug: "after-kick", media: "final_v2.png", width: 1440, height: 884 },
+      { slug: "guess", media: "final_v2.png", width: 1640, height: 939 },
+      { slug: "bully", media: "final.png", width: 1440, height: 797 },
+      { slug: "squeeze", media: "final_v2.png", width: 2160, height: 1280 },
+      { slug: "bentoverbigtits", media: "final_v2.png", width: 1640, height: 1003 },
+      { slug: "goingdown", media: "final_v2.png", width: 1440, height: 853 },
+      { slug: "bestie", media: "columns_v1.png", width: 2280, height: 1710, narrowMedia: "typography_v2.png" },
+      { slug: "dhl-back-kick", media: "columns_v1.png", width: 2462, height: 1280, narrowMedia: "stacked_v1.png" },
+      { slug: "back-from-hospital", media: "final_v2.png", width: 1440, height: 794 },
+      { slug: "please", media: "final_v2.png", width: 1940, height: 987 },
     ],
   },
   {
     title: "Introduction to Masculine Perils",
-    captions: ["abby-gonadal-class-meme", "abby-gonadal-lesson-green"],
+    captions: [
+      { slug: "abby-gonadal-class-meme", media: "final_v2.png", width: 2552, height: 1024 },
+      { slug: "abby-gonadal-lesson-green", media: "final_v2.png", width: 2556, height: 1024 },
+    ],
   },
   {
     title: "Nevermore Keepsakes",
     captions: [
-      "nevermore-keepsakes-dinner-1",
-      "nevermore-keepsakes-dinner-2",
-      "mei-earrings-1",
+      { slug: "nevermore-keepsakes-dinner-1", media: "final_v2.png", width: 2544, height: 1024 },
+      { slug: "nevermore-keepsakes-dinner-2", media: "final_v2.png", width: 2532, height: 1024 },
+      { slug: "mei-earrings-1", media: "final_v2.png", width: 1714, height: 1524 },
     ],
   },
   {
     title: "Self-Defense with Mom",
-    captions: ["mommy-next-day", "mommy-next-day-2"],
+    captions: [
+      { slug: "mommy-next-day", media: "final_v2.png", width: 2538, height: 2048 },
+      { slug: "mommy-next-day-2", media: "final_v2.png", width: 2553, height: 2048 },
+    ],
   },
   {
     title: "Hospital Prank, from Testy",
-    captions: ["surgery-accident-1", "surgery-accident-2"],
+    captions: [
+      { slug: "surgery-accident-1", media: "final_v2.png", width: 2141, height: 768 },
+      { slug: "surgery-accident-2", media: "final_v2.png", width: 2115, height: 768 },
+    ],
   },
   {
     title: "Yvette's First Day on the Job",
     captions: [
       {
-        slug: "andrea-nurse-bruised-squeeze-diptych",
+        slug: "andrea-nurse-bruised-squeeze-diptych", media: "final_v2.png", width: 2220, height: 1754,
         graphicWarning: true,
       },
-      { slug: "yvette-kick", graphicWarning: true },
-      { slug: "yvette-scalpel", graphicWarning: true },
+      { slug: "yvette-kick", media: "final_v2.png", width: 3082, height: 2048, graphicWarning: true },
+      { slug: "yvette-scalpel", media: "final_v2.png", width: 3082, height: 2048, graphicWarning: true },
     ],
   },
   {
     title: "Unfortunate Accident",
     captions: [
       {
-        slug: "medical-consult",
+        slug: "medical-consult", media: "final_v2.png", width: 1536, height: 1788,
         graphicWarning: true,
         graphicWarningCover:
           "assets/captions/_shared/graphic_warning_cover_square_v1.png",

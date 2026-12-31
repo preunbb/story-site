@@ -1,9 +1,6 @@
 # Image caption bars
 
-Adds caption bars around a source image. Bar background matches the approximate
-center color of the source; text is black on light bars and white on dark bars
-(luminance threshold 0.4 — black more often than a mid-gray split). Body copy
-uses a sensual readable serif (Hoefler Text when available).
+All caption panels use black serif text on white, including animated captions and quad layouts.
 
 ## Directory layout
 
@@ -11,10 +8,10 @@ Point the tool at a folder containing:
 
 | File | Required |
 |------|----------|
-| One source image (`.png`, `.jpg`, etc.) | yes — any filename **except** `final.*` |
+| One source image (`.png`, `.jpg`, etc.) | yes — any filename **except** `final.*` and numbered outputs like `final_v2.png` |
 | `caption.txt` | yes — two labelled sections (see below) |
 
-The tool writes `final.png` into the same directory, or `final.gif` when the source is an animated GIF.
+The tool writes `final.png` into the same directory, or `final.gif` when the source is an animated GIF. Existing outputs are preserved. Subsequent runs write `final_v2.png`, `final_v3.png`, etc. Set the gallery entry’s `media` field to the new filename and update its `width` and `height` to reserve space while loading.
 
 Published caption projects live at `assets/captions/<slug>/` with `final.png` (or `final.gif`) and `caption.txt`. Shared gallery covers live in `assets/captions/_shared/`. Older caption text belongs in `assets/captions/<slug>/drafts/`. Source images waiting to be captioned go in `assets/captions/tocaption/`.
 
@@ -38,24 +35,14 @@ Second caption block.
 ```
 
 Set a fixed bar width (in pixels) on the label line — bar height still matches the image.
-Optionally force text color with `white` or `black` (default: auto from background luminance):
+Legacy `white` and `black` labels still parse, but text always prints black.
 
 ```
 left:400px
 First caption block.
 
-right:200px:black
+right:200px
 Second caption block.
-```
-
-```
-right:800px:white
-Light bar? Force white text anyway.
-```
-
-```
-caption:black
-Quad caption with forced black text.
 ```
 
 Vertical top/bottom bars — use `top:` and `bottom:` (same `NNNpx` syntax sets bar height):
@@ -154,6 +141,28 @@ python3 tools/image-caption/caption.py assets/captions/mommy-next-day/
 Requires Python 3 with [Pillow](https://pypi.org/project/pillow/) (`pip install Pillow`).
 
 To show a caption on the site, add its folder name to `data/captions.js`. The gallery loads `assets/captions/<folder>/final.png` by default. Animated outputs use `final.gif` — register them as `{ slug: "folder-name", media: "final.gif" }`.
+
+## Prepared caption columns
+
+With Python 3 and Pillow installed, pass a standalone photo and two separate
+caption images in reading order. Each input should be a still image.
+
+```bash
+npm run caption-columns -- photo.jpg left.png right.png --out-dir ./exports
+```
+
+The command respects camera orientation and keeps the complete photo at its
+native dimensions. Only the caption panels scale, in proportion.
+
+| Output | Layout | Gallery field |
+| --- | --- | --- |
+| `columns_v1.png` | Left panel, photo, right panel, all the same height | `media` |
+| `stacked_v1.png` | Left panel above the photo, right panel below, all the same width | `narrowMedia` |
+
+Omit `--out-dir` to save beside the photo. Each run uses the next version
+number available above both sets of files. The command prints the paths and
+dimensions and leaves the gallery unchanged. When adding the pair to
+`data/captions.js`, use the desktop file's width and height.
 
 ## Triptych compositing
 

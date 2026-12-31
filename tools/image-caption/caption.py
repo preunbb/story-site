@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Add caption bars to an image.
 
-Bar background uses the approximate center color of the source image;
-text is black or white for contrast. Body copy uses a readable sensual serif.
+All text panels use black type on white.
 """
 
 from __future__ import annotations
@@ -36,8 +35,8 @@ MIN_BAR_PX = 72
 MEASURE_SLACK = 4
 # Combined top+bottom caption height may not exceed this fraction of image height.
 MAX_CAPTION_TO_IMAGE_RATIO = 0.75
-# Relative luminance above this → black text; otherwise white.
-LIGHT_BG_LUMINANCE = 0.4
+PAPER = (255, 255, 255)
+INK = "black"
 PARA_BREAK = object()
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 # Sensual-but-readable serifs first; each entry is (path, face_index).
@@ -508,7 +507,7 @@ def draw_inline_line(
     slot_height: int,
     *,
     asset_only: bool = False,
-    fill: str = "white",
+    fill: str = INK,
 ) -> None:
     x, y = xy
     prev: InlineToken | None = None
@@ -564,52 +563,6 @@ def paired_italic_font(font: ImageFont.ImageFont) -> ImageFont.ImageFont:
     return load_italic_font(getattr(font, "size", 12))
 
 
-def relative_luminance(rgb: tuple[int, int, int]) -> float:
-    def channel(c: int) -> float:
-        x = c / 255.0
-        return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
-
-    r, g, b = rgb
-    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
-
-
-def text_fill_for_background(bg: tuple[int, int, int]) -> str:
-    return "black" if relative_luminance(bg) >= LIGHT_BG_LUMINANCE else "white"
-
-
-def average_background_color(
-    image: Image.Image, *, center_fraction: float = 0.22
-) -> tuple[int, int, int]:
-    """Approximate bar color from the center region of the source image."""
-    from PIL import ImageStat
-
-    rgb = image.convert("RGB")
-    w, h = rgb.size
-    if w < 2 or h < 2:
-        return (0, 0, 0)
-
-    cw = max(1, int(w * center_fraction))
-    ch = max(1, int(h * center_fraction))
-    left = max(0, (w - cw) // 2)
-    top = max(0, (h - ch) // 2)
-    center = rgb.crop((left, top, left + cw, top + ch))
-    med = ImageStat.Stat(center).median
-    return (int(med[0]), int(med[1]), int(med[2]))
-
-
-def average_images_background(
-    images: list[Image.Image],
-) -> tuple[int, int, int]:
-    if not images:
-        return (0, 0, 0)
-    colors = [average_background_color(img) for img in images]
-    n = len(colors)
-    return (
-        sum(c[0] for c in colors) // n,
-        sum(c[1] for c in colors) // n,
-        sum(c[2] for c in colors) // n,
-    )
-
 def parse_markup_segments(text: str) -> list[tuple[str, bool]]:
     if "*" not in text:
         return [(text, False)]
@@ -643,7 +596,7 @@ def draw_markup_text(
     font: ImageFont.ImageFont,
     italic_font: ImageFont.ImageFont,
     *,
-    fill: str = "white",
+    fill: str = INK,
 ) -> None:
     x, y = xy
     for segment, is_italic in parse_markup_segments(text):
@@ -755,7 +708,7 @@ def draw_centered_text(
     lines: list[str | object],
     font: ImageFont.ImageFont,
     *,
-    fill: str = "white",
+    fill: str = INK,
 ) -> None:
     left, top, right, bottom = box
     inner = (left + PADDING, top + PADDING, right - PADDING, bottom - PADDING)
@@ -1095,14 +1048,13 @@ def compose_quad(
     caption_text: str,
     *,
     reference_size: tuple[int, int],
-    caption_fill: str | None = None,
 ) -> Image.Image:
     """2×2 grid: three images plus caption text in the bottom-right quadrant."""
     panel_w, panel_h = panel_geometry(reference_size, 3)
     canvas = compose_quad_images(image1, image2, image3, panel_w, panel_h)
-    bar_bg = average_images_background([image1, image2, image3])
-    text_fill = resolve_text_fill(bar_bg, caption_fill)
-    # Fill caption quadrant with matched background before drawing text.
+    bar_bg = PAPER
+    text_fill = INK
+    # Fill caption quadrant with white before drawing text.
     draw = ImageDraw.Draw(canvas)
     draw.rectangle(
         (panel_w, panel_h, panel_w * 2 - 1, panel_h * 2 - 1),
@@ -1162,8 +1114,6 @@ class HorizontalLayout:
     left_lines: list[str | object]
     right_font: ImageFont.ImageFont
     right_lines: list[str | object]
-    left_fill: str | None = None
-    right_fill: str | None = None
 
 
 @dataclass(frozen=True)
@@ -1174,16 +1124,6 @@ class VerticalLayout:
     top_lines: list[str | object]
     bottom_font: ImageFont.ImageFont
     bottom_lines: list[str | object]
-    top_fill: str | None = None
-    bottom_fill: str | None = None
-
-
-def resolve_text_fill(
-    bar_bg: tuple[int, int, int], override: str | None
-) -> str:
-    if override in ("white", "black"):
-        return override
-    return text_fill_for_background(bar_bg)
 
 
 def prepare_horizontal_layout(
@@ -1194,8 +1134,6 @@ def prepare_horizontal_layout(
     *,
     left_bar_w: int | None = None,
     right_bar_w: int | None = None,
-    left_fill: str | None = None,
-    right_fill: str | None = None,
 ) -> HorizontalLayout:
     base_max_bar_w = min(max(img_w // 3, MIN_BAR_PX), max(img_h // 2, MIN_BAR_PX), 560)
     only_one_side = bool(text_a.strip()) ^ bool(text_b.strip())
@@ -1214,8 +1152,6 @@ def prepare_horizontal_layout(
         left_lines,
         right_font,
         right_lines,
-        left_fill,
-        right_fill,
     )
 
 
@@ -1224,7 +1160,7 @@ def compose_horizontal_with_layout(
 ) -> Image.Image:
     img_w, img_h = image.size
     out_w = layout.left_w + img_w + layout.right_w
-    bar_bg = average_background_color(image)
+    bar_bg = PAPER
     canvas = Image.new("RGB", (out_w, img_h), bar_bg)
     canvas.paste(image, (layout.left_w, 0))
 
@@ -1236,7 +1172,7 @@ def compose_horizontal_with_layout(
             (0, 0, layout.left_w, img_h),
             layout.left_lines,
             layout.left_font,
-            fill=resolve_text_fill(bar_bg, layout.left_fill),
+            fill=INK,
         )
     if layout.right_w > 0:
         draw_centered_text(
@@ -1245,7 +1181,7 @@ def compose_horizontal_with_layout(
             (layout.left_w + img_w, 0, out_w, img_h),
             layout.right_lines,
             layout.right_font,
-            fill=resolve_text_fill(bar_bg, layout.right_fill),
+            fill=INK,
         )
     return canvas
 
@@ -1258,8 +1194,6 @@ def prepare_vertical_layout(
     *,
     top_bar_h: int | None = None,
     bottom_bar_h: int | None = None,
-    top_fill: str | None = None,
-    bottom_fill: str | None = None,
 ) -> VerticalLayout:
     top_max, bot_max = vertical_caption_budgets(img_h, text_a, text_b)
     top_h, top_font, top_lines = layout_vertical_bar(
@@ -1275,8 +1209,6 @@ def prepare_vertical_layout(
         top_lines,
         bot_font,
         bot_lines,
-        top_fill,
-        bottom_fill,
     )
 
 
@@ -1285,7 +1217,7 @@ def compose_vertical_with_layout(
 ) -> Image.Image:
     img_w, img_h = image.size
     out_h = layout.top_h + img_h + layout.bottom_h
-    bar_bg = average_background_color(image)
+    bar_bg = PAPER
     canvas = Image.new("RGB", (img_w, out_h), bar_bg)
     canvas.paste(image, (0, layout.top_h))
 
@@ -1297,7 +1229,7 @@ def compose_vertical_with_layout(
             (0, 0, img_w, layout.top_h),
             layout.top_lines,
             layout.top_font,
-            fill=resolve_text_fill(bar_bg, layout.top_fill),
+            fill=INK,
         )
     if layout.bottom_h > 0:
         draw_centered_text(
@@ -1306,7 +1238,7 @@ def compose_vertical_with_layout(
             (0, layout.top_h + img_h, img_w, out_h),
             layout.bottom_lines,
             layout.bottom_font,
-            fill=resolve_text_fill(bar_bg, layout.bottom_fill),
+            fill=INK,
         )
     return canvas
 
@@ -1388,8 +1320,6 @@ def compose_bar_spec_frames(
             spec.text_b,
             top_bar_h=spec.bar_a_px,
             bottom_bar_h=spec.bar_b_px,
-            top_fill=spec.text_a_fill,
-            bottom_fill=spec.text_b_fill,
         )
         return [compose_vertical_with_layout(frame, layout) for frame in normalized]
 
@@ -1400,8 +1330,6 @@ def compose_bar_spec_frames(
         spec.text_b,
         left_bar_w=spec.bar_a_px,
         right_bar_w=spec.bar_b_px,
-        left_fill=spec.text_a_fill,
-        right_fill=spec.text_b_fill,
     )
     return [compose_horizontal_with_layout(frame, layout) for frame in normalized]
 
@@ -1415,8 +1343,6 @@ def compose_bar_spec(image: Image.Image, spec: CaptionSpec) -> Image.Image:
             spec.text_b,
             top_bar_h=spec.bar_a_px,
             bottom_bar_h=spec.bar_b_px,
-            top_fill=spec.text_a_fill,
-            bottom_fill=spec.text_b_fill,
         )
         return compose_vertical_with_layout(image, layout)
     layout = prepare_horizontal_layout(
@@ -1426,8 +1352,6 @@ def compose_bar_spec(image: Image.Image, spec: CaptionSpec) -> Image.Image:
         spec.text_b,
         left_bar_w=spec.bar_a_px,
         right_bar_w=spec.bar_b_px,
-        left_fill=spec.text_a_fill,
-        right_fill=spec.text_b_fill,
     )
     return compose_horizontal_with_layout(image, layout)
 
@@ -1489,11 +1413,8 @@ class CaptionSpec:
     text_b: str = ""
     bar_a_px: int | None = None
     bar_b_px: int | None = None
-    text_a_fill: str | None = None  # "white" | "black" | None (auto)
-    text_b_fill: str | None = None
     image_paths: tuple[str, str, str] = ("", "", "")
     caption: str = ""
-    caption_fill: str | None = None
 
 
 def parse_section_inline_meta(
@@ -1574,7 +1495,7 @@ def parse_sectioned_caption(
 
 
 def parse_caption_file(content: str) -> CaptionSpec:
-    sections, bar_sizes, text_colors = parse_sectioned_caption(content)
+    sections, bar_sizes, _ = parse_sectioned_caption(content)
 
     has_quad = all(key in sections for key in ("image1", "image2", "image3", "caption"))
     has_horizontal = "left" in sections or "right" in sections
@@ -1595,7 +1516,6 @@ def parse_caption_file(content: str) -> CaptionSpec:
                 sections["image3"],
             ),
             caption=sections["caption"],
-            caption_fill=text_colors.get("caption"),
         )
     if has_horizontal:
         return CaptionSpec(
@@ -1604,8 +1524,6 @@ def parse_caption_file(content: str) -> CaptionSpec:
             text_b=sections.get("right", ""),
             bar_a_px=bar_sizes.get("left"),
             bar_b_px=bar_sizes.get("right"),
-            text_a_fill=text_colors.get("left"),
-            text_b_fill=text_colors.get("right"),
         )
     if has_vertical:
         return CaptionSpec(
@@ -1614,8 +1532,6 @@ def parse_caption_file(content: str) -> CaptionSpec:
             text_b=sections.get("bottom", ""),
             bar_a_px=bar_sizes.get("top"),
             bar_b_px=bar_sizes.get("bottom"),
-            text_a_fill=text_colors.get("top"),
-            text_b_fill=text_colors.get("bottom"),
         )
 
     raise ValueError(
@@ -1639,7 +1555,7 @@ def load_caption_directory(directory: Path) -> tuple[Path, CaptionSpec]:
         for path in directory.iterdir()
         if path.is_file()
         and path.suffix.lower() in IMAGE_EXTENSIONS
-        and path.stem.lower() != "final"
+        and not re.fullmatch(r"final(?:_v[0-9]+)?", path.stem, re.I)
     )
     if not images:
         raise FileNotFoundError(
@@ -1692,6 +1608,15 @@ def resolve_directory(args: argparse.Namespace, argv: list[str]) -> Path:
     return args.directory
 
 
+def next_output(directory: Path, extension: str) -> Path:
+    output = directory / f"final.{extension}"
+    version = 2
+    while output.exists():
+        output = directory / f"final_v{version}.{extension}"
+        version += 1
+    return output
+
+
 def main(argv: list[str] | None = None) -> int:
     cli_argv = argv if argv is not None else sys.argv[1:]
     args = parse_args(cli_argv)
@@ -1710,7 +1635,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if spec.layout == "quad":
-        output_path = directory / "final.png"
+        output_path = next_output(directory, "png")
         try:
             image1, image2, image3 = load_quad_panels(directory, spec.image_paths)
         except (FileNotFoundError, ValueError, OSError) as exc:
@@ -1723,7 +1648,6 @@ def main(argv: list[str] | None = None) -> int:
             image3,
             spec.caption,
             reference_size=reference_size,
-            caption_fill=spec.caption_fill,
         )
         result.save(output_path, quality=95)
         print(output_path)
@@ -1736,7 +1660,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if is_animated_gif(input_path):
-        output_path = directory / "final.gif"
+        output_path = next_output(directory, "gif")
         try:
             frames, durations, loop = load_gif_frames(input_path)
             captioned = compose_bar_spec_frames(frames, bar_spec)
@@ -1747,7 +1671,7 @@ def main(argv: list[str] | None = None) -> int:
         print(output_path)
         return 0
 
-    output_path = directory / "final.png"
+    output_path = next_output(directory, "png")
     with Image.open(input_path) as src:
         image = src.convert("RGB")
         result = compose_bar_spec(image, bar_spec)

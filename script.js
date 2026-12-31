@@ -8,7 +8,6 @@
   var captionSections = [];
   var fanart = [];
   /** While applyHash sets <details> open state, skip accordion toggle → URL sync. */
-  var captionHashSyncPaused = 0;
   var connections = [];
   var connectionsInfopanel = {};
 
@@ -2511,6 +2510,27 @@
     return isStoryScenesVisibleOnSite(s);
   }
 
+  function createCollectionIndex(label) {
+    var index = document.createElement("nav");
+    index.className = "captions-index";
+    index.setAttribute("aria-label", label);
+    return index;
+  }
+
+  function createCollectionSection(index, tab, slug, title, number) {
+    var label = String(number).padStart(2, "0");
+    var link = document.createElement("a");
+    link.href = "#" + tab + "/" + slug;
+    link.innerHTML = "<span>" + label + "</span>" + escapeHtml(title);
+    index.appendChild(link);
+    var section = document.createElement("section");
+    section.id = tab + "-collection-" + slug;
+    section.innerHTML =
+      '<header class="collection-heading"><h2>' + link.innerHTML +
+      '</h2><a href="#' + tab + '" aria-label="Back to ' + tab + ' index">Index ↑</a></header>';
+    return section;
+  }
+
   function renderScenesPanel() {
     var root = byId("scenes-list");
     if (!root) return;
@@ -2529,37 +2549,11 @@
         '<p class="scenes-intro">No illustrated scenes yet — check back soon.</p>';
       return;
     }
-    withScenes.forEach(function (s) {
-      var det = document.createElement("details");
-      det.className = "scenes-accordion";
-      det.setAttribute("data-story", String(s.id));
-
-      var sum = document.createElement("summary");
-      sum.className = "scenes-accordion-summary";
-
-      var sceneCount = s.scenes.length;
-      var countLabel = sceneCount + " scene" + (sceneCount === 1 ? "" : "s");
-      sum.innerHTML =
-        '<span class="scenes-accordion-chevron" aria-hidden="true"></span>' +
-        imgHtml({
-          src: s.cover,
-          alt: "",
-          className: "scenes-accordion-cover",
-          placeholder: PLACEHOLDER_COVER,
-          extras: 'loading="lazy"',
-        }) +
-        '<span class="scenes-accordion-heading">' +
-        '<span class="scenes-accordion-title">' +
-        escapeHtml(s.title || "Untitled") +
-        "</span>" +
-        '<span class="scenes-accordion-count">' +
-        countLabel +
-        "</span>" +
-        "</span>";
-      det.appendChild(sum);
-
+    var index = createCollectionIndex("Illustrated stories");
+    withScenes.forEach(function (s, i) {
+      var section = createCollectionSection(index, "scenes", s.id, s.title || "Untitled", i + 1);
       var body = document.createElement("div");
-      body.className = "scenes-accordion-body";
+      body.className = "captions-section-body";
       var sceneIndexInStory = 0;
       s.scenes.forEach(function (sc) {
         if (!sc || !sc.path) return;
@@ -2581,37 +2575,10 @@
           "</figcaption>";
         body.appendChild(fig);
       });
-      det.appendChild(body);
-
-      // Keep URL in sync with the most-recently-toggled story so links to
-      // /#scenes/<id> are shareable. Use replaceState so we don't re-fire
-      // applyHash (which would re-scroll the user to the top of the row).
-      det.addEventListener("toggle", function () {
-        if (!det.isConnected) return;
-        var sid = String(s.id);
-        var current = parseHash();
-        var newHash;
-        if (det.open) {
-          newHash = "#scenes/" + sid;
-        } else if (
-          current.tab === "scenes" &&
-          current.scenesStoryId !== undefined &&
-          String(current.scenesStoryId) === sid
-        ) {
-          newHash = "#scenes";
-        } else {
-          return;
-        }
-        if ("#" + (location.hash || "").replace(/^#/, "") === newHash) return;
-        try {
-          history.replaceState(null, "", newHash);
-        } catch (_e) {
-          location.hash = newHash;
-        }
-      });
-
-      root.appendChild(det);
+      section.appendChild(body);
+      root.appendChild(section);
     });
+    root.prepend(index);
   }
 
   function humanizeCaptionSlug(slug) {
@@ -2649,12 +2616,15 @@
     slug = String(slug)
       .trim()
       .replace(/^assets\/captions\//, "")
-      .replace(/\/final\.(png|gif|webp)$/i, "")
+      .replace(/\/final(?:_v\d+)?\.(png|gif|webp)$/i, "")
       .replace(/\/$/, "");
     if (!slug) return null;
     return {
       slug: slug,
+      width: entry.width,
+      height: entry.height,
       path: "assets/captions/" + slug + "/" + media,
+      narrowPath: entry.narrowMedia && "assets/captions/" + slug + "/" + entry.narrowMedia,
       caption: "",
       alt: humanizeCaptionSlug(slug),
       graphicWarning: graphicWarning,
@@ -2730,6 +2700,11 @@
       '" alt="' +
       escapeHtml(item.alt || item.caption || "Caption image") +
       '" class="scene-img" loading="lazy">';
+    if (item.narrowPath) {
+      fig.classList.add("caption-wide");
+      mediaHtml = '<picture><source media="(max-width: 55.99rem)" srcset="' +
+        escapeHtml(item.narrowPath) + '">' + mediaHtml + '</picture>';
+    }
     if (item.graphicWarning) {
       fig.classList.add("scene-figure--graphic-warning");
       fig.setAttribute("title", "Click to reveal graphic content");
@@ -2746,6 +2721,11 @@
         "</div>";
     }
     fig.innerHTML = mediaHtml + capHtml;
+    if (item.width && item.height) {
+      var img = fig.querySelector(".scene-img");
+      img.width = item.width;
+      img.height = item.height;
+    }
     return fig;
   }
 
@@ -2760,88 +2740,21 @@
       return;
     }
 
-    var hasNamedSections = captionSections.some(function (sec) {
-      return sec.title;
-    });
-    if (hasNamedSections) {
-      root.classList.add("captions-list--sections");
-    }
-
+    var index = createCollectionIndex("Caption collections");
+    var number = 0;
     captionSections.forEach(function (sec) {
-      if (!sec.items.length) return;
-      if (!sec.title) {
-        var bare = document.createElement("div");
-        bare.className = "captions-section-body";
-        sec.items.forEach(function (item) {
-          bare.appendChild(buildCaptionFigure(item));
-        });
-        root.appendChild(bare);
-        return;
-      }
-
-      var det = document.createElement("details");
-      det.className = "captions-accordion";
-      var sectionSlug = slugifyCaptionSection(sec.title);
-      if (sectionSlug) {
-        det.setAttribute("data-caption-section", sectionSlug);
-      }
-
-      var sum = document.createElement("summary");
-      sum.className = "captions-accordion-summary";
-      var countLabel =
-        sec.items.length + " caption" + (sec.items.length === 1 ? "" : "s");
-      sum.innerHTML =
-        '<span class="captions-accordion-chevron" aria-hidden="true"></span>' +
-        '<span class="captions-accordion-heading">' +
-        '<span class="captions-accordion-title">' +
-        escapeHtml(sec.title) +
-        "</span>" +
-        '<span class="captions-accordion-count">' +
-        countLabel +
-        "</span>" +
-        "</span>";
-      det.appendChild(sum);
-
+      var section = sec.title
+        ? createCollectionSection(index, "captions", slugifyCaptionSection(sec.title), sec.title, ++number)
+        : document.createElement("section");
       var body = document.createElement("div");
-      body.className = "captions-accordion-body";
+      body.className = "captions-section-body";
       sec.items.forEach(function (item) {
         body.appendChild(buildCaptionFigure(item));
       });
-      det.appendChild(body);
-
-      det.addEventListener("toggle", function () {
-        if (captionHashSyncPaused) return;
-        if (!det.isConnected) return;
-        var current = parseHash();
-        if (current.tab !== "captions") return;
-        var curSlug = current.captionSlug
-          ? normalizeCaptionSlug(current.captionSlug)
-          : "";
-        if (!det.open) {
-          if (!curSlug) return;
-          if (sectionSlug && curSlug === sectionSlug) {
-            replaceCaptionsHash(null);
-            return;
-          }
-          var capInSection =
-            det.querySelector('[data-caption-slug="' + curSlug + '"]') ||
-            (document.getElementById("caption-" + curSlug) &&
-              det.contains(document.getElementById("caption-" + curSlug)));
-          if (capInSection) replaceCaptionsHash(null);
-          return;
-        }
-        if (curSlug) {
-          var figIn = det.querySelector('[data-caption-slug="' + curSlug + '"]');
-          if (figIn) {
-            replaceCaptionsHash(curSlug);
-            return;
-          }
-        }
-        if (sectionSlug) replaceCaptionsHash(sectionSlug);
-      });
-
-      root.appendChild(det);
+      section.appendChild(body);
+      root.appendChild(section);
     });
+    if (number > 1) root.prepend(index);
   }
 
   function musicTrackHtml(track, index) {
@@ -6262,7 +6175,7 @@
   /**
    * Wire up click + keyboard activation for `.scene-figure--zoomable` inside
    * any container. Idempotent — calling it twice on the same root is a
-   * no-op. Used both for the scenes accordion (#scenes-list) and for inline
+   * no-op. Used both for the scenes gallery (#scenes-list) and for inline
    * `[[scene:…]]` figures rendered inside the story reader article.
    */
   function bindSceneFigureZoom(root) {
@@ -6329,17 +6242,8 @@
       .trim()
       .toLowerCase()
       .replace(/^assets\/captions\//, "")
-      .replace(/\/final\.(png|gif|webp)$/i, "")
+      .replace(/\/final(?:_v\d+)?\.(png|gif|webp)$/i, "")
       .replace(/\/$/, "");
-  }
-
-  function withCaptionHashSyncPaused(fn) {
-    captionHashSyncPaused++;
-    try {
-      fn();
-    } finally {
-      captionHashSyncPaused = Math.max(0, captionHashSyncPaused - 1);
-    }
   }
 
   function replaceCaptionsHash(slug) {
@@ -6414,25 +6318,14 @@
     ensureLazyTabPanel("captions");
     var root = byId("captions-list");
     if (!root) return;
-    var allDetails = root.querySelectorAll("details.captions-accordion");
     var slug = state.captionSlug ? normalizeCaptionSlug(state.captionSlug) : "";
-
     if (!slug) {
-      withCaptionHashSyncPaused(function () {
-        allDetails.forEach(function (d) {
-          d.open = false;
-        });
-      });
+      window.scrollTo(0, 0);
       return;
     }
 
     var capEl = document.getElementById("caption-" + slug);
     if (capEl) {
-      withCaptionHashSyncPaused(function () {
-        allDetails.forEach(function (d) {
-          d.open = d.contains(capEl);
-        });
-      });
       if (!isElementMostlyInViewport(capEl)) {
         scrollCaptionFigureIntoView(capEl);
       }
@@ -6445,23 +6338,9 @@
       return;
     }
 
-    var sectionDet = null;
-    allDetails.forEach(function (d) {
-      if (d.getAttribute("data-caption-section") === slug) sectionDet = d;
-    });
-    if (sectionDet) {
-      withCaptionHashSyncPaused(function () {
-        allDetails.forEach(function (d) {
-          d.open = d === sectionDet;
-        });
-      });
-      requestAnimationFrame(function () {
-        try {
-          sectionDet.scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (_e) {
-          sectionDet.scrollIntoView();
-        }
-      });
+    var section = byId("captions-collection-" + slug);
+    if (section) {
+      scrollToCollection(section);
       return;
     }
 
@@ -6531,23 +6410,11 @@
     );
   }
 
-  function openScenesAccordionFor(storyId) {
-    var root = byId("scenes-list");
-    if (!root || storyId === undefined || storyId === null) return;
-    var det = root.querySelector(
-      '.scenes-accordion[data-story="' + String(storyId) + '"]',
-    );
-    if (!det) return;
-    var wasOpen = det.open;
-    if (!wasOpen) det.open = true;
-    if (wasOpen && isElementMostlyInViewport(det)) return;
-    requestAnimationFrame(function () {
-      try {
-        det.scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (_e) {
-        det.scrollIntoView();
-      }
-    });
+  function scrollToCollection(section) {
+    if (!section) return;
+    var header = document.querySelector(".site-header");
+    var offset = header ? header.offsetHeight : 0;
+    window.scrollBy(0, section.getBoundingClientRect().top - offset - 16);
   }
 
   function isElementMostlyInViewport(el) {
@@ -7060,8 +6927,8 @@
 
   // Hash: tabs (#stories, …), #character/<id>, #story/<id>, #story/<id>/read,
   //       #story/<id>/read/<n> (1-based chapter from the reader sidebar),
-  //       #scenes/<id> (auto-expand that story's accordion),
-  //       #captions/<slug> (open section and scroll to that caption)
+  //       #scenes/<id> (jump to that story's gallery),
+  //       #captions/<slug> (jump to collection or open caption)
   var TAB_IDS = [
     "stories",
     "characters",
@@ -9668,8 +9535,9 @@
       }
     } else {
       setFlyoutPanelOpen(false);
-      if (state.scenesStoryId !== undefined) {
-        openScenesAccordionFor(state.scenesStoryId);
+      if (state.tab === "scenes") {
+        if (state.scenesStoryId === undefined) window.scrollTo(0, 0);
+        else scrollToCollection(byId("scenes-collection-" + state.scenesStoryId));
       }
       if (state.tab === "captions") {
         applyCaptionsFromHash({

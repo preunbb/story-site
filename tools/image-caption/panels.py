@@ -105,7 +105,7 @@ def iter_panel_candidates(directory: Path) -> list[Path]:
             continue
         for path in sorted(root.iterdir()):
             resolved = path.resolve()
-            if not is_image(path) or path.stem.lower() == "final" or resolved in seen:
+            if not is_image(path) or re.fullmatch(r"final(?:_v[0-9]+)?", path.stem, re.I) or resolved in seen:
                 continue
             seen.add(resolved)
             candidates.append(path)

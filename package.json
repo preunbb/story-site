@@ -35,6 +35,7 @@
     "oe-product": "node tools/over-easy-product/add-product.mjs",
     "injured-testicles": "node tools/injured-testicles/generate.mjs",
     "image-caption": "python3 tools/image-caption/caption.py",
+    "caption-columns": "python3 tools/image-caption/columns.py",
     "triptych": "python3 tools/image-caption/triptych.py",
     "thumbs": "python3 scripts/generate-character-thumbs.py",
     "thumbs:force": "python3 scripts/generate-character-thumbs.py --force",
