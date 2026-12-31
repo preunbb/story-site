@@ -47,7 +47,7 @@ window.DATA_CAPTIONS = [
     captions: [
       { slug: "nevermore-keepsakes-dinner-1", media: "final_v2.png", width: 2544, height: 1024 },
       { slug: "nevermore-keepsakes-dinner-2", media: "final_v2.png", width: 2532, height: 1024 },
-      { slug: "mei-earrings-1", media: "final_v2.png", width: 1714, height: 1524 },
+      { slug: "mei-earrings-1", media: "columns_v1.png", width: 2808, height: 1524, wide: true },
     ],
   },
   {
