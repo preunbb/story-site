@@ -1732,16 +1732,19 @@
     );
   }
 
+  function storyTextListReadHref(story) {
+    if (!storyIsReadable(story)) return "";
+    return storyCatalogHref(story) +
+      (story.catalogChapter ? "/" + story.catalogChapter : "");
+  }
+
   function storyTextListActionsHtml(story) {
     var buttons = [];
-    if (storyIsReadable(story)) {
+    var readHref = storyTextListReadHref(story);
+    if (readHref) {
       buttons.push(
         storyTextListActionButton({
-          href:
-            "#story/" +
-            story.id +
-            "/read" +
-            (story.catalogChapter ? "/" + story.catalogChapter : ""),
+          href: readHref,
           label: storyTextListReadLabel(story),
           variant: "read",
         }),
@@ -1928,10 +1931,15 @@
         escapeHtml(shortDate) +
         "</span>"
       : "";
+    var title = escapeHtml(s.title);
+    var readHref = getAiImagesEnabled() ? "" : storyTextListReadHref(s);
+    if (readHref) {
+      title = '<a href="' + escapeHtml(readHref) + '">' + title + "</a>";
+    }
     return (
       '<div class="story-card-heading">' +
       '<span class="story-card-title">' +
-      escapeHtml(s.title) +
+      title +
       "</span>" +
       (includeSubtitle ? storyCardSubtitleHtml(s) : "") +
       updatedHtml +

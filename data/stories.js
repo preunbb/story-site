@@ -1624,7 +1624,7 @@ window.DATA_STORIES = [
     brutalityRating: 6,
     cover: "assets/covers/andrea_and_lucas.png",
     summary:
-      'She\'s a thicc goth dommy mommy who takes self defense classes. He\'s a religiously repressed genius nerd with a rare hyperspermia disorder. She\'s got a roommate who does pranks for social media, and a sister who works as a urological surgeon. He\'s got a stepmom who\'s part of an insane femdom cult that he barely escaped from intact. Hijinx ensure. Balls get popped. On their third date at the Cherry Pop! concert, Lucas learns exactly what a "mush pit entails", while Tamara deals with her incompetent new medical intern. Afterwards, Andrea shows him a new way to submit to her. And when Lucas has a sudden involuntary "family" reunion, it\'s up to Izzie, Andrea and Tamara to save him from the clutches of the brutal Church of the Broken Tree.',
+      "She's a thicc goth dommy mommy who takes self defense classes. He's a religiously repressed genius nerd with a rare hyperspermia disorder. She's got a roommate who does pranks for social media, and a sister who works as a urological surgeon. He's got a stepmom who's part of an insane femdom cult that he barely escaped from intact. 300 pages of testicular torture, medical mishaps, and hilarious hijinx ensue. My longest story with many loose sequels throughout my catalogue.",
     subtitle: "My first 'premium' story, exclusively for sale.",
     state: 2,
     series: { id: "andrea-lucas", order: 1 },
