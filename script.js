@@ -9744,9 +9744,10 @@
       var authors = group.authors || [];
       if (!type || !authors.length) return;
       var h2 = document.createElement("h2");
+      var section = document.createElement("section");
       h2.className = "other-authors-subtitle";
       h2.textContent = type;
-      root.appendChild(h2);
+      section.appendChild(h2);
       var ul = document.createElement("ul");
       ul.className = "other-authors-list";
       authors.forEach(function (author) {
@@ -9759,7 +9760,8 @@
         li.appendChild(a);
         ul.appendChild(li);
       });
-      root.appendChild(ul);
+      section.appendChild(ul);
+      root.appendChild(section);
     });
   }
 
