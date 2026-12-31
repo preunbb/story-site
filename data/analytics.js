@@ -5,5 +5,7 @@
  * reader opens we POST { storyId }. Leave empty to disable (default).
  */
 window.DATA_ANALYTICS = {
-  ingestUrl: "",
+  ingestUrl: window.location.origin === "https://preunbb.github.io"
+    ? "https://story-site-story-views.boozlejam.workers.dev/v1/hit"
+    : "",
 };
