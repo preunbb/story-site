@@ -6,7 +6,7 @@
 window.DATA_CAPTIONS = [
   {
     title: "Take a Deep Breath",
-    captions: [{ slug: "take-a-deep-breath", media: "columns_v1.png", width: 6536, height: 3648, wide: true }],
+    captions: [{ slug: "take-a-deep-breath", media: "columns_v2.png", width: 6536, height: 3648, wide: true }],
   },
   {
     title: "KA-RUNCH!",
