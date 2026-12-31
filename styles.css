@@ -3489,26 +3489,31 @@ body.scene-lightbox-open {
   border-bottom: 2px solid var(--cherry);
 }
 
-.story-reader-back {
+.story-reader-back,
+.story-reader-meta-link {
   flex-shrink: 0;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--grey-card);
+  padding: calc(.45rem + 1px) calc(.65rem + 1px);
+  border: 0;
+  background: transparent;
   color: var(--ink-muted);
   font: inherit;
-  font-size: 0.9rem;
   cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
+  transition: color .15s ease;
 }
 
-.story-reader-back:hover {
-  color: var(--ink);
-  border-color: var(--red-dim);
-  background: rgba(192, 16, 24, 0.12);
+.story-reader-back { font-size: .9rem; }
+
+.story-reader-back:hover,
+.story-reader-meta-link:hover,
+.story-reader-share.is-open .story-reader-share-btn,
+.story-reader-share-btn--copied {
+  color: var(--red-bright);
+}
+
+.story-reader-toolbar :is(.story-reader-back, .story-reader-meta-link):focus-visible {
+  outline: none;
+  text-decoration: underline 2px var(--red-bright);
+  text-underline-offset: .35em;
 }
 
 .story-reader-heading {
@@ -3536,38 +3541,6 @@ body.scene-lightbox-open {
   align-items: center;
 }
 
-.story-reader-meta-link {
-  padding: 0.45rem 0.65rem;
-  border-radius: var(--radius);
-  font-size: 0.85rem;
-  font-weight: 500;
-  white-space: nowrap;
-  border: 1px solid var(--border);
-  color: var(--ink-muted);
-  background: transparent;
-}
-
-.story-reader-meta-link:hover {
-  color: var(--ink);
-  border-color: var(--red-dim);
-}
-
-button.story-reader-share-btn,
-button.story-reader-details-btn {
-  font: inherit;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-button.story-reader-share-btn--copied {
-  color: var(--ink);
-  background: rgba(192, 16, 24, 0.12);
-  border-color: var(--red-dim);
-}
-
 .story-reader-share {
   position: relative;
 }
@@ -3580,11 +3553,6 @@ button.story-reader-share-btn--copied {
 
 .story-reader-share-btn--copied::after {
   content: none;
-}
-
-.story-reader-share.is-open .story-reader-share-btn {
-  color: var(--ink);
-  border-color: var(--red-dim);
 }
 
 .story-reader-share-menu {
