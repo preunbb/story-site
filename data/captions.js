@@ -13,11 +13,11 @@ window.DATA_CAPTIONS = [
     captions: [
       { slug: "after-kick", media: "final_v2.png", width: 1440, height: 884 },
       { slug: "guess", media: "final_v2.png", width: 1640, height: 939 },
-      "bully",
+      { slug: "bully", media: "columns_v2.png", width: 1496, height: 797, wide: true },
       { slug: "squeeze", media: "final_v2.png", width: 2160, height: 1280 },
       { slug: "bentoverbigtits", media: "final_v2.png", width: 1640, height: 1003 },
       { slug: "goingdown", media: "final_v2.png", width: 1440, height: 853 },
-      { slug: "bestie", media: "columns_v1.png", width: 2280, height: 1710, narrowMedia: "typography_v2.png" },
+      { slug: "bestie", media: "columns_v2.png", width: 2334, height: 1488, wide: true },
       { slug: "dhl-back-kick", media: "columns_v1.png", width: 2462, height: 1280, wide: true },
       { slug: "back-from-hospital", media: "final_v2.png", width: 1440, height: 794 },
       { slug: "please", media: "final_v2.png", width: 1940, height: 987 },
