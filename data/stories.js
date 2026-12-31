@@ -587,6 +587,13 @@ window.DATA_STORIES = [
     driveUrl:
       "https://docs.google.com/document/d/e/2PACX-1vQ545UIUPL8gg4x5HktS2dIPyQxj4jsIdxM9UYo-ipTOLGsFnu5vdwTovMBPGVvdrJd602APzJ6qZjC/pub",
     characterIds: ["nikita", "cole"],
+    scenes: [
+      {
+        path: "assets/scenes/the_internship/scene_office_nikita_cole_v3_painterly.png",
+        caption:
+          "Late night in the office — Nikita flushed and eager, Cole nervous but willing; lap discreetly obscured.",
+      },
+    ],
     state: 2,
   },
   {
@@ -692,6 +699,11 @@ window.DATA_STORIES = [
         path: "assets/scenes/school_bully/monique_bus_double_trouble.png",
         caption:
           "Monique carefully compares the differences between the two friends. Did someone seriously pop Malcolm's ball before she could?!",
+      },
+      {
+        path: "assets/scenes/school_bully/school_bully_monique_melody_dual_contest_photo_real_v7_gym_shorts_plum.png",
+        caption:
+          "Melody and Monique race to see whose boy loses his fertility first.",
       },
       {
         path: "assets/scenes/school_bully/monique_hospital_vial_fertility_tease_photo_real_cast_v1.png",
@@ -2079,7 +2091,7 @@ window.DATA_STORIES = [
   {
     id: 59,
     order: 40,
-    wordCount: 43547,
+    wordCount: 43525,
     title: "Self Defense",
     brutalityRating: 3,
     summary:
