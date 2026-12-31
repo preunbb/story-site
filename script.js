@@ -2900,30 +2900,6 @@
     });
   }
 
-  function openFanartSource(url) {
-    if (!url) return;
-    try {
-      window.open(url, "_blank", "noopener,noreferrer");
-    } catch (_e) {}
-  }
-
-  function wireFanartCardLink(card, url) {
-    if (!card || !url) return;
-    card.classList.add("fanart-card--source");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("role", "link");
-    card.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("a")) return;
-      openFanartSource(url);
-    });
-    card.addEventListener("keydown", function (e) {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      if (e.target && e.target.closest && e.target.closest("a")) return;
-      e.preventDefault();
-      openFanartSource(url);
-    });
-  }
-
   function fanartStorySourceHref(story) {
     if (!story) return "#stories";
     if (!storyIsReadable(story)) return "#story/" + story.id;
@@ -2941,14 +2917,34 @@
         '<p class="fanart-empty">Nothing hung yet — send art and I&rsquo;ll pin it here with your link.</p>';
       return;
     }
-    entries.forEach(function (item) {
+    var slides = entries.map(function (item) {
+      return {
+        path: item.path,
+        alt: item.alt || item.title || "Fan art",
+        caption: (item.title || "Fan art") + (item.credit ? " by " + item.credit : ""),
+      };
+    });
+    entries.forEach(function (item, index) {
       var card = document.createElement("article");
       card.className = "fanart-card";
 
-      var fig = document.createElement("figure");
+      var fig = document.createElement("button");
+      fig.type = "button";
       fig.className = "fanart-card-media";
+      fig.setAttribute("aria-label", "Enlarge " + slides[index].caption);
+      fig.addEventListener("click", function () {
+        sceneLightboxReturnFocus = fig;
+        sceneLightboxSlides = slides;
+        sceneLightboxIndex = index;
+        applySceneLightboxSlide();
+        setSceneLightboxOpen(true);
+      });
       var img = document.createElement("img");
       img.className = "fanart-card-img";
+      if (item.width && item.height) {
+        img.width = item.width;
+        img.height = item.height;
+      }
       img.src = item.path;
       img.alt = item.alt || item.caption || "Fan art";
       img.loading = "lazy";
@@ -2956,9 +2952,33 @@
       fig.appendChild(img);
       card.appendChild(fig);
 
-      if (item.caption || item.captionHtml || item.credit) {
+      if (item.title || item.caption || item.captionHtml || item.credit || item.url || item.storyRef) {
         var body = document.createElement("div");
         body.className = "fanart-card-body";
+        var heading = document.createElement("h2");
+        heading.textContent = item.title || "Fan art";
+        body.appendChild(heading);
+        var byline = document.createElement("div");
+        byline.className = "fanart-card-byline";
+        if (item.credit) {
+          var artist = document.createElement(item.artistUrl ? "a" : "span");
+          artist.textContent = "@" + item.credit;
+          if (item.artistUrl) {
+            artist.href = item.artistUrl;
+            artist.target = "_blank";
+            artist.rel = "noopener noreferrer";
+          }
+          byline.appendChild(artist);
+        }
+        if (item.url) {
+          var post = document.createElement("a");
+          post.href = item.url;
+          post.target = "_blank";
+          post.rel = "noopener noreferrer";
+          post.textContent = "Original post ↗";
+          byline.appendChild(post);
+        }
+        body.appendChild(byline);
         if (item.caption || item.captionHtml) {
           var blurb = document.createElement("p");
           blurb.className = "fanart-card-blurb";
@@ -2991,31 +3011,9 @@
             body.appendChild(srcLine);
           }
         }
-        if (item.credit) {
-          var byline = document.createElement("p");
-          byline.className = "fanart-card-byline";
-          var profileUrl =
-            item.artistUrl ||
-            (item.url && String(item.url).replace(/\/status\/.*$/i, "")) ||
-            "";
-          if (profileUrl) {
-            byline.innerHTML =
-              "<em>by " +
-              '<a class="fanart-card-artist-link" href="' +
-              escapeHtml(profileUrl) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              escapeHtml(String(item.credit)) +
-              "</a></em>";
-          } else {
-            byline.innerHTML =
-              "<em>by " + escapeHtml(String(item.credit)) + "</em>";
-          }
-          body.appendChild(byline);
-        }
         card.appendChild(body);
       }
 
-      wireFanartCardLink(card, item.url);
       root.appendChild(card);
     });
   }
@@ -6305,7 +6303,7 @@
     if (
       active &&
       active.closest &&
-      (active.closest(".fanart-card--source") ||
+      (active.closest(".fanart-card-media") ||
         active.closest("#scene-lightbox"))
     ) {
       try {
@@ -6404,7 +6402,7 @@
         var a =
           e.target &&
           e.target.closest &&
-          e.target.closest("a.fanart-card-internal-link");
+          e.target.closest('a.fanart-card-internal-link[href^="#captions/"]');
         if (!a) return;
         e.preventDefault();
         e.stopPropagation();

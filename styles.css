@@ -1560,129 +1560,110 @@ html.ai-images-off .story-card-action:focus-visible {
   font-size: 0.95rem;
 }
 
-.fanart-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: start;
+.fanart-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  border-bottom: var(--rule);
+  margin-bottom: 1.25rem;
 }
 
-@media (min-width: 52rem) {
+.fanart-heading p, .fanart-empty {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+}
+
+.fanart-grid {
+  display: grid;
+  gap: 2rem clamp(1rem, 3vw, 2rem);
+}
+
+@media (min-width: 48rem) {
   .fanart-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1.35rem;
-    align-items: start;
+    /* Match the portrait and square prints along their bottom edges. */
+    grid-template-columns: minmax(0, 0.617fr) minmax(0, 1fr);
   }
 }
 
 .fanart-empty {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
   grid-column: 1 / -1;
 }
 
-.fanart-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(
-    165deg,
-    rgba(192, 16, 24, 0.14) 0%,
-    var(--grey-soft) 42%,
-    var(--grey-card) 100%
-  );
-  overflow: hidden;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
-  transition:
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
-}
-
-.fanart-card--source {
-  cursor: pointer;
-}
-
-.fanart-card--source:focus {
-  outline: none;
-}
-
-.fanart-card--source:focus-visible {
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.38),
-    0 0 0 2px var(--red-dim);
-}
-
-.fanart-card:hover {
-  border-color: var(--red-dim);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-  transform: translateY(-2px);
-}
-
 .fanart-card-media {
-  margin: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--grey-card);
+  cursor: zoom-in;
+}
+
+.fanart-card-media::after {
+  content: "⤢";
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  background: #0b080acc;
+  color: white;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  font: 1.4rem/2.25rem system-ui;
+  width: 2.25rem;
+}
+
+.fanart-card-media:is(:hover, :focus-visible)::after {
+  background: var(--cherry);
 }
 
 .fanart-card-img {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--grey-card);
 }
 
-.fanart-card-body {
-  padding: 0.85rem 1rem 1rem;
-}
-
-.fanart-card-blurb {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-.fanart-card-source {
-  margin: 0.65rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--ink-muted);
+.fanart-card-body h2 {
+  margin: 1rem 0 .4rem;
+  font: italic clamp(1.65rem, 3vw, 2.15rem)/1.1 var(--display);
+  letter-spacing: -.03em;
 }
 
 .fanart-card-byline {
-  margin: 0.55rem 0 0;
-  font-size: 0.88rem;
-  line-height: 1.4;
+  display: flex;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: var(--rule);
+  padding-bottom: .8rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.fanart-card-byline a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.fanart-card-body p {
+  margin: .8rem 0 0;
+  font-size: .94rem;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
-.fanart-card-byline em {
-  font-style: italic;
+.fanart-card-body .fanart-card-internal-link,
+.fanart-card-byline a[href]:first-child {
+  color: #ff8088;
 }
 
-.fanart-card-artist-link {
-  color: var(--red-bright);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+.fanart-card-body a {
+  text-underline-offset: .2em;
 }
 
-.fanart-card-artist-link:hover {
-  color: var(--ink);
-  border-bottom-color: var(--red-dim);
-}
-
-.fanart-card-internal-link {
-  color: var(--red-bright);
+.fanart-card-body a:hover {
+  color: white;
   text-decoration: underline;
-  text-underline-offset: 0.14em;
-}
-
-.fanart-card-internal-link:hover {
-  color: var(--ink);
 }
 
 .connections-intro {
