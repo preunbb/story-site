@@ -1,8 +1,7 @@
 /**
- * Optional per-story reader analytics (see workers/story-views/README.md).
+ * Optional story and caption analytics (see workers/story-views/README.md).
  *
- * When ingestUrl is set to your Worker URL + /v1/hit, each time the story
- * reader opens we POST { storyId }. Leave empty to disable (default).
+ * Reader opens send { storyId }. Full-size caption views send { captionSlug }.
  */
 window.DATA_ANALYTICS = {
   ingestUrl: window.location.origin === "https://preunbb.github.io"

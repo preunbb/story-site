@@ -1,4 +1,4 @@
-// Daily reader opens. Totals are available only inside the Cloudflare KV dashboard.
+// Daily story and caption opens. No public stats endpoint.
 export default {
   async fetch(request, env) {
     const origin = 'https://preunbb.github.io';
@@ -14,10 +14,12 @@ export default {
     if (request.method === 'OPTIONS') return reply(204);
     if (request.method !== 'POST') return reply(405);
     const body = await request.json().catch(() => null);
-    const id = body?.storyId;
-    if (!Number.isInteger(id) || id < 1 || id > 1000000) return reply(400);
+    const id = body?.storyId, slug = body?.captionSlug;
+    const caption = typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,119}$/.test(slug);
+    const story = Number.isInteger(id) && id >= 1 && id <= 1000000;
+    if (!(caption && id === undefined || story && slug === undefined)) return reply(400);
     const day = new Date().toISOString().slice(0, 10);
-    const key = 'v:' + day + ':' + id;
+    const key = caption ? 'c:' + day + ':' + slug : 'v:' + day + ':' + id;
     const count = Number(await env.VIEWS.get(key));
     await env.VIEWS.put(key, String(count + 1));
     return reply(204);

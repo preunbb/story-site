@@ -1,5 +1,7 @@
 # Story reader opens
 
+Caption opens use separate keys `c:YYYY-MM-DD:slug` in the same namespace. The browser posts `{captionSlug}` for full-size gallery opens and slide changes. Thumbnail impressions and warning reveals are excluded. Keep slugs stable when changing artwork.
+
 Sign into Cloudflare. Open Web Analytics for site traffic or Workers KV → story-site-views for daily story counts.
 
 Each KV key uses `v:YYYY-MM-DD:storyId` (UTC). The value counts reader opens. Match IDs against data/stories.js. Repeated opens count again. Concurrent writes and free-tier limits can cause undercounts. The origin check limits browser submissions but scripted requests can spoof it.
