@@ -7158,6 +7158,7 @@
   function showTab(name, opts) {
     if (name === "ratings" && !localDistRatingsEnabled()) name = "stories";
     if (TAB_IDS.indexOf(name) === -1) name = "stories";
+    if (window.DATA_ANALYTICS?.visit) window.DATA_ANALYTICS.visit(name);
     var panels = qsAll(".panel");
     var tabs = qsAll(".tab[data-tab]");
     tabs.forEach(function (t) {
@@ -9264,18 +9265,7 @@
   }
 
   function logOpen(event) {
-    var cfg = window.DATA_ANALYTICS || {};
-    var url = (cfg.ingestUrl || "").trim();
-    if (!url) return;
-    try {
-      fetch(url, {
-        method: "POST",
-        mode: "cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(event),
-        keepalive: true,
-      }).catch(function () {});
-    } catch (e) {}
+    if (window.DATA_ANALYTICS?.send) window.DATA_ANALYTICS.send(event);
   }
 
   function openStoryReader(story, chapterOneBased) {

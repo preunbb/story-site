@@ -1,4 +1,8 @@
-// Daily story and caption opens. No public stats endpoint.
+// Daily opens. No public stats endpoint.
+const pages = new Set([
+  'characters', 'connections', 'about', 'scenes', 'music', 'fanart',
+  'other-creators', 'over-easy-products', 'stats', 'dragon-longevity'
+]);
 export default {
   async fetch(request, env) {
     const origin = 'https://preunbb.github.io';
@@ -17,9 +21,10 @@ export default {
     const id = body?.storyId, slug = body?.captionSlug;
     const caption = typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,119}$/.test(slug);
     const story = Number.isInteger(id) && id >= 1 && id <= 1000000;
-    if (!(caption && id === undefined || story && slug === undefined)) return reply(400);
+    const page = pages.has(body?.page);
+    if (Object.keys(body ?? {}).length !== 1 || !(caption || story || page)) return reply(400);
     const day = new Date().toISOString().slice(0, 10);
-    const key = caption ? 'c:' + day + ':' + slug : 'v:' + day + ':' + id;
+    const key = page ? 'p:' + day + ':' + body.page : caption ? 'c:' + day + ':' + slug : 'v:' + day + ':' + id;
     const count = Number(await env.VIEWS.get(key));
     await env.VIEWS.put(key, String(count + 1));
     return reply(204);
